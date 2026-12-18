@@ -29,13 +29,16 @@
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
 a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 .btn{font:600 15px 'IBM Plex Sans',sans-serif;border:1px solid #14274E;background:#fff;color:#14274E;padding:10px 16px;border-radius:8px;min-height:44px;cursor:pointer}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:center}@media(max-width:940px){.hero-grid{grid-template-columns:1fr}}
-.cur{background:#14274E;color:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:330px;box-sizing:border-box;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:48px;align-items:center}.hero-mos svg{display:block;width:100%;height:auto;border-radius:12px}@media(max-width:940px){.hero-grid{grid-template-columns:1fr}.hero-mos{display:none}}
+.cur{background:#14274E;color:#fff;border-radius:16px;padding:32px 36px;display:flex;flex-direction:column;gap:14px;min-height:250px;box-sizing:border-box;position:relative;overflow:hidden}
 .cur::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:#B80F2D;opacity:.9}
 .cur .eb{font:600 13px 'IBM Plex Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#F0C04F;position:relative;z-index:1}
-.cur .num{font:500 46px/1.05 'IBM Plex Mono',monospace;position:relative;z-index:1}
+.cur .num{font:500 52px/1.05 'IBM Plex Mono',monospace;position:relative;z-index:1}
 .cur .num small{display:block;font:500 15px 'IBM Plex Sans',sans-serif;color:#CBD2D9;margin-top:6px}
-.cur .txt{font-size:17px;line-height:1.5;flex:1}
+.cur .txt{font-size:19px;line-height:1.5;flex:1;max-width:46ch}
+.cur .corpo{display:grid!important;grid-template-columns:minmax(220px,300px) 1fr;grid-template-areas:"num txt" "num fonte";column-gap:40px;align-items:center}
+.cur #cur-num{grid-area:num}.cur #cur-txt{grid-area:txt;align-self:end}.cur #cur-fonte{grid-area:fonte;align-self:start}
+@media(max-width:720px){.cur{padding:24px}.cur .corpo{grid-template-columns:1fr;grid-template-areas:"num" "txt" "fonte";row-gap:12px}}
 .cur .fonte{font-size:13px;color:#CBD2D9}
 .cur .fonte a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .cur .nav{display:flex;align-items:center;gap:8px}
@@ -77,15 +80,7 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 </div>
 </section>
 
-<aside class="cur" aria-label="Curiosidades sobre Angola" aria-roledescription="carrossel">
-<div class="eb">Sabias que?</div>
-<div class="corpo" aria-live="polite" style="display:flex;flex-direction:column;gap:14px;flex:1">
-<div class="num" id="cur-num">—</div>
-<div class="txt" id="cur-txt">A carregar curiosidades dos dados oficiais…</div>
-<div class="fonte" id="cur-fonte"></div>
-</div>
-<div class="nav"><button type="button" id="cur-ant" aria-label="Curiosidade anterior">‹</button><button type="button" id="cur-seg" aria-label="Curiosidade seguinte">›</button><span class="cont" id="cur-cont"></span></div>
-</aside></div>
+<div class="hero-mos" aria-hidden="true"><svg viewBox="0 0 352 352" width="352" height="352" style="display:block"><rect width="352" height="352" fill="#F3F5F7"/><path transform="translate(0 0) rotate(180 44.0 44.0)" fill="#14274E" d="M0 0H88A88 88 0 0 1 0 88Z"/><g transform="translate(88 0) rotate(0 44.0 44.0)" fill="#14274E"><rect width="88" height="22.0"/><rect y="33.0" width="88" height="22.0"/><rect y="66.0" width="88" height="22.0"/></g><path transform="translate(176 0) rotate(0 44.0 44.0)" fill="#14274E" d="M0 0H88A88 88 0 0 1 0 88Z"/><circle transform="translate(264 0) rotate(90 44.0 44.0)" fill="#14274E" cx="44.0" cy="44.0" r="44.0"/><g transform="translate(0 88) rotate(90 44.0 44.0)" fill="#D9DEE5"><rect width="88" height="22.0"/><rect y="33.0" width="88" height="22.0"/><rect y="66.0" width="88" height="22.0"/></g><circle transform="translate(88 88) rotate(90 44.0 44.0)" fill="#14274E" cx="44.0" cy="44.0" r="44.0"/><path transform="translate(176 88) rotate(90 44.0 44.0)" fill="#B80F2D" d="M0 0H88A88 88 0 0 1 0 88Z"/><path transform="translate(0 176) rotate(270 44.0 44.0)" fill="#14274E" d="M0 0H88A88 88 0 0 1 0 88Z"/><rect transform="translate(88 176) rotate(180 44.0 44.0)" fill="#B80F2D" width="88" height="88"/><g transform="translate(176 176) rotate(0 44.0 44.0)" fill="#D9DEE5"><rect width="88" height="22.0"/><rect y="33.0" width="88" height="22.0"/><rect y="66.0" width="88" height="22.0"/></g><g transform="translate(264 176) rotate(180 44.0 44.0)" fill="#B80F2D"><rect width="88" height="22.0"/><rect y="33.0" width="88" height="22.0"/><rect y="66.0" width="88" height="22.0"/></g><circle transform="translate(0 264) rotate(0 44.0 44.0)" fill="#14274E" cx="44.0" cy="44.0" r="44.0"/><rect transform="translate(88 264) rotate(0 44.0 44.0)" fill="#B80F2D" width="88" height="88"/><path transform="translate(176 264) rotate(270 44.0 44.0)" fill="#14274E" d="M0 0H44.0A44.0 44.0 0 0 1 44.0 88H0Z"/><path transform="translate(264 264) rotate(90 44.0 44.0)" fill="#B80F2D" d="M0 0H44.0A44.0 44.0 0 0 1 44.0 88H0Z"/></svg></div></div>
 <section id="tiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px"></section>
 
 <section style="display:flex;flex-direction:column;gap:12px">
@@ -96,6 +91,17 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 <a class="cartao" href="/documentos.html"><span class="k">Documentos</span><strong>1 697 documentos de 6 organismos</strong><span class="t">MINFIN, INE, BNA, Unidade de Gestão da Dívida, Diário da República e Tribunal de Contas, e o que cada um deixou de publicar.</span><span class="ir">Abrir os documentos →</span></a>
 <a class="cartao" href="/regional.html"><span class="k">Províncias</span><strong>As 21 províncias no mapa</strong><span class="t">População do Censo 2024, OGE 2027 por habitante e inflação de cada província.</span><span class="ir">Abrir o mapa →</span></a>
 </div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:22px">Sabias que?</h2>
+<aside class="cur" aria-label="Curiosidades sobre Angola" aria-roledescription="carrossel">
+<div class="corpo" aria-live="polite" style="display:flex;flex-direction:column;gap:14px;flex:1">
+<div class="num" id="cur-num">—</div>
+<div class="txt" id="cur-txt">A carregar curiosidades dos dados oficiais…</div>
+<div class="fonte" id="cur-fonte"></div>
+</div>
+<div class="nav"><button type="button" id="cur-ant" aria-label="Curiosidade anterior">‹</button><button type="button" id="cur-seg" aria-label="Curiosidade seguinte">›</button><span class="cont" id="cur-cont"></span></div>
+</aside>
 </section>
 </main>
 <footer style="margin-top:48px;background:#14274E;color:#fff;padding:24px"><div style="max-width:1200px;margin:0 auto;display:flex;gap:12px 20px;flex-wrap:wrap;font-size:14px"><span style="flex:1 1 280px">Projeto independente de dados abertos. Cada série identifica a sua fonte.</span><a href="/sobre.html" style="color:#fff">Sobre</a><a href="/metodologia.html" style="color:#fff">Metodologia</a><a href="/estatuto.html" style="color:#fff">Estatuto</a><a href="/correcoes.html" style="color:#fff">Correcções</a><a href="/faq.html" style="color:#fff">FAQ</a><a href="/privacidade.html" style="color:#fff">Privacidade</a><a href="/contacto.html" style="color:#fff">Contacto</a><a href="/economico.html" style="color:#fff">Modo económico</a></div></footer>
@@ -138,10 +144,13 @@ window.pesquisar = (e) => {
 (async () => {
   const nf = (v, d = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" });
   const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  const mes = (p) => `${MESES[+p.slice(5, 7) - 1]} de ${p.slice(0, 4)}`;
   const ult = (s) => s.observacoes[s.observacoes.length - 1];
   const em = (s, p) => s.observacoes.find(o => o.periodo === p);
   const ids = ["oge_despesa_total", "oge_encargos_financeiros", "oge_educacao", "oge_saude", "oge_defesa",
-    "oge_receita_petroleo", "oge_receita_correntes", "censo_populacao", "bna_cambio_usd", "wb_eletricidade", "wb_eletricidade_rural"];
+    "oge_receita_petroleo", "oge_receita_correntes", "censo_populacao", "bna_cambio_usd", "wb_eletricidade", "wb_eletricidade_rural",
+    "wb_populacao", "owid_esperanca_vida", "owid_mortalidade_infantil", "owid_eletricidade_hidro", "oge_pressuposto_preco_petroleo",
+    "petroleo_preco_exportacao", "petroleo_producao_diaria", "imf_divida", "bna_taxa_diretora", "censo_eletricidade"];
   let S = {};
   try { S = await api.lote(ids); } catch { S = {}; }
   const [censo, docs, mapa] = await Promise.all([
@@ -202,7 +211,84 @@ window.pesquisar = (e) => {
       txt: `Do ${g.nome.replace(/ \(.*\)/, "")}, o portal do ${g.f} tem ${c.presentes} dos ${c.esperados} meses publicados desde ${c.de}.`,
       fonte: `${g.f}, lista oficial de publicações`, href: "/documentos.html" };
   });
+  tenta(() => {
+    const a = em(S.wb_populacao, "1960"), b = ult(S.wb_populacao);
+    return { num: `${nf(b.valor / a.valor, 1)}×`, sub: "mais angolanos do que em 1960",
+      txt: `Em 1960 Angola tinha ${nf(a.valor / 1e6, 1)} milhões de habitantes. Em ${b.periodo} são ${nf(b.valor / 1e6, 1)} milhões.`,
+      fonte: "Banco Mundial", href: "/serie/wb_populacao" };
+  });
+  tenta(() => {
+    const a = em(S.censo_populacao, "2014").valor, b = em(S.censo_populacao, "2024").valor;
+    return { num: `+${nf((b - a) / 1e6, 1)} milhões`, sub: "de pessoas em dez anos",
+      txt: `Entre os Censos de 2014 e 2024 a população cresceu ${nf((b / a - 1) * 100, 0)}%: são cerca de ${nf((b - a) / 3652, 0)} pessoas a mais por dia.`,
+      fonte: "INE, Censos 2014 e 2024", href: "/serie/censo_populacao" };
+  });
+  tenta(() => {
+    const a = em(S.owid_esperanca_vida, "1940"), b = ult(S.owid_esperanca_vida);
+    return { num: `+${nf(b.valor - a.valor, 0)} anos`, sub: "de esperança de vida desde 1940",
+      txt: `Um angolano nascido em 1940 podia esperar viver ${nf(a.valor, 0)} anos. Em ${b.periodo} a esperança de vida era de ${nf(b.valor, 1)} anos.`,
+      fonte: "Our World in Data", href: "/serie/owid_esperanca_vida" };
+  });
+  tenta(() => {
+    const a = em(S.owid_mortalidade_infantil, "1950"), b = ult(S.owid_mortalidade_infantil);
+    return { num: `${nf(b.valor, 1)} em 100`, sub: "crianças morrem antes dos 5 anos",
+      txt: `Em 1950 eram ${nf(a.valor, 0)} em cada 100. Em ${b.periodo} eram ${nf(b.valor, 1)}: uma queda de ${nf((1 - b.valor / a.valor) * 100, 0)}%.`,
+      fonte: "Our World in Data", href: "/serie/owid_mortalidade_infantil" };
+  });
+  tenta(() => {
+    const h = ult(S.owid_eletricidade_hidro);
+    return { num: `${nf(h.valor, 0)}%`, sub: "da electricidade vem da água",
+      txt: `Em ${h.periodo}, ${nf(h.valor, 1)}% da electricidade produzida em Angola veio de barragens hidroeléctricas, como Laúca e Cambambe.`,
+      fonte: "Our World in Data", href: "/serie/owid_eletricidade_hidro" };
+  });
+  tenta(() => {
+    const p = em(S.oge_pressuposto_preco_petroleo, "2027").valor, e = ult(S.petroleo_preco_exportacao);
+    return { num: `${nf(p, 0)} USD`, sub: "por barril: o preço em que assenta o OGE 2027",
+      txt: `O OGE 2027 foi feito a contar com o barril a ${nf(p, 0)} dólares. Em ${e.periodo} o petróleo angolano exportado valeu em média ${nf(e.valor, 1)} dólares.`,
+      fonte: "MINFIN, Orçamento Geral do Estado", href: "/serie/oge_pressuposto_preco_petroleo" };
+  });
+  tenta(() => {
+    const a = S.petroleo_producao_diaria.observacoes[0], b = ult(S.petroleo_producao_diaria);
+    return { num: `${nf(b.valor, 0)} mil`, sub: "barris de petróleo por dia",
+      txt: `Em ${b.periodo} Angola produziu em média ${nf(b.valor * 1000, 0)} barris por dia. Em ${a.periodo} eram ${nf(a.valor * 1000, 0)}.`,
+      fonte: "MINFIN, Orçamento Geral do Estado", href: "/serie/petroleo_producao_diaria" };
+  });
+  tenta(() => {
+    const ano = String(new Date().getFullYear() - 1);
+    const obs = S.imf_divida.observacoes.filter(o => o.periodo <= ano);
+    const pico = obs.reduce((m, o) => o.valor > m.valor ? o : m), b = obs[obs.length - 1];
+    return { num: `${nf(b.valor, 0)}%`, sub: "do PIB em dívida pública",
+      txt: `Em ${b.periodo} a dívida pública equivalia a ${nf(b.valor, 1)}% de tudo o que o país produz num ano. O pico foi em ${pico.periodo}: ${nf(pico.valor, 1)}%.`,
+      fonte: "FMI, World Economic Outlook", href: "/serie/imf_divida" };
+  });
+  tenta(() => {
+    const o = S.bna_taxa_diretora.observacoes, a = o[0], b = o[o.length - 1];
+    if (a.valor === b.valor) return null;
+    return { num: `${nf(b.valor, 1)}%`, sub: "taxa directora do BNA",
+      txt: `O BNA ${b.valor < a.valor ? "baixou" : "subiu"} a taxa directora de ${nf(a.valor, 1)}% em ${mes(a.periodo)} para ${nf(b.valor, 1)}% em ${mes(b.periodo)}. É a taxa que orienta o custo do crédito nos bancos.`,
+      fonte: "Banco Nacional de Angola", href: "/serie/bna_taxa_diretora" };
+  });
+  tenta(() => {
+    const a = em(S.censo_eletricidade, "2014").valor, b = em(S.censo_eletricidade, "2024").valor;
+    return { num: `${nf(b, 1)}%`, sub: "das casas com acesso à electricidade",
+      txt: `No Censo 2014 eram ${nf(a, 1)}%. Dez anos depois, ${nf(b, 1)}%: ainda cerca de metade das casas sem electricidade.`,
+      fonte: "INE, Censos 2014 e 2024", href: "/serie/censo_eletricidade" };
+  });
+  tenta(() => {
+    const m = censo.provincias.reduce((s, p) => s + p.mulheres, 0), h = censo.provincias.reduce((s, p) => s + p.homens, 0);
+    return { num: `${nf(m / h * 100, 0)}`, sub: "mulheres por cada 100 homens",
+      txt: `O Censo 2024 contou ${nf(m)} mulheres e ${nf(h)} homens: há mais ${nf(m - h)} mulheres do que homens.`,
+      fonte: "INE, Censo 2024", href: "/regional.html" };
+  });
+  tenta(() => {
+    const ps = [...censo.provincias].sort((a, b) => a.populacao - b.populacao), menor = ps[0], maior = ps[ps.length - 1];
+    const mun = ps.reduce((s, p) => s + p.municipios.length, 0);
+    return { num: `${nf(maior.populacao / menor.populacao, 0)}×`, sub: `mais gente em ${maior.nome} do que no ${menor.nome}`,
+      txt: `${menor.nome}, a província com menos residentes, tem ${nf(menor.populacao)} pessoas. O país está dividido em ${ps.length} províncias e ${nf(mun)} municípios.`,
+      fonte: "INE, Censo 2024", href: "/regional.html" };
+  });
   if (!F.length) return;
+  F.sort(() => Math.random() - 0.5);
   let i = 0, auto = true;
   const corpo = document.querySelector(".cur .corpo");
   const mostra = (n) => {
@@ -217,7 +303,7 @@ window.pesquisar = (e) => {
       corpo.style.opacity = 1;
     }, 150);
   };
-  mostra(Math.floor(Math.random() * F.length));
+  mostra(0);
   document.getElementById("cur-seg").onclick = () => { auto = false; mostra(i + 1); };
   document.getElementById("cur-ant").onclick = () => { auto = false; mostra(i - 1); };
   const cur = document.querySelector(".cur");
