@@ -46,3 +46,40 @@ def test_lote_comparar_e_ficha():
 
 def test_erro_interno_nao_mostra_detalhe():
     assert "ref:" not in c.get("/v1/series/x/observacoes").text
+
+
+def test_catalogo_de_documentos():
+    import json
+    from pathlib import Path
+    d = json.loads(Path("public/static/dados/documentos.json").read_text(encoding="utf-8"))
+    ids = {f["id"] for f in d["fontes"]}
+    assert {"minfin", "ine", "bna", "ugd", "dr", "tcontas"} <= ids
+    assert d["total"] == len(d["docs"]) == sum(f["total"] for f in d["fontes"])
+    assert all(x["t"] and x["f"] in ids and (x.get("u") or x.get("p")) for x in d["docs"])
+    assert all(u.startswith("https://") for x in d["docs"] for u in (x.get("u"), x.get("p")) if u)
+    for f in d["fontes"]:
+        for g in f["grupos"]:
+            cob = g.get("cobertura")
+            if cob:
+                assert 0 <= cob["presentes"] <= cob["esperados"]
+
+
+def test_mapa_21_provincias_liga_a_dados():
+    import json
+    from pathlib import Path
+    m = json.loads(Path("public/static/angola-provincias.json").read_text(encoding="utf-8"))["provincias"]
+    assert len(m) == 21
+    censo = {p["nome"] for p in json.loads(Path("public/static/dados/censo2024.json").read_text(encoding="utf-8"))["provincias"]}
+    assert {p["nome"] for p in m.values()} == censo
+    assert all(Path(f"public/static/dados/s/{p['ipcn']}.json").exists() and p["d"].startswith("M") for p in m.values())
+
+
+def test_paginas_tem_metas_estaticas():
+    from pathlib import Path
+    for f in Path("public").glob("*.html"):
+        t = f.read_text(encoding="utf-8")
+        if f.stem in ("diploma",):
+            continue
+        assert "<!-- seo -->" in t, f.name
+        if f.stem != "404":
+            assert '<meta name="description"' in t and '<link rel="canonical"' in t and "application/ld+json" in t, f.name

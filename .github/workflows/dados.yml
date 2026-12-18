@@ -1,7 +1,7 @@
 name: Actualizar dados
 
-# Reconstrói as séries das fontes com API (Banco Mundial, FMI, OWID, OMS, OIT, câmbio BNA)
-# e faz commit das alterações em public/static/dados. Cada valor que muda fica registado
+# Reconstrói as séries das fontes com API (Banco Mundial, FMI, OWID, OMS, OIT, câmbio BNA),
+# o catálogo de documentos e as metas de SEO, e faz commit das alterações em public/static/dados. Cada valor que muda fica registado
 # como revisão no ficheiro da série.
 on:
   schedule:
@@ -27,6 +27,11 @@ jobs:
       - run: pip install httpx openpyxl
       - name: Construir séries
         run: python scripts/dados/construir.py wb imf owid who ilo fx
+      - name: Catálogo de documentos (INE, BNA, UGD, DR, Tribunal de Contas)
+        # se um portal estiver em baixo, mantém os documentos dessa fonte da semana anterior
+        run: python scripts/dados/documentos.py
+      - name: Metas de SEO e llms.txt
+        run: python scripts/seo.py
       - name: Testes dos dados
         run: |
           pip install -r requirements.txt
@@ -35,6 +40,6 @@ jobs:
         run: |
           git config user.name "dados-da-banda[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/static/dados public/sitemap.xml
+          git add public/static/dados public/sitemap.xml public/llms.txt public/*.html
           git diff --cached --quiet || git commit -m "Dados: actualização semanal $(date -u +%F)"
           git push

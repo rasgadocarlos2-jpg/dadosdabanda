@@ -22,7 +22,12 @@ Para reconstruir os dados:
 ```bash
 python scripts/dados/construir.py                 # todas as fontes
 python scripts/dados/construir.py wb imf          # só algumas: wb imf owid who ilo fx oge ine manuais
+python scripts/dados/documentos.py                # catálogo de documentos (MINFIN, INE, BNA, UGD, DR, Tribunal de Contas)
+python scripts/dados/mapa.py                      # mapa das 21 províncias a partir do OpenStreetMap
+python scripts/seo.py                             # metas de SEO no HTML de cada página e public/llms.txt
 ```
+
+O catálogo de documentos fica em `public/static/dados/documentos.json`, com as colecções de cada organismo e os períodos em falta. O GitHub Action semanal corre `construir.py`, `documentos.py` e `seo.py`.
 
 As séries tiradas de documentos (Censo, eleições, Taxa BNA, pressupostos do OGE) estão em `scripts/dados/manuais/`, um CSV com a fonte de cada valor e um JSON com os metadados. O inventário de fontes está em `scripts/dados/fontes.py`.
 
@@ -64,7 +69,7 @@ O Vercel publica a partir deste repositório. As variáveis `SUPABASE_URL` e `SU
 
 ## Fontes e licença dos dados
 
-Os dados pertencem às fontes originais (Banco Mundial, FMI, MINFIN, BNA, INE, Our World in Data, entre outras), identificadas em cada série e na página de metodologia. A redistribuição segue os termos de cada fonte.
+Os dados pertencem às fontes originais (Banco Mundial, FMI, MINFIN, BNA, INE, Our World in Data, entre outras), identificadas em cada série e na página de metodologia. A redistribuição segue os termos de cada fonte. As fronteiras do mapa provincial são © contribuidores do OpenStreetMap, licença ODbL.
 
 ## Segurança
 

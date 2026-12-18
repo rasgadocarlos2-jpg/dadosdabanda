@@ -4,6 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Início · Dados da Banda</title>
+<!-- seo -->
+<meta name="description" content="Os dados oficiais de Angola num só sítio: 278 séries (inflação, câmbio, PIB, dívida, OGE 2011-2027, Censo 2024) e 1 697 documentos oficiais, cada valor com fonte e data.">
+<link rel="canonical" href="https://dadosdabanda.vercel.app/">
+<meta property="og:site_name" content="Dados da Banda">
+<meta property="og:locale" content="pt_AO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dados da Banda: dados abertos sobre Angola">
+<meta property="og:description" content="Os dados oficiais de Angola num só sítio: 278 séries (inflação, câmbio, PIB, dívida, OGE 2011-2027, Censo 2024) e 1 697 documentos oficiais, cada valor com fonte e data.">
+<meta property="og:url" content="https://dadosdabanda.vercel.app/">
+<meta property="og:image" content="https://dadosdabanda.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dados da Banda: dados abertos sobre Angola">
+<meta name="twitter:description" content="Os dados oficiais de Angola num só sítio: 278 séries (inflação, câmbio, PIB, dívida, OGE 2011-2027, Censo 2024) e 1 697 documentos oficiais, cada valor com fonte e data.">
+<meta name="twitter:image" content="https://dadosdabanda.vercel.app/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#14274E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://dadosdabanda.vercel.app/#org", "name": "Dados da Banda", "url": "https://dadosdabanda.vercel.app/", "logo": "https://dadosdabanda.vercel.app/favicon.svg", "sameAs": ["https://github.com/rasgadocarlos2-jpg/dadosdabanda"]}, {"@type": "WebSite", "@id": "https://dadosdabanda.vercel.app/#site", "url": "https://dadosdabanda.vercel.app/", "name": "Dados da Banda", "description": "Os dados oficiais de Angola num só sítio: 278 séries (inflação, câmbio, PIB, dívida, OGE 2011-2027, Censo 2024) e 1 697 documentos oficiais, cada valor com fonte e data.", "inLanguage": "pt-AO", "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}}, {"@type": "DataCatalog", "name": "Séries estatísticas sobre Angola", "url": "https://dadosdabanda.vercel.app/series.html", "description": "278 séries sobre Angola com fonte e data.", "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}, "spatialCoverage": {"@type": "Country", "name": "Angola"}}]}</script>
+<!-- /seo -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
@@ -12,13 +32,13 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:48px;align-items:center}.hero-mos svg{display:block;width:100%;height:auto;border-radius:12px}@media(max-width:940px){.hero-grid{grid-template-columns:1fr}.hero-mos{display:none}}
 .tag{font:600 12px 'IBM Plex Sans',sans-serif;padding:4px 10px;border-radius:999px}
 </style>
-<script src="/static/head-boost.js?v=6"></script>
+<script src="/static/head-boost.js?v=7"></script>
 </head>
 <body>
 <div style="min-height:900px;display:flex;flex-direction:column">
 <header style="background:#fff;border-bottom:1px solid #E3E6EA"><div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:32px;flex-wrap:wrap">
 <a href="/" class="ddb-logo" aria-label="Dados da Banda, página inicial">Dados da Banda</a>
-<nav style="display:flex;gap:24px;flex:1;flex-wrap:wrap;font-size:15px"><a href="/painel.html">Painel</a><a href="/orcamento.html">Orçamento</a><a href="/regional.html">Províncias</a><a href="/comparar.html">Comparar</a><a href="/pdfs.html">Documentos</a><a href="/api.html">API</a><a href="/metodologia.html">Metodologia</a></nav>
+<nav style="display:flex;gap:24px;flex:1;flex-wrap:wrap;font-size:15px"><a href="/painel.html">Painel</a><a href="/orcamento.html">Orçamento</a><a href="/regional.html">Províncias</a><a href="/comparar.html">Comparar</a><a href="/documentos.html">Documentos</a><a href="/api.html">API</a><a href="/metodologia.html">Metodologia</a></nav>
 </div></header>
 <main style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:48px;width:100%;box-sizing:border-box">
 <div class="hero-grid"><section style="display:flex;flex-direction:column;gap:20px;max-width:760px;min-width:0">
@@ -32,7 +52,7 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 <a href="/painel.html?s=ine_ipcn_variacao_mensal" class="tag" style="background:#E5E8EC">Inflação</a>
 <a href="/painel.html?s=bna_cambio_usd" class="tag" style="background:#E5E8EC">Câmbio</a>
 <a href="/orcamento.html" class="tag" style="background:#E5E8EC">Orçamento</a>
-<a href="/pdfs.html" class="tag" style="background:#E5E8EC">PDFs MINFIN</a>
+<a href="/documentos.html" class="tag" style="background:#E5E8EC">Documentos</a>
 <a href="/regional.html" class="tag" style="background:#E5E8EC">Por província</a>
 </div>
 </section>
@@ -63,13 +83,13 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 </section>
 
 <section style="display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font-size:22px">Catálogo MINFIN</h2>
+<h2 style="margin:0;font-size:22px">Documentos oficiais</h2>
 <div style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:center">
 <div style="flex:1;min-width:280px">
-<div style="font-weight:600;margin-bottom:6px">331 PDFs oficiais, com pesquisa</div>
-<div style="color:#4B5563;font-size:15px;line-height:1.5">OGE aprovado, Relatórios Trimestrais de Execução (REOGE) e Conta Geral do Estado (CGE), 2010-2026. Downloads directos do CMS do MINFIN.</div>
+<div style="font-weight:600;margin-bottom:6px">1 697 documentos de 6 organismos, com pesquisa</div>
+<div style="color:#4B5563;font-size:15px;line-height:1.5">MINFIN (OGE 2010-2027, REOGE, Conta Geral do Estado), INE, BNA, Unidade de Gestão da Dívida, Diário da República e Tribunal de Contas. Mostra também o que cada organismo deixou de publicar.</div>
 </div>
-<a href="/pdfs.html" class="btn" style="text-decoration:none">Abrir catálogo →</a>
+<a href="/documentos.html" class="btn" style="text-decoration:none">Abrir documentos →</a>
 </div>
 </section>
 </main>

@@ -3,9 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inflação por província · Dados da Banda</title>
+<title>Angola por província: população, OGE e inflação · Dados da Banda</title>
+<!-- seo -->
+<meta name="description" content="Mapa das 21 províncias de Angola (divisão de 2024): população do Censo 2024, despesa do OGE 2027 por província e por habitante, e inflação provincial do INE.">
+<link rel="canonical" href="https://dadosdabanda.vercel.app/regional.html">
+<meta property="og:site_name" content="Dados da Banda">
+<meta property="og:locale" content="pt_AO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Angola por província: população, OGE e inflação · Dados da Banda">
+<meta property="og:description" content="Mapa das 21 províncias de Angola (divisão de 2024): população do Censo 2024, despesa do OGE 2027 por província e por habitante, e inflação provincial do INE.">
+<meta property="og:url" content="https://dadosdabanda.vercel.app/regional.html">
+<meta property="og:image" content="https://dadosdabanda.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Angola por província: população, OGE e inflação · Dados da Banda">
+<meta name="twitter:description" content="Mapa das 21 províncias de Angola (divisão de 2024): população do Censo 2024, despesa do OGE 2027 por província e por habitante, e inflação provincial do INE.">
+<meta name="twitter:image" content="https://dadosdabanda.vercel.app/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#14274E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://dadosdabanda.vercel.app/regional.html", "url": "https://dadosdabanda.vercel.app/regional.html", "name": "Angola por província: população, OGE e inflação", "description": "Mapa das 21 províncias de Angola (divisão de 2024): população do Censo 2024, despesa do OGE 2027 por província e por habitante, e inflação provincial do INE.", "inLanguage": "pt-AO", "isPartOf": {"@id": "https://dadosdabanda.vercel.app/#site"}, "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}, "dateModified": "2026-12-18", "spatialCoverage": {"@type": "Country", "name": "Angola"}, "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@id": "https://dadosdabanda.vercel.app/#org"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dadosdabanda.vercel.app/static/dados/censo2024.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dadosdabanda.vercel.app/static/dados/oge-2027-local.json"}]}</script>
+<!-- /seo -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="/static/head-boost.js?v=6"></script>
+<script src="/static/head-boost.js?v=7"></script>
 <style>
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
 a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
@@ -55,22 +75,25 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 <body>
 <header style="background:#fff;border-bottom:1px solid #E3E6EA"><div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:32px;flex-wrap:wrap">
 <a href="/" class="ddb-logo" aria-label="Dados da Banda, página inicial">Dados da Banda</a>
-<nav style="display:flex;gap:24px;flex:1;flex-wrap:wrap;font-size:15px"><a href="/painel.html">Painel</a><a href="/orcamento.html">Orçamento</a><a href="/regional.html">Províncias</a><a href="/comparar.html">Comparar</a><a href="/pdfs.html">Documentos</a><a href="/api.html">API</a><a href="/metodologia.html">Metodologia</a></nav>
+<nav style="display:flex;gap:24px;flex:1;flex-wrap:wrap;font-size:15px"><a href="/painel.html">Painel</a><a href="/orcamento.html">Orçamento</a><a href="/regional.html">Províncias</a><a href="/comparar.html">Comparar</a><a href="/documentos.html">Documentos</a><a href="/api.html">API</a><a href="/metodologia.html">Metodologia</a></nav>
 </div></header>
 <main style="max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:16px;width:100%;box-sizing:border-box">
-<div><h1 style="margin:0 0 6px;font-size:36px">Inflação por província</h1>
-<p style="margin:0;color:#4B5563;max-width:720px">Variação mensal do IPCN em cada província. Clica no mapa ou no ranking. Fonte: INE Angola.</p></div>
+<div><h1 style="margin:0 0 6px;font-size:36px">Angola por província</h1>
+<p style="margin:0;color:#4B5563;max-width:760px">As 21 províncias da divisão de 2024: população (Censo 2024), dinheiro do OGE 2027 e inflação. Clica no mapa ou na lista.</p></div>
 
-<div class="notas"><strong>Nota sobre as 21 províncias.</strong> A <a href="https://www.verangola.net/va/pt/082024/Politica/41162/Angola-oficialmente-com-21-províncias-Parlamento-aprova-divisão-administrativa-com-“chumbo”-da-UNITA.htm" target="_blank" style="color:#7A4B00;text-decoration:underline">Lei 14/24</a> criou <strong>Icolo e Bengo</strong> (de Luanda), <strong>Cuando</strong> (de Cuando Cubango) e <strong>Moxico Leste</strong> (de Moxico), mas o INE continua a publicar o IPCN nas 18 fronteiras antigas. O mapa reflete os dados tal como são publicados.</div>
+<div class="notas" id="nota-modo"></div>
 
 <section class="wrap">
 <div>
-<div class="toolbar">
-<button data-mode="mes" class="on">Variação mensal</button>
-<button data-mode="acum">Acumulada no ano</button>
+<div class="toolbar" role="group" aria-label="Indicador do mapa">
+<button data-mode="pop" class="on">População 2024</button>
+<button data-mode="oge">OGE 2027</button>
+<button data-mode="ogepc">OGE 2027 por habitante</button>
+<button data-mode="mes">Inflação mensal</button>
+<button data-mode="ano">Inflação 12 meses</button>
 </div>
 <div class="map-area" id="map-area">
-<svg id="mapa" viewBox="0 0 800 900" role="img" aria-label="Mapa de Angola por província">
+<svg id="mapa" viewBox="0 0 800 900" role="img" aria-label="Mapa das 21 províncias de Angola">
 <text x="400" y="450" text-anchor="middle" fill="#4B5563" font-size="18">A carregar mapa…</text>
 </svg>
 <div class="tooltip" id="tt"></div>
@@ -79,201 +102,182 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 <span class="legend-val" id="legmin">—</span>
 <div class="legend-bar" id="legbar"></div>
 <span class="legend-val" id="legmax">—</span>
-<span style="margin-left:auto">último período: <strong id="periodo-ref">—</strong></span>
+<span style="margin-left:auto" id="ref">—</span>
 </div>
 </div>
 
 <aside class="info" id="info">
 <h2 id="prov-nome">Clica numa província</h2>
 <div class="valor" id="prov-valor">—</div>
-<div class="periodo" id="prov-periodo">Mapa colorido pela inflação mais recente.</div>
+<div class="periodo" id="prov-periodo"></div>
 <div class="spark"><svg aria-hidden="true"></svg></div>
-<a id="prov-link" href="#" style="display:inline-block;margin-top:14px;font-weight:600;color:#B80F2D" hidden>Abrir série completa →</a>
-
+<dl id="prov-ficha" style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:14px 0 0;font-size:14px"></dl>
+<a id="prov-link" href="#" style="display:inline-block;margin-top:14px;font-weight:600;color:#B80F2D" hidden>Abrir série do IPC →</a>
 <ol class="rank" id="rank"></ol>
 </aside>
 </section>
 
-<div style="padding-top:8px;color:#4B5563;font-size:13px">Fronteiras: <a href="https://www.geoboundaries.org" target="_blank" style="color:#B80F2D">geoBoundaries</a> (domínio público, U.S. Census Bureau, atualizadas 2023, antes da divisão em 21 províncias).</div>
+<div style="padding-top:8px;color:#4B5563;font-size:13px;line-height:1.6">Fronteiras: © contribuidores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:#B80F2D">OpenStreetMap</a> (ODbL), divisão da Lei n.º 14/24. População: <a href="https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638992698392651704.pdf" style="color:#B80F2D">INE, Censo 2024</a>. OGE: MINFIN, Resumo da Despesa por Local, Proposta de OGE 2027. Inflação: INE, IPCN por província.</div>
 </main>
 <footer style="margin-top:48px;background:#14274E;color:#fff;padding:24px"><div style="max-width:1200px;margin:0 auto;display:flex;gap:12px 20px;flex-wrap:wrap;font-size:14px"><span style="flex:1 1 280px">Projeto independente de dados abertos. Cada série identifica a sua fonte.</span><a href="/sobre.html" style="color:#fff">Sobre</a><a href="/metodologia.html" style="color:#fff">Metodologia</a><a href="/estatuto.html" style="color:#fff">Estatuto</a><a href="/correcoes.html" style="color:#fff">Correcções</a><a href="/faq.html" style="color:#fff">FAQ</a><a href="/privacidade.html" style="color:#fff">Privacidade</a><a href="/contacto.html" style="color:#fff">Contacto</a><a href="/economico.html" style="color:#fff">Modo económico</a></div></footer>
 
 <script type="module">
 import { api, fmt, drawSparkline } from "/static/app.js?v=8";
 
-// gradiente verde→amarelo→laranja→vermelho (passagens cromáticas suaves)
-const GRADIENT = [
-  [0.00, [217, 237, 198]],
-  [0.25, [245, 234, 162]],
-  [0.50, [247, 185, 114]],
-  [0.75, [219, 103, 86]],
-  [1.00, [140, 18, 38]],
-];
-function cor(t) {
+const GRADIENT = [[0, [217, 237, 198]], [0.25, [245, 234, 162]], [0.5, [247, 185, 114]], [0.75, [219, 103, 86]], [1, [140, 18, 38]]];
+const AZUL = [[0, [232, 238, 247]], [0.5, [126, 156, 201]], [1, [20, 39, 78]]];
+function cor(t, g) {
   if (t == null || Number.isNaN(t)) return "#E3E6EA";
   t = Math.max(0, Math.min(1, t));
-  for (let i = 1; i < GRADIENT.length; i++) {
-    const [t0, c0] = GRADIENT[i-1], [t1, c1] = GRADIENT[i];
-    if (t <= t1) {
-      const u = (t - t0) / (t1 - t0 || 1);
-      const r = Math.round(c0[0] + (c1[0]-c0[0])*u);
-      const g = Math.round(c0[1] + (c1[1]-c0[1])*u);
-      const b = Math.round(c0[2] + (c1[2]-c0[2])*u);
-      return `rgb(${r},${g},${b})`;
-    }
+  for (let i = 1; i < g.length; i++) {
+    const [t0, c0] = g[i-1], [t1, c1] = g[i];
+    if (t <= t1) { const u = (t - t0) / (t1 - t0 || 1); return `rgb(${c0.map((c, j) => Math.round(c + (c1[j]-c)*u)).join(",")})`; }
   }
   return "#E3E6EA";
 }
-function gradientCss() {
-  return "linear-gradient(90deg," + GRADIENT.map(([t, c]) =>
-    `rgb(${c.join(",")}) ${(t*100).toFixed(0)}%`).join(",") + ")";
-}
+const gradCss = (g) => "linear-gradient(90deg," + g.map(([t, c]) => `rgb(${c.join(",")}) ${t*100}%`).join(",") + ")";
+const nf = new Intl.NumberFormat("pt-PT");
+const sem = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/-/g, " ").replace(/\s+/g, " ").trim();
 
-// Províncias cuja área contém uma "nova" criada em 2024
-const NOVAS_ASSOCIADAS = {
-  "ine_ipcn_luanda":     { nova: "Icolo e Bengo",  nota: "Em 2024 Icolo e Bengo foi separada de Luanda. IPCN ainda agregado." },
-  "ine_ipcn_c_cubango":  { nova: "Cuando",         nota: "Em 2024 Cuando foi separada do Cuando Cubango. IPCN ainda agregado." },
-  "ine_ipcn_moxico":     { nova: "Moxico Leste",   nota: "Em 2024 Moxico Leste foi separada de Moxico. IPCN ainda agregado." },
+const MODOS = {
+  pop:   { rot: "População 2024", un: (v) => fmt(v / 1e6, 2) + " M", grad: AZUL,
+           nota: "Resultados definitivos do Censo 2024 (INE): 36,6 milhões de pessoas em 21 províncias." },
+  oge:   { rot: "OGE 2027", un: (v) => nf.format(Math.round(v)) + " mil M Kz", grad: AZUL,
+           nota: "Despesa da proposta de OGE 2027 inscrita em cada província. Não inclui a Estrutura Central nem a dívida pública, que são a maior parte do orçamento." },
+  ogepc: { rot: "OGE 2027 por habitante", un: (v) => nf.format(Math.round(v)) + " Kz", grad: AZUL,
+           nota: "Despesa provincial da proposta de OGE 2027 a dividir pela população do Censo 2024." },
+  mes:   { rot: "Inflação mensal", un: (v) => fmt(v, 2) + "%", grad: GRADIENT,
+           nota: "O INE ainda publica o IPC em 18 províncias. Icolo e Bengo, Cuando, Cubango e Moxico Leste mostram o valor da província de onde saíram em 2024 (Luanda, Cuando Cubango e Moxico)." },
+  ano:   { rot: "Inflação 12 meses", un: (v) => fmt(v, 1) + "%", grad: GRADIENT,
+           nota: "Variações mensais dos últimos 12 meses compostas: (1+v₁)×…×(1+v₁₂)−1. O INE ainda publica o IPC em 18 províncias; as províncias novas herdam o valor da de origem." },
 };
 
-let dadosPorProv = {};
-let paths = null;
-let mode = "mes"; // ou "acum"
+let geo, modo = "pop", sel = "luanda";
+const P = {};
 
 (async () => {
-  [paths] = await Promise.all([
-    fetch("/static/angola-paths.json").then(r => r.json()),
+  const [g, censo, loc] = await Promise.all([
+    fetch("/static/angola-provincias.json").then(r => r.json()),
+    fetch("/static/dados/censo2024.json").then(r => r.json()),
+    fetch("/static/dados/oge-2027-local.json").then(r => r.json()),
   ]);
-  // baixa observações por província
-  const lote = await api.lote(Object.keys(paths.paths), "2023-01");
-  for (const [sid, d] of Object.entries(lote)) {
-    dadosPorProv[sid] = { nome: paths.paths[sid].nome, obs: d.observacoes, last: d.observacoes.at(-1) };
+  geo = g;
+  const pop = Object.fromEntries(censo.provincias.map(p => [sem(p.nome), p]));
+  const oge = Object.fromEntries(Object.entries(loc.valores).map(([k, v]) => [sem(k), v]));
+  const ids = [...new Set(Object.values(geo.provincias).map(p => p.ipcn))];
+  const lote = await api.lote(ids, "2023-01");
+  for (const [id, p] of Object.entries(geo.provincias)) {
+    const c = pop[sem(p.nome)], o = oge[sem(p.nome)];
+    const obs = lote[p.ipcn]?.observacoes || [];
+    const u12 = obs.slice(-12);
+    P[id] = {
+      ...p, obs,
+      pop: c?.populacao ?? null, municipios: c?.municipios?.length ?? null,
+      oge: o ?? null, ogepc: o != null && c ? o * 1e9 / c.populacao : null,
+      mes: obs.at(-1)?.valor ?? null, periodo: obs.at(-1)?.periodo ?? null,
+      ano: u12.length === 12 ? (u12.reduce((a, x) => a * (1 + x.valor / 100), 1) - 1) * 100 : null,
+    };
   }
+  for (const b of document.querySelectorAll(".toolbar button")) b.addEventListener("click", () => {
+    modo = b.dataset.mode;
+    document.querySelectorAll(".toolbar button").forEach(x => x.classList.toggle("on", x === b));
+    render();
+  });
   render();
-
-  // toolbar mode switch
-  for (const b of document.querySelectorAll(".toolbar button")) {
-    b.addEventListener("click", () => {
-      mode = b.dataset.mode;
-      document.querySelectorAll(".toolbar button").forEach(x => x.classList.toggle("on", x === b));
-      render();
-    });
-  }
 })();
 
-function valorAtual(d) {
-  if (!d?.obs?.length) return null;
-  if (mode === "mes") return d.last?.valor;
-  // Acumulada: soma dos últimos 12 meses de variações (aproximação)
-  const ult = d.obs.slice(-12);
-  return ult.reduce((a, o) => a + (o.valor || 0), 0);
-}
-
 function render() {
+  const M = MODOS[modo];
+  document.getElementById("nota-modo").innerHTML = `<strong>${M.rot}.</strong> ${M.nota}`;
   const svg = document.getElementById("mapa");
   svg.innerHTML = "";
-  svg.setAttribute("viewBox", paths.viewBox);
-
-  const vals = Object.entries(dadosPorProv).map(([sid, d]) => [sid, valorAtual(d)]).filter(([_, v]) => v != null);
-  const minV = Math.min(...vals.map(([_, v]) => v));
-  const maxV = Math.max(...vals.map(([_, v]) => v));
-
-  // paths
-  for (const [sid, info] of Object.entries(paths.paths)) {
-    const v = valorAtual(dadosPorProv[sid]);
-    const t = v != null ? (v - minV) / (maxV - minV || 1) : null;
-    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    p.setAttribute("d", info.d);
-    p.setAttribute("data-sid", sid);
-    p.setAttribute("data-valor", v ?? "");
-    p.setAttribute("fill", cor(t));
-    p.setAttribute("tabindex", "0");
-    p.setAttribute("role", "button");
-    p.setAttribute("aria-label", `${info.nome}: ${v != null ? fmt(v,2) + '%' : 'sem dados'}`);
-    svg.appendChild(p);
+  svg.setAttribute("viewBox", geo.viewBox);
+  const vals = Object.values(P).map(p => p[modo]).filter(v => v != null);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const esc = (v) => modo === "pop" || modo === "oge" ? Math.sqrt((v - lo) / (hi - lo || 1)) : (v - lo) / (hi - lo || 1);
+  for (const [id, p] of Object.entries(P)) {
+    const v = p[modo];
+    const el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    el.setAttribute("d", p.d);
+    el.dataset.sid = id;
+    el.setAttribute("fill", cor(v != null ? esc(v) : null, M.grad));
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", `${p.nome}: ${v != null ? M.un(v) : "sem dados"}`);
+    svg.appendChild(el);
   }
-
-  // labels nas províncias grandes (calculados a partir do bbox)
-  for (const [sid, info] of Object.entries(paths.paths)) {
-    const tmp = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    tmp.setAttribute("d", info.d);
-    svg.appendChild(tmp);
-    const bb = tmp.getBBox();
-    svg.removeChild(tmp);
-    if (bb.width * bb.height < 1800) continue; // só nas grandes
-    const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    label.setAttribute("class", bb.width * bb.height > 6000 ? "label" : "label-sm");
-    label.setAttribute("x", bb.x + bb.width/2);
-    label.setAttribute("y", bb.y + bb.height/2);
-    label.setAttribute("text-anchor", "middle");
-    label.textContent = info.nome;
-    svg.appendChild(label);
+  for (const p of Object.values(P)) {
+    if (p.area < 2500) continue;
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("class", p.area > 12000 ? "label" : "label-sm");
+    t.setAttribute("x", p.cx); t.setAttribute("y", p.cy); t.setAttribute("text-anchor", "middle");
+    t.textContent = p.nome;
+    svg.appendChild(t);
   }
+  document.getElementById("legmin").textContent = M.un(lo);
+  document.getElementById("legmax").textContent = M.un(hi);
+  document.getElementById("legbar").style.background = gradCss(M.grad);
+  const per = Object.values(P).find(p => p.periodo)?.periodo;
+  document.getElementById("ref").innerHTML = modo === "pop" ? "Censo 2024" : modo.startsWith("oge") ? "Proposta de OGE 2027" : `último mês: <strong>${per || "—"}</strong>`;
 
-  // legenda
-  document.getElementById("legmin").textContent = fmt(minV, 2) + "%";
-  document.getElementById("legmax").textContent = fmt(maxV, 2) + "%";
-  document.getElementById("legbar").style.background = gradientCss();
-  const anyLast = Object.values(dadosPorProv).find(d => d.last)?.last?.periodo;
-  document.getElementById("periodo-ref").textContent = anyLast || "—";
-
-  // ranking
-  const rank = Object.entries(dadosPorProv)
-    .map(([sid, d]) => [sid, d, valorAtual(d)])
-    .filter(([_, __, v]) => v != null)
-    .sort((a, b) => a[2] - b[2]);
-  const rankEl = document.getElementById("rank");
-  rankEl.innerHTML = "";
-  for (const [sid, d, v] of rank) {
-    const t = (v - minV) / (maxV - minV || 1);
+  const rank = Object.entries(P).filter(([, p]) => p[modo] != null).sort((a, b) => b[1][modo] - a[1][modo]);
+  const ol = document.getElementById("rank");
+  ol.innerHTML = "";
+  for (const [id, p] of rank) {
     const li = document.createElement("li");
-    li.dataset.sid = sid;
-    li.innerHTML = `<button type="button"><span><span class="dot" style="background:${cor(t)}"></span>${d.nome}</span><span style="color:#4B5563">${fmt(v,2)}%</span></button>`;
-    li.querySelector("button").addEventListener("click", () => mostrar(sid));
-    rankEl.appendChild(li);
+    li.dataset.sid = id;
+    const herda = (modo === "mes" || modo === "ano") && p.antiga;
+    li.innerHTML = `<button type="button"><span><span class="dot" style="background:${cor(esc(p[modo]), M.grad)}"></span>${p.nome}${herda ? ' <span style="color:#7A4B00;font-size:12px">(' + p.antiga + ')</span>' : ""}</span><span style="color:#4B5563;font-family:'IBM Plex Mono',monospace;font-size:13px">${M.un(p[modo])}</span></button>`;
+    li.querySelector("button").addEventListener("click", () => mostrar(id));
+    ol.appendChild(li);
   }
-
-  mostrar("ine_ipcn_luanda");
+  mostrar(sel);
 }
 
 const tt = document.getElementById("tt");
-document.getElementById("mapa").addEventListener("pointermove", (e) => {
-  const p = e.target.closest("path[data-sid]");
-  if (!p) { tt.classList.remove("on"); return; }
-  const sid = p.dataset.sid;
-  const d = dadosPorProv[sid];
-  const v = valorAtual(d);
-  tt.innerHTML = `<strong>${d?.nome || sid}</strong><span class="v">${v != null ? fmt(v,2)+'%' : 'sem dados'}</span>`;
-  const rect = document.getElementById("map-area").getBoundingClientRect();
-  tt.style.left = (e.clientX - rect.left) + "px";
-  tt.style.top = (e.clientY - rect.top) + "px";
+const mapa = document.getElementById("mapa");
+mapa.addEventListener("pointermove", (e) => {
+  const el = e.target.closest("path[data-sid]");
+  if (!el) { tt.classList.remove("on"); return; }
+  const p = P[el.dataset.sid], v = p[modo];
+  tt.innerHTML = `<strong>${p.nome}</strong><span class="v">${v != null ? MODOS[modo].un(v) : "sem dados"}</span>`;
+  const r = document.getElementById("map-area").getBoundingClientRect();
+  tt.style.left = (e.clientX - r.left) + "px"; tt.style.top = (e.clientY - r.top) + "px";
   tt.classList.add("on");
 });
-document.getElementById("mapa").addEventListener("keydown", (e) => {
-  const sid = e.target.closest("path[data-sid]")?.dataset.sid;
-  if (sid && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); mostrar(sid); }
-});
-document.getElementById("mapa").addEventListener("pointerleave", () => tt.classList.remove("on"));
-document.getElementById("mapa").addEventListener("click", (e) => {
-  const sid = e.target.closest("path[data-sid]")?.dataset.sid;
-  if (sid) mostrar(sid);
+mapa.addEventListener("pointerleave", () => tt.classList.remove("on"));
+mapa.addEventListener("click", (e) => { const id = e.target.closest("path[data-sid]")?.dataset.sid; if (id) mostrar(id); });
+mapa.addEventListener("keydown", (e) => {
+  const id = e.target.closest("path[data-sid]")?.dataset.sid;
+  if (id && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); mostrar(id); }
 });
 
-function mostrar(sid) {
-  const svg = document.getElementById("mapa");
-  for (const p of svg.querySelectorAll("path")) p.classList.toggle("sel", p.dataset.sid === sid);
-  for (const li of document.querySelectorAll("#rank li")) li.classList.toggle("sel", li.dataset.sid === sid);
-  const d = dadosPorProv[sid];
-  if (!d) return;
-  const v = valorAtual(d);
-  const nova = NOVAS_ASSOCIADAS[sid];
-  document.getElementById("prov-nome").innerHTML = `${d.nome}${nova ? ` <span class="tag-nova" title="${nova.nota}">+ ${nova.nova}</span>` : ""}`;
-  document.getElementById("prov-valor").textContent = v != null ? fmt(v,2) + "%" : "—";
-  document.getElementById("prov-periodo").textContent = d.last ? `IPCN · ${mode === "mes" ? "variação mensal" : "soma 12 meses"} · ${d.last.periodo}` : "sem dados";
-  drawSparkline(document.getElementById("info").querySelector(".spark svg"), d.obs);
+function mostrar(id) {
+  sel = id;
+  for (const el of mapa.querySelectorAll("path")) el.classList.toggle("sel", el.dataset.sid === id);
+  for (const li of document.querySelectorAll("#rank li")) li.classList.toggle("sel", li.dataset.sid === id);
+  const p = P[id]; if (!p) return;
+  const M = MODOS[modo], v = p[modo];
+  document.getElementById("prov-nome").innerHTML = p.nome + (p.antiga ? ` <span class="tag-nova" title="Criada em 2024 a partir de ${p.antiga}">Nova · 2024</span>` : "");
+  document.getElementById("prov-valor").textContent = v != null ? M.un(v) : "—";
+  const inf = modo === "mes" || modo === "ano";
+  document.getElementById("prov-periodo").textContent = inf
+    ? `IPC ${p.antiga ? "de " + p.antiga + " (o INE ainda não separa)" : "provincial"} · ${p.periodo || "sem dados"}`
+    : M.rot;
+  const sp = document.getElementById("info").querySelector(".spark svg");
+  sp.innerHTML = "";
+  if (inf && p.obs.length) drawSparkline(sp, p.obs);
+  const linhas = [
+    ["População", p.pop != null ? nf.format(p.pop) : "—"],
+    ["Municípios", p.municipios ?? "—"],
+    ["OGE 2027", p.oge != null ? fmt(p.oge, 1) + " mil M Kz" : "—"],
+    ["Por habitante", p.ogepc != null ? nf.format(Math.round(p.ogepc)) + " Kz" : "—"],
+    ["Inflação mensal", p.mes != null ? fmt(p.mes, 2) + "%" + (p.antiga ? "*" : "") : "—"],
+  ];
+  document.getElementById("prov-ficha").innerHTML = linhas.map(([k, x]) => `<dt style="color:#4B5563">${k}</dt><dd style="margin:0;font-family:'IBM Plex Mono',monospace">${x}</dd>`).join("")
+    + (p.antiga ? `<dd style="grid-column:1/-1;margin:4px 0 0;font-size:12px;color:#7A4B00">* IPC de ${p.antiga}. Criada em 2024; o INE ainda publica nas fronteiras antigas.</dd>` : "");
   const link = document.getElementById("prov-link");
-  link.href = `/painel.html?s=${sid}`;
-  link.hidden = false;
+  link.href = `/serie/${p.ipcn}`; link.hidden = false;
 }
 </script>
 </body>

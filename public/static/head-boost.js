@@ -12,28 +12,9 @@
   };
   const has = (sel) => !!head.querySelector(sel);
 
-  // Descrições por página (SEO)
-  const DESCRICOES = {
-    "/": "Os dados oficiais de Angola, finalmente legíveis. Painel macroeconómico, orçamento desmontado e catálogo MINFIN, com a fonte identificada em cada série.",
-    "/index.html": "Os dados oficiais de Angola, finalmente legíveis. Painel macroeconómico, orçamento desmontado e catálogo MINFIN.",
-    "/painel.html": "Painel macroeconómico de Angola — inflação, câmbio USD/AOA, PIB, taxa BNA, desemprego, OGE. Dados oficiais do INE, BNA, FMI e Banco Mundial.",
-    "/orcamento.html": "Desmontador do Orçamento Geral do Estado de Angola 2011-2026. Para onde vai o dinheiro público: educação, saúde, defesa, serviço da dívida, por ano.",
-    "/pdfs.html": "Catálogo de 331 PDFs oficiais do MINFIN de Angola — OGE 2010-2026, relatórios trimestrais de execução (REOGE) e Conta Geral do Estado (CGE).",
-    "/regional.html": "Inflação por província em Angola. Variação mensal e acumulada do IPCN nas 18 províncias. Fonte: INE Angola.",
-    "/comparar.html": "Comparador de séries estatísticas — põe duas fontes lado a lado e vê onde divergem. Útil para investigar revisões e metodologias diferentes.",
-    "/series.html": "Catálogo completo de todas as séries estatísticas disponíveis sobre Angola na API Dados da Banda.",
-    "/api.html": "API pública e gratuita de dados sobre Angola. Gera uma chave, faz o pedido e recebe JSON ou CSV com a fonte de cada valor.",
-    "/metodologia.html": "Como recolhemos, verificamos e publicamos os dados oficiais de Angola. Estado de cada fonte e processo de autorização.",
-    "/legislacao.html": "Base de dados de legislação angolana em preparação. Fontes oficiais pendentes de autorização.",
-    "/sobre.html": "Projecto independente de dados abertos sobre Angola. Como surgiu, quem está por trás e como contribuir.",
-    "/faq.html": "Perguntas frequentes sobre o Dados da Banda — como usar a API, de onde vêm os dados, como reportar erros.",
-    "/contacto.html": "Contactar o Dados da Banda — reportar erros, sugerir séries, pedir colaboração.",
-    "/privacidade.html": "Política de privacidade do Dados da Banda. O que guardamos e o que não guardamos.",
-    "/economico.html": "Modo económico — sem imagens, gráficos nem animações. Para ligações lentas ou planos de dados limitados.",
-    "/404.html": "Página não encontrada.",
-  };
-  const pathname = location.pathname.endsWith("/") ? location.pathname : location.pathname;
-  const desc = DESCRICOES[pathname] || DESCRICOES["/"];
+  // As metas de SEO (descrição, canonical, Open Graph, JSON-LD) estão no HTML de cada página,
+  // escritas por scripts/seo.py. Aqui fica só um recurso para páginas que ainda não as tenham.
+  const desc = "Dados abertos sobre Angola: séries oficiais e documentos do Estado, cada valor com fonte e data.";
 
   // Favicon
   if (!has('link[rel="icon"]')) add("link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" });
@@ -67,23 +48,6 @@
 
   // Canonical
   if (!has('link[rel="canonical"]')) add("link", { rel: "canonical", href: url });
-
-  // JSON-LD: organização (todas as páginas) + Dataset (quando aplicável)
-  if (!has('script[type="application/ld+json"]')) {
-    const ld = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Dados da Banda",
-      "url": location.origin,
-      "logo": location.origin + "/favicon.svg",
-      "description": "Dados abertos sobre Angola — legislação, estatística e finanças públicas.",
-      "sameAs": []
-    };
-    const s = document.createElement("script");
-    s.type = "application/ld+json";
-    s.textContent = JSON.stringify(ld);
-    head.appendChild(s);
-  }
 
   // Estilo partilhado (hamburger, skip-link, hover/focus, dropdown mobile)
   const style = document.createElement("style");

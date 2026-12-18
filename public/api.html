@@ -4,6 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>API pública e gratuita — Dados da Banda</title>
+<!-- seo -->
+<meta name="description" content="API pública e gratuita com 278 séries sobre Angola em JSON ou CSV, com fonte, unidade e data de recolha em cada valor. Sem registo para uso básico.">
+<link rel="canonical" href="https://dadosdabanda.vercel.app/api.html">
+<meta property="og:site_name" content="Dados da Banda">
+<meta property="og:locale" content="pt_AO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="API de dados abertos sobre Angola · Dados da Banda">
+<meta property="og:description" content="API pública e gratuita com 278 séries sobre Angola em JSON ou CSV, com fonte, unidade e data de recolha em cada valor. Sem registo para uso básico.">
+<meta property="og:url" content="https://dadosdabanda.vercel.app/api.html">
+<meta property="og:image" content="https://dadosdabanda.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="API de dados abertos sobre Angola · Dados da Banda">
+<meta name="twitter:description" content="API pública e gratuita com 278 séries sobre Angola em JSON ou CSV, com fonte, unidade e data de recolha em cada valor. Sem registo para uso básico.">
+<meta name="twitter:image" content="https://dadosdabanda.vercel.app/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#14274E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "@id": "https://dadosdabanda.vercel.app/api.html", "url": "https://dadosdabanda.vercel.app/api.html", "name": "API de dados abertos sobre Angola", "description": "API pública e gratuita com 278 séries sobre Angola em JSON ou CSV, com fonte, unidade e data de recolha em cada valor. Sem registo para uso básico.", "inLanguage": "pt-AO", "isPartOf": {"@id": "https://dadosdabanda.vercel.app/#site"}, "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}, "dateModified": "2026-12-18", "documentation": "https://dadosdabanda.vercel.app/docs"}</script>
+<!-- /seo -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
 <style>
@@ -20,13 +40,13 @@
 .pill { background: var(--pill-bg); border-radius: 999px; padding: 6px 12px; font-size: 14px; display: inline-block; }
 body.econ .code-block { background: #000; color: #fff; }
 </style>
-<script src="/static/head-boost.js?v=6"></script>
+<script src="/static/head-boost.js?v=7"></script>
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
     <a href="/" class="ddb-logo" aria-label="Dados da Banda, página inicial">Dados da Banda</a>
-    <nav class="nav"><a href="/painel.html">Painel</a><a href="/orcamento.html">Orçamento</a><a href="/regional.html">Províncias</a><a href="/comparar.html">Comparar</a><a href="/pdfs.html">Documentos</a><a href="/api.html">API</a><a href="/metodologia.html">Metodologia</a></nav>
+    <nav class="nav"><a href="/painel.html">Painel</a><a href="/orcamento.html">Orçamento</a><a href="/regional.html">Províncias</a><a href="/comparar.html">Comparar</a><a href="/documentos.html">Documentos</a><a href="/api.html">API</a><a href="/metodologia.html">Metodologia</a></nav>
     
   </div>
 </header>
@@ -71,7 +91,7 @@ body.econ .code-block { background: #000; color: #fff; }
       <span class="pill">PIB</span>
       <span class="pill">População</span>
       <span class="pill">Dívida pública</span>
-      <span class="pill">Legislação (pendente)</span>
+      <span class="pill">Censo 2024</span>
       <span class="pill">Orçamento 2011-2027</span>
     </div>
     <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap">
