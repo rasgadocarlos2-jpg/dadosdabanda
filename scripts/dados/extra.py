@@ -132,6 +132,19 @@ def oge(escrever):
               "unidade": "biliões Kz", "tema": "orcamento", "fonte_id": "minfin_cge", "url_consulta": CGE_URL},
              sorted((a, round(v["total"]["pago"] / 1000, 3)) for a, v in ex.items()))
     ids.append("oge_executado_total")
+    rotulos = {"total": "Total", "servicos_publicos": "Serviços Públicos Gerais", "defesa": "Defesa",
+               "seguranca": "Segurança e Ordem Pública", "educacao": "Educação", "saude": "Saúde",
+               "protecao_social": "Protecção Social", "habitacao": "Habitação e Serviços Comunitários",
+               "economico": "Assuntos Económicos", "divida": "Serviço da dívida"}
+    fases = {"orc": "dotação inicial", "liq": "liquidado", "pago": "pago"}
+    for k, rot in rotulos.items():
+        for fase, nome_fase in fases.items():
+            sid = f"cge_{fase}_{k}"
+            escrever({"id": sid, "nome": f"CGE — {rot}: {nome_fase}", "unidade": "mil milhões Kz", "tema": "orcamento",
+                      "fonte_id": "minfin_cge", "url_consulta": CGE_URL,
+                      "notas": "Conta Geral do Estado, Anexo 11 (execução por função)."},
+                     sorted((a, v[k][fase]) for a, v in ex.items() if k in v))
+            ids.append(sid)
 
     # OGE 2027 por província (ficheiro próprio para a página Províncias)
     loc = {k: round(v / 1e9, 2) for k, v in o27["local"].items() if k != "Total Geral"}

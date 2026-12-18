@@ -32,6 +32,36 @@
   <url><loc>https://dadosdabanda.vercel.app/serie/censo_registo_0_4</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dadosdabanda.vercel.app/serie/censo_registo_nascimento</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dadosdabanda.vercel.app/serie/censo_tamanho_agregado</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_liq_defesa</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_liq_divida</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_liq_economico</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_liq_educacao</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_liq_habitacao</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_liq_protecao_social</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_liq_saude</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_liq_seguranca</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_liq_servicos_publicos</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_liq_total</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_orc_defesa</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_orc_divida</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_orc_economico</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_orc_educacao</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_orc_habitacao</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_orc_protecao_social</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_orc_saude</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_orc_seguranca</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_orc_servicos_publicos</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_orc_total</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_pago_defesa</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_pago_divida</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_pago_economico</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_pago_educacao</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_pago_habitacao</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_pago_protecao_social</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_pago_saude</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_pago_seguranca</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_pago_servicos_publicos</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dadosdabanda.vercel.app/serie/cge_pago_total</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dadosdabanda.vercel.app/serie/diamantes_producao</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dadosdabanda.vercel.app/serie/eleicoes_mpla_deputados</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://dadosdabanda.vercel.app/serie/eleicoes_mpla_pct</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
