@@ -222,4 +222,10 @@ if _STATIC.exists() and (_STATIC / "static").exists():
         f = _STATIC / f"{page}.html"
         if page in PAGES and f.exists():
             return FileResponse(f)
-        return FileResponse(_STATIC / "404.html", status_code=404)
+        nf = _STATIC / "404.html"
+        if nf.exists():
+            return FileResponse(nf, status_code=404)
+        # Na Vercel a função só leva public/static/dados: o 404.html não está no pacote.
+        return HTMLResponse('<!doctype html><meta charset="utf-8"><title>Página não encontrada · Dados da Banda</title>'
+                            '<meta name="robots" content="noindex"><p>Página não encontrada. '
+                            '<a href="/">Voltar ao início</a>.</p>', status_code=404)
