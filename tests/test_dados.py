@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 """A API e o site leem os ficheiros estáticos em public/static/dados."""
 from fastapi.testclient import TestClient
 
@@ -78,8 +80,22 @@ def test_paginas_tem_metas_estaticas():
     from pathlib import Path
     for f in Path("public").glob("*.html"):
         t = f.read_text(encoding="utf-8")
-        if f.stem in ("diploma",):
+        if f.stem in ("diploma", "embed"):  # embed: vai dentro de outros sites, noindex
             continue
         assert "<!-- seo -->" in t, f.name
         if f.stem != "404":
             assert '<meta name="description"' in t and '<link rel="canonical"' in t and "application/ld+json" in t, f.name
+
+
+def test_eleicoes_2022_totais_batem():
+    d = json.loads(Path("public/static/dados/eleicoes-2022.json").read_text(encoding="utf-8"))
+    assert sum(p[1] for p in d["partidos"]) == d["validos"]
+    assert d["validos"] + d["brancos"] + d["nulos"] == d["votantes"]
+    assert sum(p[2] for p in d["partidos"]) == 220
+
+
+def test_alertas_e_emprego():
+    a = json.loads(Path("public/static/dados/alertas.json").read_text(encoding="utf-8"))
+    assert {"coleccoes_paradas", "site_atrasado", "series_antigas", "revisoes"} <= set(a)
+    e = json.loads(Path("public/static/dados/s/ine_iea_desemprego.json").read_text(encoding="utf-8"))
+    assert e["periodicidade"] == "trimestral" and e["observacoes"][-1]["periodo"] == "2026-09"

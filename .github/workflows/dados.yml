@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: dados
@@ -32,6 +33,18 @@ jobs:
         run: python scripts/dados/documentos.py
       - name: Metas de SEO e llms.txt
         run: python scripts/seo.py
+      - name: Vigiar fontes (colecções paradas, site atrasado, valores revistos)
+        run: |
+          git show HEAD:public/static/dados/alertas.json > /tmp/alertas_antes.json 2>/dev/null || echo '{}' > /tmp/alertas_antes.json
+          python scripts/vigiar.py --novos /tmp/alertas_antes.json > /tmp/alertas_novos.md
+      - name: Abrir aviso com os alertas novos
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s /tmp/alertas_novos.md ]; then
+            gh issue create --title "Alertas das fontes: $(date -u +%F)" --body-file /tmp/alertas_novos.md
+          fi
       - name: Testes dos dados
         run: |
           pip install -r requirements.txt

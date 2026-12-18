@@ -1,0 +1,51 @@
+{
+ "eleicao": "Eleições gerais de 24 de Agosto de 2022",
+ "fonte": "Comissão Nacional Eleitoral (CNE), acta de apuramento nacional de 29 de Agosto de 2022",
+ "inscritos": 14399391,
+ "votantes": 6454109,
+ "validos": 6272104,
+ "brancos": 107746,
+ "nulos": 74259,
+ "partidos": [
+  [
+   "MPLA",
+   3209429,
+   124
+  ],
+  [
+   "UNITA",
+   2756786,
+   90
+  ],
+  [
+   "PRS",
+   71351,
+   2
+  ],
+  [
+   "FNLA",
+   66337,
+   2
+  ],
+  [
+   "PHA",
+   63749,
+   2
+  ],
+  [
+   "CASA-CE",
+   47446,
+   0
+  ],
+  [
+   "APN",
+   30139,
+   0
+  ],
+  [
+   "P-Njango",
+   26867,
+   0
+  ]
+ ]
+}

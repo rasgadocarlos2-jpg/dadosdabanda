@@ -184,9 +184,11 @@ def _folha(ws):
 def ine(escrever):
     import openpyxl
     ids = []
-    f = RAIZ / "ine_ipcn_set2026.xlsx"
-    if not f.exists():
+    # o Excel mais recente do IPCN que estiver na raiz (ine_ipcn_<mes><ano>.xlsx)
+    fs = sorted(RAIZ.glob("ine_ipcn_*.xlsx"), key=lambda p: p.stat().st_mtime)
+    if not fs:
         return ids
+    f = fs[-1]
     wb = openpyxl.load_workbook(f, data_only=True, read_only=True)
     nac = _folha(wb["Serie_IPCN_2015_2025"])
     base = {"tema": "precos", "fonte_id": "ine", "url_consulta": INE_IPC, "periodicidade": "mensal"}

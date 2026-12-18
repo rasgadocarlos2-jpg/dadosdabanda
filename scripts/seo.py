@@ -78,6 +78,8 @@ def paginas(n):
         "privacidade": ("Privacidade", "Política de privacidade do Dados da Banda: o que guardamos e o que não guardamos.", "WebPage"),
         "estatuto": ("Estatuto editorial", "Estatuto editorial do Dados da Banda: independência, rigor, correcções e relação com as fontes.", "WebPage"),
         "correcoes": ("Registo de correcções", "Erros confirmados nos dados e nos textos do Dados da Banda, do mais recente para o mais antigo.", "WebPage"),
+        "eleicoes": ("Eleições gerais de 2022 em Angola: resultados oficiais", "Votos, percentagens e deputados de cada partido nas eleições gerais de Angola de 24 de Agosto de 2022, segundo a acta da CNE. Participação de 44,82%.", "Dataset"),
+        "estado": ("Estado das fontes de dados de Angola", "Que publicações oficiais de Angola deixaram de sair, onde o site ficou atrás da fonte e que números já publicados foram revistos. Verificado todas as semanas.", "WebPage"),
         "economico": ("Modo económico", "Versão leve do Dados da Banda, sem gráficos nem imagens, para ligações lentas ou pacotes de dados limitados.", "WebPage"),
         "diploma": ("Diploma", "Página de diploma legal do Dados da Banda.", "WebPage"),
     }

@@ -82,6 +82,7 @@
     @media (min-width: 721px) { header nav { justify-content: flex-end; } }
     footer > div { justify-content: center; text-align: center; align-items: center; }
     footer > div > span:first-child { flex: 1 1 100% !important; color: #CBD2D9; margin-bottom: 4px; }
+    footer > div > .ddb-feito { flex: 1 1 100%; margin-top: 10px; padding-top: 12px; border-top: 1px solid #ffffff26; font: 600 13px 'IBM Plex Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #F0C04F; }
     footer > div > a { opacity: .92; } footer > div > a:hover { opacity: 1; color: #F0C04F !important; }
     main p { text-wrap: pretty; }
     main h1, main h2 { text-wrap: balance; }
@@ -239,4 +240,30 @@
   const arrancar = () => { equipar(); for (const ms of [800, 2000, 4000, 8000]) setTimeout(equipar, ms); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar);
   else arrancar();
+
+  // ===== Incorporar um gráfico noutro site (iframe para /embed.html) =====
+  window.ddbIncorporar = (id) => {
+    if (!id) return;
+    const url = `${location.origin}/embed.html?s=${encodeURIComponent(id)}`;
+    const codigo = `<iframe src="${url}" width="100%" height="420" style="border:1px solid #E3E6EA;border-radius:8px;max-width:760px" loading="lazy" title="Gráfico: Dados da Banda"></iframe>`;
+    let d = document.getElementById("ddb-inc");
+    if (!d) {
+      d = document.createElement("dialog"); d.id = "ddb-inc";
+      d.style.cssText = "border:0;border-radius:12px;padding:24px;max-width:640px;width:calc(100% - 32px);color:#14274E;font-family:'IBM Plex Sans',sans-serif";
+      document.body.appendChild(d);
+    }
+    d.innerHTML = `<h2 style="margin:0 0 6px;font-size:20px">Incorporar este gráfico</h2>
+      <p style="margin:0 0 12px;color:#4B5563;font-size:15px">Copia o código e cola-o no teu site, blogue ou artigo. O gráfico actualiza-se sozinho quando saem dados novos e mostra sempre a fonte.</p>
+      <textarea readonly rows="4" style="width:100%;box-sizing:border-box;font:500 13px 'IBM Plex Mono',monospace;border:1px solid #CBD2D9;border-radius:8px;padding:10px">${codigo.replace(/</g, "&lt;")}</textarea>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap">
+      <a class="btn" href="${url}" target="_blank" rel="noopener" style="font:600 15px 'IBM Plex Sans',sans-serif;border:1px solid #14274E;border-radius:8px;padding:10px 16px;color:#14274E">Pré-visualizar</a>
+      <button type="button" data-c style="font:600 15px 'IBM Plex Sans',sans-serif;background:#B80F2D;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer">Copiar código</button>
+      <button type="button" data-f style="font:600 15px 'IBM Plex Sans',sans-serif;background:#fff;border:1px solid #CBD2D9;border-radius:8px;padding:10px 16px;cursor:pointer">Fechar</button></div>`;
+    d.querySelector("[data-f]").onclick = () => d.close();
+    d.querySelector("[data-c]").onclick = async (e) => {
+      try { await navigator.clipboard.writeText(codigo); } catch { d.querySelector("textarea").select(); document.execCommand("copy"); }
+      e.target.textContent = "Copiado ✓";
+    };
+    d.showModal();
+  };
 })();

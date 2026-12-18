@@ -211,7 +211,7 @@ if _STATIC.exists() and (_STATIC / "static").exists():
 
     PAGES = {"", "index", "painel", "api", "metodologia", "contacto", "privacidade",
              "legislacao", "orcamento", "economico", "diploma", "sobre", "faq",
-             "comparar", "series", "regional", "pdfs", "estatuto", "correcoes", "fontes", "documentos", "404"}
+             "comparar", "series", "regional", "pdfs", "estatuto", "correcoes", "fontes", "documentos", "embed", "estado", "eleicoes", "404"}
 
     @app.get("/", include_in_schema=False)
     def _home():

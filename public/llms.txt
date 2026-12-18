@@ -1,14 +1,14 @@
 # Dados da Banda
 
-> Dados abertos sobre Angola. 278 séries estatísticas oficiais e 1697 documentos de 6 organismos do Estado, cada valor com fonte, unidade e data de recolha. Projecto independente, código aberto, em português.
+> Dados abertos sobre Angola. 283 séries estatísticas oficiais e 1697 documentos de 6 organismos do Estado, cada valor com fonte, unidade e data de recolha. Projecto independente, código aberto, em português.
 
 Para citar: "Dados da Banda, a partir de <fonte original>, consultado em <data>". A fonte original de cada série vem na ficha e na API.
 Catálogo actualizado em 2026-12-18.
 
 ## Valores recentes
 
-- Inflação mensal nacional (IPCN): 0,68 % (2026-09, INE Angola)
-- Inflação homóloga (IPCN): 8,43 % (2026-09, INE Angola)
+- Inflação mensal nacional (IPCN): 0,76 % (2026-11, INE Angola)
+- Inflação homóloga (IPCN): 8,05 % (2026-11, INE Angola)
 - Câmbio USD/AOA: 912,9919 Kz por USD (2026-12, Frankfurter · referência BNA)
 - Taxa BNA: 14 % (2026-11, Banco Nacional de Angola)
 - Despesa total do OGE: 37 337,3 mil milhões Kz (2027, MINFIN — Orçamento Geral do Estado)
@@ -20,7 +20,7 @@ Catálogo actualizado em 2026-12-18.
 - [Orçamento Geral do Estado 2011-2027](https://dadosdabanda.vercel.app/orcamento.html): despesa por função, execução (Conta Geral do Estado), dívida, receita petrolífera, OGE 2027 por província
 - [Angola por província](https://dadosdabanda.vercel.app/regional.html): 21 províncias, população do Censo 2024, OGE 2027 por habitante, inflação provincial
 - [Documentos oficiais](https://dadosdabanda.vercel.app/documentos.html): 1697 documentos (MINFIN, INE, BNA, UGD, Diário da República, Tribunal de Contas) e o que falta publicar
-- [Catálogo de séries](https://dadosdabanda.vercel.app/series.html): as 278 séries por tema
+- [Catálogo de séries](https://dadosdabanda.vercel.app/series.html): as 283 séries por tema
 - [Fontes](https://dadosdabanda.vercel.app/fontes.html): inventário das fontes de dados sobre Angola
 - [Metodologia](https://dadosdabanda.vercel.app/metodologia.html): recolha, unidades, revisões e limites
 - [Correcções](https://dadosdabanda.vercel.app/correcoes.html): erros confirmados e corrigidos
@@ -48,10 +48,10 @@ Catálogo actualizado em 2026-12-18.
 - populacao: 20
 - moeda: 16
 - governacao: 15
+- trabalho: 14
 - educacao: 12
 - energia: 11
 - petroleo: 9
-- trabalho: 9
 - comercio: 9
 - financas: 8
 - infraestruturas: 7

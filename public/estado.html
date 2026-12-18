@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estado das fontes: o que parou, o que mudou · Dados da Banda</title>
+<!-- seo -->
+<meta name="description" content="Que publicações oficiais de Angola deixaram de sair, onde o site ficou atrás da fonte e que números já publicados foram revistos. Verificado todas as semanas.">
+<link rel="canonical" href="https://dadosdabanda.vercel.app/estado.html">
+<meta property="og:site_name" content="Dados da Banda">
+<meta property="og:locale" content="pt_AO">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Estado das fontes de dados de Angola · Dados da Banda">
+<meta property="og:description" content="Que publicações oficiais de Angola deixaram de sair, onde o site ficou atrás da fonte e que números já publicados foram revistos. Verificado todas as semanas.">
+<meta property="og:url" content="https://dadosdabanda.vercel.app/estado.html">
+<meta property="og:image" content="https://dadosdabanda.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Estado das fontes de dados de Angola · Dados da Banda">
+<meta name="twitter:description" content="Que publicações oficiais de Angola deixaram de sair, onde o site ficou atrás da fonte e que números já publicados foram revistos. Verificado todas as semanas.">
+<meta name="twitter:image" content="https://dadosdabanda.vercel.app/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#14274E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://dadosdabanda.vercel.app/estado.html", "url": "https://dadosdabanda.vercel.app/estado.html", "name": "Estado das fontes de dados de Angola", "description": "Que publicações oficiais de Angola deixaram de sair, onde o site ficou atrás da fonte e que números já publicados foram revistos. Verificado todas as semanas.", "inLanguage": "pt-AO", "isPartOf": {"@id": "https://dadosdabanda.vercel.app/#site"}, "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}, "dateModified": "2026-12-18"}</script>
+<!-- /seo -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="/static/head-boost.js?v=10"></script>
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
+a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
+h2{font-size:24px;margin:8px 0 4px}
+.sub{color:#4B5563;font-size:15px;margin:0 0 12px;max-width:780px;line-height:1.5}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:16px}
+.kpi b{display:block;font:500 32px 'IBM Plex Mono',monospace;color:#14274E;line-height:1.1}
+.kpi span{font-size:13px;color:#4B5563}
+.fontes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fonte{background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.fonte .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fonte .sig{font:600 13px 'IBM Plex Mono',monospace;background:#14274E;color:#fff;padding:2px 8px;border-radius:4px}
+.fonte .n{font:500 26px 'IBM Plex Mono',monospace}
+.fonte p{margin:0;font-size:13px;color:#4B5563;line-height:1.45}
+.bar{height:8px;background:#E3E6EA;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#14274E}
+.bar.ok i{background:#2F7D4F}.bar.med i{background:#C98A12}.bar.mau i{background:#B80F2D}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E3E6EA;border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid #F0F2F5;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#4B5563;background:#F8F9FB}
+td.num{font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+details summary{cursor:pointer;color:#B80F2D;font-size:13px}
+details div{font-size:12px;color:#4B5563;margin-top:6px;line-height:1.6}
+.chip{font:600 13px 'IBM Plex Sans',sans-serif;border:1px solid #CBD2D9;background:#fff;color:#14274E;padding:6px 14px;border-radius:999px;cursor:pointer}
+.chip.on{background:#14274E;border-color:#14274E;color:#fff}
+.chip:hover:not(.on){border-color:#B80F2D;color:#B80F2D}
+input[type=search],select{font:400 15px 'IBM Plex Sans',sans-serif;padding:10px 14px;border:1px solid #CBD2D9;border-radius:8px;background:#fff;box-sizing:border-box}
+input[type=search]{width:100%}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+.doc{background:#fff;border:1px solid #E3E6EA;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.doc:hover{border-color:#B80F2D}
+.doc .t{font-weight:500;font-size:15px;line-height:1.3}
+.doc .m{font-size:12px;color:#4B5563;display:flex;gap:8px;flex-wrap:wrap}
+.doc .m .s{font:600 11px 'IBM Plex Mono',monospace;color:#14274E;background:#F3F5F7;padding:1px 6px;border-radius:4px}
+.doc .acc{display:flex;gap:14px;font-size:13px;font-weight:600;margin-top:2px}
+.doc .acc a{color:#B80F2D}
+.aviso{background:#FDF0D2;border:1px solid #7A4B00;color:#7A4B00;border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.5}
+.chart{background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:16px}
+.chart .row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.chart .row .b{height:14px;border-radius:3px;background:#14274E}
+.chart .row .v{font-family:'IBM Plex Mono',monospace;text-align:right}
+</style>
+</head>
+<body>
+<header style="background:#fff;border-bottom:1px solid #E3E6EA"><div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:32px;flex-wrap:wrap">
+<a href="/" class="ddb-logo" aria-label="Dados da Banda, página inicial">Dados da Banda</a>
+<nav style="display:flex;gap:24px;flex:1;flex-wrap:wrap;font-size:15px"><a href="/painel.html">Painel</a><a href="/orcamento.html">Orçamento</a><a href="/regional.html">Províncias</a><a href="/comparar.html">Comparar</a><a href="/documentos.html">Documentos</a><a href="/api.html">API</a><a href="/metodologia.html">Metodologia</a></nav>
+</div></header>
+
+<main style="max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:22px;width:100%;box-sizing:border-box">
+<div>
+<h1 style="margin:0 0 8px;font-size:36px">Estado das fontes</h1>
+<p class="sub">Todas as semanas um robô compara o site com os portais oficiais. Aqui fica à vista o que deixou de ser publicado, onde o site ficou para trás e que números já publicados a fonte mudou. <span id="gerado"></span></p>
+</div>
+<section class="kpis" id="kpis"></section>
+
+<section><h2>O site está atrasado</h2>
+<p class="sub">A fonte já publicou períodos mais recentes do que os que estão nas nossas séries. Estes são os primeiros a corrigir.</p>
+<div id="atrasado"></div></section>
+
+<section><h2>Colecções que deixaram de sair</h2>
+<p class="sub">Publicações regulares cujo último período é mais antigo do que o normal: mais de 3 meses nas mensais, 7 nas trimestrais, 10 nas semestrais e 20 nas anuais.</p>
+<div id="paradas"></div></section>
+
+<section><h2>Números revistos pela fonte</h2>
+<p class="sub">Quando uma fonte muda um valor que já tinha publicado, a mudança fica guardada na ficha da série. Aqui ficam as dos últimos <span id="dias">120</span> dias.</p>
+<div id="revisoes"></div></section>
+
+<section><h2>Séries sem dados recentes</h2>
+<p class="sub">Indicadores em que a própria fonte não publica há muito tempo (mais de 3 anos nas anuais). Continuam no site, mas convém lê-los com essa data em mente.</p>
+<div id="antigas"></div></section>
+
+<p class="sub">Os alertas novos abrem também um aviso no <a href="https://github.com/rasgadocarlos2-jpg/dadosdabanda/issues" style="color:#B80F2D;font-weight:600">repositório público</a>. Correcções de método ficam no <a href="/correcoes.html" style="color:#B80F2D;font-weight:600">registo de correcções</a>. Os dados desta página estão em <a href="/static/dados/alertas.json" style="color:#B80F2D;font-weight:600">alertas.json</a>.</p>
+</main>
+<footer style="margin-top:48px;background:#14274E;color:#fff;padding:24px"><div style="max-width:1200px;margin:0 auto;display:flex;gap:12px 20px;flex-wrap:wrap;font-size:14px"><span style="flex:1 1 280px">Projeto independente de dados abertos. Cada série identifica a sua fonte.</span><a href="/sobre.html" style="color:#fff">Sobre</a><a href="/metodologia.html" style="color:#fff">Metodologia</a><a href="/estatuto.html" style="color:#fff">Estatuto</a><a href="/correcoes.html" style="color:#fff">Correcções</a><a href="/faq.html" style="color:#fff">FAQ</a><a href="/privacidade.html" style="color:#fff">Privacidade</a><a href="/contacto.html" style="color:#fff">Contacto</a><a href="/eleicoes.html" style="color:#fff">Eleições 2022</a><a href="/estado.html" style="color:#fff">Estado das fontes</a><a href="/economico.html" style="color:#fff">Modo económico</a><span class="ddb-feito">Feito pela PlutoLab</span></div></footer>
+<script type="module">
+const nf = (v) => v.toLocaleString("pt-PT", { useGrouping: "always" });
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const tabela = (cab, linhas, vazio) => linhas.length
+  ? `<table><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${linhas.join("")}</tbody></table>`
+  : `<div class="kpi" style="color:#2F7D4F;font-weight:600">${vazio}</div>`;
+const a = await fetch("/static/dados/alertas.json").then(r => r.json());
+const dt = new Date(a.gerado);
+document.getElementById("gerado").textContent = `Última verificação: ${dt.toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" })}.`;
+document.getElementById("dias").textContent = a.regras.revisoes_dias;
+const k = [[a.site_atrasado.reduce((s, x) => s + x.series, 0), "séries do site atrás da fonte"],
+  [a.coleccoes_paradas.length, "colecções oficiais paradas"],
+  [a.revisoes.length, "valores revistos pela fonte"],
+  [a.series_antigas.length, "séries sem dados recentes"]];
+document.getElementById("kpis").innerHTML = k.map(([n, t]) => `<div class="kpi"><b>${nf(n)}</b><span>${t}</span></div>`).join("");
+document.getElementById("atrasado").innerHTML = tabela(["O quê", "No site", "Na fonte", "Séries"],
+  a.site_atrasado.map(x => `<tr><td><strong>${esc(x.nome)}</strong><div style="font-size:12px;color:#4B5563">${esc(x.fonte)}</div></td><td class="num">${esc(x.no_site)}</td><td class="num">${esc(x.na_fonte)}</td><td class="num">${x.series}</td></tr>`),
+  "Nada em atraso: as séries estão ao nível da fonte.");
+document.getElementById("paradas").innerHTML = tabela(["Organismo", "Colecção", "Último período", "Meses sem novo"],
+  a.coleccoes_paradas.map(x => `<tr><td><span class="sig" style="font:600 12px 'IBM Plex Mono',monospace;background:#14274E;color:#fff;padding:2px 8px;border-radius:4px">${esc(x.fonte)}</span></td><td><a href="/documentos.html?fonte=${encodeURIComponent(x.fonte_id)}&q=${encodeURIComponent(x.coleccao)}">${esc(x.coleccao)}</a><div style="font-size:12px;color:#4B5563">${esc(x.periodicidade)}</div></td><td class="num">${esc(x.ultimo_periodo)}</td><td class="num" style="color:${x.meses > 12 ? "#B80F2D" : "#7A4B00"};font-weight:600">${x.meses}</td></tr>`),
+  "Todas as colecções regulares estão em dia.");
+document.getElementById("revisoes").innerHTML = tabela(["Série", "Período", "Antes", "Depois", "Detectado"],
+  a.revisoes.map(x => `<tr><td><a href="/serie/${esc(x.id)}">${esc(x.nome)}</a></td><td class="num">${esc(x.periodo)}</td><td class="num">${esc(x.antes)}</td><td class="num">${esc(x.depois)}</td><td class="num">${esc(x.data)}</td></tr>`),
+  "Nenhum valor revisto nos últimos meses.");
+document.getElementById("antigas").innerHTML = tabela(["Série", "Fonte", "Último dado", "Meses"],
+  a.series_antigas.map(x => `<tr><td><a href="/serie/${esc(x.id)}">${esc(x.nome)}</a></td><td>${esc(x.fonte)}</td><td class="num">${esc(x.ultimo_periodo)}</td><td class="num">${x.meses}</td></tr>`),
+  "Todas as séries têm dados recentes.");
+</script>
+</body>
+</html>

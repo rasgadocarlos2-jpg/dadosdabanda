@@ -8,7 +8,7 @@ MESES = ("Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "A
 NAV = (("/painel.html", "Painel"), ("/orcamento.html", "Orçamento"), ("/regional.html", "Províncias"), ("/comparar.html", "Comparar"),
        ("/pdfs.html", "Documentos"), ("/api.html", "API"), ("/metodologia.html", "Metodologia"))
 RODAPE = (("/sobre.html", "Sobre"), ("/metodologia.html", "Metodologia"), ("/estatuto.html", "Estatuto"), ("/correcoes.html", "Correcções"),
-          ("/faq.html", "FAQ"), ("/privacidade.html", "Privacidade"), ("/contacto.html", "Contacto"), ("/economico.html", "Modo económico"))
+          ("/faq.html", "FAQ"), ("/privacidade.html", "Privacidade"), ("/contacto.html", "Contacto"), ("/eleicoes.html", "Eleições 2022"), ("/estado.html", "Estado das fontes"), ("/economico.html", "Modo económico"))
 CSS = """
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7;line-height:1.5}
 a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
@@ -126,11 +126,11 @@ def pagina(s: dict, atuais: list[dict], revisoes: list[dict]) -> str:
     citacao = f"Dados da Banda. {s['nome']}. Fonte original: {s['fonte']}. Consultado em {data_pt(hoje)}. {url}"
     fonte_lig = f'<a class="btn" href="{escape(s["url_consulta"], quote=True)}" rel="noopener">Ver na fonte</a>' if s.get("url_consulta") else ""
     nav = "".join(f'<a href="{h}" style="">{t}</a>' for h, t in NAV)
-    rod = "".join(f'<a href="{h}" style="color:#fff">{t}</a>' for h, t in RODAPE)
+    rod = "".join(f'<a href="{h}" style="color:#fff">{t}</a>' for h, t in RODAPE) + '<span class="ddb-feito">Feito pela PlutoLab</span>'
     return f"""<!doctype html><html lang="pt-AO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{nome} · Dados da Banda</title><meta name="description" content="{escape(descricao, quote=True)}">
 <link rel="canonical" href="{url}"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="/static/head-boost.js?v=9"></script><style>{CSS}</style>
+<script src="/static/head-boost.js?v=10"></script><style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script></head><body>
 <header style="background:#fff;border-bottom:1px solid #E3E6EA"><div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:32px;flex-wrap:wrap">
 <a href="/" class="ddb-logo" aria-label="Dados da Banda, página inicial">Dados da Banda</a><nav style="display:flex;gap:24px;flex:1;flex-wrap:wrap;font-size:15px">{nav}</nav></div></header>
@@ -141,7 +141,7 @@ def pagina(s: dict, atuais: list[dict], revisoes: list[dict]) -> str:
 <div class="cx"><h2>O que significa</h2><p style="margin:0">{escape(explicar(s))}</p></div>
 </section>
 <section class="cx"><h2>Evolução</h2>{grafico(atuais, desde, s['nome'])}{aviso}
-<div class="acoes" style="margin-top:14px"><a class="btn" href="/painel.html?s={s['id']}">Abrir no painel</a><a class="btn" href="/v1/series/{s['id']}/observacoes?formato=csv">Descarregar CSV</a><a class="btn" href="/v1/series/{s['id']}/observacoes">JSON</a>{fonte_lig}</div></section>
+<div class="acoes" style="margin-top:14px"><a class="btn" href="/painel.html?s={s['id']}">Abrir no painel</a><a class="btn" href="/v1/series/{s['id']}/observacoes?formato=csv">Descarregar CSV</a><a class="btn" href="/v1/series/{s['id']}/observacoes">JSON</a><button class="btn" type="button" onclick="ddbIncorporar('{s['id']}')">Incorporar</button>{fonte_lig}</div></section>
 <section class="cx"><h2>Dados</h2>{tabela}</section>
 <section class="g">
 <div class="cx"><h2>Ficha técnica</h2><dl style="margin:0"><dt class="mut">Fonte</dt><dd style="margin:0 0 8px">{fonte}</dd><dt class="mut">Unidade</dt><dd style="margin:0 0 8px">{unidade}</dd><dt class="mut">Periodicidade</dt><dd style="margin:0 0 8px">{escape(s['periodicidade'])}</dd><dt class="mut">Código</dt><dd style="margin:0"><code>{s['id']}</code></dd></dl></div>
