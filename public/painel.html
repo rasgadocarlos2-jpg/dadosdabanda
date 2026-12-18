@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://dadosdabanda.vercel.app/painel.html", "url": "https://dadosdabanda.vercel.app/painel.html", "name": "Painel macroeconómico de Angola", "description": "Inflação, câmbio do kwanza, taxa BNA, crescimento do PIB, dívida pública e OGE de Angola num painel. Dados do INE, BNA, FMI e Banco Mundial, com fonte em cada série.", "inLanguage": "pt-AO", "isPartOf": {"@id": "https://dadosdabanda.vercel.app/#site"}, "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}, "dateModified": "2026-12-18"}</script>
 <!-- /seo -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="/static/head-boost.js?v=8"></script>
+<script src="/static/head-boost.js?v=9"></script>
 <style>
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
 a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
@@ -211,6 +211,7 @@ async function select(id) {
     document.getElementById("st").innerHTML = `Fonte: ${data.fonte} · unidade: ${data.unidade} · última recolha: ${recolha}${staleBadge}`;
     const src = document.getElementById("src");
     if (data.url_consulta) { src.href = data.url_consulta; src.hidden = false; } else src.hidden = true;
+    window.ddbCSV.chart = () => [["periodo", `${data.nome} (${data.unidade})`, "fonte"], ...data.observacoes.map(o => [o.periodo, o.valor, data.fonte])];
     drawLineChart(document.getElementById("chart"), data.observacoes, { unidade: data.unidade, previsaoDesde: id.startsWith("imf_") ? new Date().getFullYear() : null });
     const ficha = document.getElementById("ficha"); ficha.href = `/serie/${id}`;
     chartEl.setAttribute("aria-busy", "false");

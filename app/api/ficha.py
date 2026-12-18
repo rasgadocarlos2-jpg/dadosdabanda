@@ -130,7 +130,7 @@ def pagina(s: dict, atuais: list[dict], revisoes: list[dict]) -> str:
     return f"""<!doctype html><html lang="pt-AO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{nome} · Dados da Banda</title><meta name="description" content="{escape(descricao, quote=True)}">
 <link rel="canonical" href="{url}"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="/static/head-boost.js?v=6"></script><style>{CSS}</style>
+<script src="/static/head-boost.js?v=9"></script><style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script></head><body>
 <header style="background:#fff;border-bottom:1px solid #E3E6EA"><div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:32px;flex-wrap:wrap">
 <a href="/" class="ddb-logo" aria-label="Dados da Banda, página inicial">Dados da Banda</a><nav style="display:flex;gap:24px;flex:1;flex-wrap:wrap;font-size:15px">{nav}</nav></div></header>

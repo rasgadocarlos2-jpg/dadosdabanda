@@ -85,6 +85,11 @@
     footer > div > a { opacity: .92; } footer > div > a:hover { opacity: 1; color: #F0C04F !important; }
     main p { text-wrap: pretty; }
     main h1, main h2 { text-wrap: balance; }
+    /* Descarregar gráficos */
+    .ddb-dl { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; margin-top: 8px; font: 500 13px 'IBM Plex Sans', sans-serif; align-items: center; }
+    .ddb-dl span { color: #4B5563; margin-right: 2px; }
+    .ddb-dl button { font: 600 13px 'IBM Plex Sans', sans-serif; border: 1px solid #CBD2D9; background: #fff; color: #14274E; border-radius: 6px; padding: 5px 10px; min-height: 32px; cursor: pointer; }
+    .ddb-dl button:hover { border-color: #14274E; background: #F3F5F7; }
     /* A11y: loading state */
     [aria-busy="true"] { cursor: progress; }
   `;
@@ -125,4 +130,113 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+
+  // ===== Descarregar gráficos (PNG, SVG) e dados (CSV) em todas as páginas =====
+  // Uma página pode registar os dados de um gráfico: window.ddbCSV["id-do-svg"] = () => [[cabeçalho], [linha], ...]
+  window.ddbCSV = window.ddbCSV || {};
+  const PROPS = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-dasharray", "stroke-opacity", "opacity",
+    "font-size", "font-weight", "font-family", "text-anchor", "dominant-baseline", "visibility", "display"];
+  const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "grafico";
+  const tituloDe = (svg) => {
+    let n = svg;
+    while (n && n !== document.body) {
+      let s = n.previousElementSibling;
+      while (s) {
+        const h = s.matches("h1,h2,h3") ? s : s.querySelector?.("h1,h2,h3");
+        if (h && h.textContent.trim()) return h.textContent.trim();
+        s = s.previousElementSibling;
+      }
+      n = n.parentElement;
+    }
+    return document.title.split("·")[0].trim();
+  };
+  const montar = (svg) => {
+    const vb = svg.viewBox.baseVal;
+    const W = vb && vb.width ? vb.width : svg.clientWidth, H = vb && vb.height ? vb.height : svg.clientHeight;
+    const clone = svg.cloneNode(true);
+    const orig = [svg, ...svg.querySelectorAll("*")], copia = [clone, ...clone.querySelectorAll("*")];
+    orig.forEach((el, i) => {
+      const cs = getComputedStyle(el), c = copia[i];
+      if (cs.opacity === "0" && el !== svg) { c.remove(); return; }
+      let st = "";
+      for (const p of PROPS) { const v = cs.getPropertyValue(p); if (v) st += `${p}:${v};`; }
+      c.setAttribute("style", st);
+    });
+    // Gráficos pequenos (ex.: donut 200×200) são ampliados para pelo menos 800 px de largura.
+    const k = Math.max(1, 800 / W), Wo = Math.round(W * k), Ho = Math.round(H * k);
+    const titulo = tituloDe(svg), topo = 56, base = 40, esc = 1;
+    // Texto em camadas HTML por cima do SVG (ex.: total no centro do donut) passa para dentro da imagem.
+    const camadas = svg.parentElement && getComputedStyle(svg.parentElement).position === "relative"
+      ? [...svg.parentElement.children].filter(c => c !== svg && getComputedStyle(c).position === "absolute" && c.innerText.trim()) : [];
+    const linhasCentro = camadas.flatMap(c => c.innerText.split("\n").map(s => s.trim()).filter(Boolean));
+    const ns = "http://www.w3.org/2000/svg";
+    const out = document.createElementNS(ns, "svg");
+    out.setAttribute("xmlns", ns);
+    out.setAttribute("width", Wo); out.setAttribute("height", Ho + topo + base);
+    out.setAttribute("viewBox", `0 0 ${Wo} ${Ho + topo + base}`);
+    out.setAttribute("font-family", "IBM Plex Sans, Arial, sans-serif");
+    const esc_ = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const data = new Date().toLocaleDateString("pt-PT");
+    out.innerHTML = `<rect width="100%" height="100%" fill="#ffffff"/><rect width="100%" height="5" fill="#B80F2D"/>
+      <text x="16" y="${34 * esc}" font-size="${18 * esc}" font-weight="600" fill="#14274E">${esc_(titulo)}</text>
+      <text x="16" y="${Ho + topo + 26}" font-size="${12 * esc}" fill="#4B5563">Dados da Banda · dadosdabanda.vercel.app · ${data}</text>`
+      + linhasCentro.map((s, i) => `<text x="${Wo / 2}" y="${topo + Ho / 2 + (i - (linhasCentro.length - 1) / 2) * 40 + 10}" text-anchor="middle" font-size="${i === 1 ? 44 : 20}" font-weight="${i === 1 ? 600 : 400}" fill="${i === 1 ? "#14274E" : "#4B5563"}">${esc_(s)}</text>`).join("");
+    clone.setAttribute("x", 0); clone.setAttribute("y", topo);
+    clone.setAttribute("width", Wo); clone.setAttribute("height", Ho);
+    clone.removeAttribute("style"); clone.removeAttribute("class");
+    out.appendChild(clone);
+    // as legendas do centro têm de ficar por cima do gráfico
+    for (const tx of [...out.querySelectorAll(":scope > text")].slice(2)) out.appendChild(tx);
+    return { xml: new XMLSerializer().serializeToString(out), W: Wo, H: Ho + topo + base, nome: slug(titulo) };
+  };
+  const baixar = (blob, nome) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  const png = (svg) => {
+    const m = montar(svg), img = new Image();
+    img.onload = () => {
+      const k = 2, cv = document.createElement("canvas");
+      cv.width = m.W * k; cv.height = m.H * k;
+      const ctx = cv.getContext("2d"); ctx.scale(k, k); ctx.drawImage(img, 0, 0, m.W, m.H);
+      cv.toBlob((b) => baixar(b, `${m.nome}.png`), "image/png");
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(m.xml);
+  };
+  const csv = (svg) => {
+    const linhas = window.ddbCSV[svg.id]();
+    const txt = linhas.map(l => l.map(v => v == null ? "" : /[",;\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(",")).join("\n");
+    baixar(new Blob(["\ufeff" + txt], { type: "text/csv;charset=utf-8" }), `${slug(tituloDe(svg))}.csv`);
+  };
+  const ehGrafico = (svg) => !svg.closest("header, footer, .hero-mos, .ddb-dl, button, a") && svg.getAttribute("aria-hidden") !== "true"
+    && svg.viewBox.baseVal && svg.viewBox.baseVal.width >= 180;
+  const equipar = () => {
+    for (const svg of document.querySelectorAll("main svg")) {
+      if (svg._ddbBarra) {  // os dados podem ser registados depois de o gráfico aparecer
+        if (svg.id && window.ddbCSV[svg.id] && !svg._ddbBarra.querySelector('[data-f="csv"]'))
+          svg._ddbBarra.insertAdjacentHTML("beforeend", '<button type="button" data-f="csv">Dados CSV</button>');
+        continue;
+      }
+      if (!ehGrafico(svg)) continue;
+      const barra = document.createElement("div");
+      barra.className = "ddb-dl";
+      barra.innerHTML = `<span>Descarregar:</span><button type="button" data-f="png">Imagem PNG</button><button type="button" data-f="svg">SVG</button>${svg.id && window.ddbCSV[svg.id] ? '<button type="button" data-f="csv">Dados CSV</button>' : ""}`;
+      barra.addEventListener("click", (e) => {
+        const f = e.target.dataset.f; if (!f) return;
+        if (f === "png") png(svg);
+        else if (f === "svg") { const m = montar(svg); baixar(new Blob([m.xml], { type: "image/svg+xml" }), `${m.nome}.svg`); }
+        else csv(svg);
+      });
+      // Se o SVG está num contentor com camadas por cima (ex.: centro do donut), a barra vai a seguir ao contentor.
+      const alvo = getComputedStyle(svg.parentElement).position === "relative" ? svg.parentElement : svg;
+      alvo.after(barra);
+      svg._ddbBarra = barra;
+    }
+  };
+  window.ddbEquiparGraficos = equipar;
+  const arrancar = () => { equipar(); for (const ms of [800, 2000, 4000, 8000]) setTimeout(equipar, ms); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar);
+  else arrancar();
 })();

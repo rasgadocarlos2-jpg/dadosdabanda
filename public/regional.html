@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://dadosdabanda.vercel.app/regional.html", "url": "https://dadosdabanda.vercel.app/regional.html", "name": "Angola por província: população, OGE e inflação", "description": "Mapa das 21 províncias de Angola (divisão de 2024): população do Censo 2024, despesa do OGE 2027 por província e por habitante, e inflação provincial do INE.", "inLanguage": "pt-AO", "isPartOf": {"@id": "https://dadosdabanda.vercel.app/#site"}, "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}, "dateModified": "2026-12-18", "spatialCoverage": {"@type": "Country", "name": "Angola"}, "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@id": "https://dadosdabanda.vercel.app/#org"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dadosdabanda.vercel.app/static/dados/censo2024.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dadosdabanda.vercel.app/static/dados/oge-2027-local.json"}]}</script>
 <!-- /seo -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="/static/head-boost.js?v=8"></script>
+<script src="/static/head-boost.js?v=9"></script>
 <style>
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
 a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
@@ -178,6 +178,8 @@ const P = {};
       ano: u12.length === 12 ? (u12.reduce((a, x) => a * (1 + x.valor / 100), 1) - 1) * 100 : null,
     };
   }
+  window.ddbCSV.mapa = () => [["provincia", "populacao_censo_2024", "municipios", "oge_2027_mil_milhoes_kz", "oge_2027_kz_por_habitante", "inflacao_mensal_pct", "inflacao_12_meses_pct", "periodo_inflacao", "serie_ipc_usada"],
+    ...Object.values(P).sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map(p => [p.nome, p.pop, p.municipios, p.oge, p.ogepc == null ? null : Math.round(p.ogepc), p.mes, p.ano == null ? null : +p.ano.toFixed(2), p.periodo, p.ipcn])];
   for (const b of document.querySelectorAll(".toolbar button")) b.addEventListener("click", () => {
     modo = b.dataset.mode;
     document.querySelectorAll(".toolbar button").forEach(x => x.classList.toggle("on", x === b));

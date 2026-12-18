@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://dadosdabanda.vercel.app/orcamento.html", "url": "https://dadosdabanda.vercel.app/orcamento.html", "name": "Orçamento Geral do Estado de Angola 2011-2027", "description": "Para onde vai o dinheiro público de Angola: OGE de 2011 à proposta de 2027 por função, execução real (Conta Geral do Estado), dívida, receita petrolífera e despesa por província.", "inLanguage": "pt-AO", "isPartOf": {"@id": "https://dadosdabanda.vercel.app/#site"}, "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}, "dateModified": "2026-12-18", "spatialCoverage": {"@type": "Country", "name": "Angola"}, "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@id": "https://dadosdabanda.vercel.app/#org"}, "temporalCoverage": "2011/2027", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dadosdabanda.vercel.app/static/dados/s/oge_despesa_total.json"}]}</script>
 <!-- /seo -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="/static/head-boost.js?v=8"></script>
+<script src="/static/head-boost.js?v=9"></script>
 <style>
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
 a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
@@ -566,7 +566,7 @@ function desenharPetroleoDecay() {
 }
 
 // CSV Download
-document.getElementById("btn-csv")?.addEventListener("click", () => {
+function linhasOGE() {
   const ids = ["oge_despesa_total","oge_receita_total","oge_receita_correntes","oge_receita_petroleo",
     "oge_fonte_tesouro","oge_fonte_fin_interno","oge_fonte_fin_externo","oge_fonte_proprios","oge_fonte_consignados","oge_fonte_outros",
     "wb_pib_kz","oge_encargos_financeiros","oge_divida_interna","oge_divida_externa",
@@ -582,7 +582,12 @@ document.getElementById("btn-csv")?.addEventListener("click", () => {
       return o ? o.valor : "";
     })].join(",");
   });
-  const csv = [hdr, ...linhas].join("\n");
+  return [hdr, ...linhas];
+}
+window.ddbCSV.evolucao = window.ddbCSV.donut = window.ddbCSV["divida-pib"] = window.ddbCSV["petroleo-decay"] =
+  () => linhasOGE().map(l => l.split(","));
+document.getElementById("btn-csv")?.addEventListener("click", () => {
+  const csv = linhasOGE().join("\n");
   const blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
