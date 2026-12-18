@@ -1,0 +1,9 @@
+{
+ "id": "diamantes_producao",
+ "nome": "Produção de diamantes",
+ "unidade": "mil quilates",
+ "tema": "petroleo",
+ "fonte_id": "minfin",
+ "url_consulta": "https://www.minfin.gov.ao/oge/proposta-oge",
+ "notas": "2026 é estimativa e 2027 previsão, segundo o Relatório de Fundamentação do OGE 2027."
+}

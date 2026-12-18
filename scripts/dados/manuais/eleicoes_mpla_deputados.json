@@ -1,0 +1,9 @@
+{
+ "id": "eleicoes_mpla_deputados",
+ "nome": "Eleições gerais: deputados do MPLA (de 220)",
+ "unidade": "deputados",
+ "tema": "governacao",
+ "fonte_id": "cne",
+ "url_consulta": "https://www.cne.ao",
+ "notas": "Resultados definitivos da CNE. Em 2022 a UNITA contestou os resultados; o Tribunal Constitucional validou-os."
+}

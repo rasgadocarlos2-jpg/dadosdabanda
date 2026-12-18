@@ -1,0 +1,9 @@
+{
+ "id": "petroleo_preco_exportacao",
+ "nome": "Preço médio do petróleo angolano exportado",
+ "unidade": "USD por barril",
+ "tema": "petroleo",
+ "fonte_id": "minfin",
+ "url_consulta": "https://www.minfin.gov.ao/oge/proposta-oge",
+ "notas": "2026 é estimativa actualizada do Relatório de Fundamentação do OGE 2027."
+}

@@ -1,0 +1,9 @@
+{
+ "id": "oge_pressuposto_preco_petroleo",
+ "nome": "Pressuposto do OGE: preço médio do petróleo",
+ "unidade": "USD por barril",
+ "tema": "petroleo",
+ "fonte_id": "minfin",
+ "url_consulta": "https://www.minfin.gov.ao/oge/proposta-oge",
+ "notas": "Preço usado para fazer cada OGE inicial. Faltam 2015, 2017-2020 e 2022 (por confirmar nos documentos)."
+}

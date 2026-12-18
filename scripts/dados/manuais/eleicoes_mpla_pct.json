@@ -1,0 +1,9 @@
+{
+ "id": "eleicoes_mpla_pct",
+ "nome": "Eleições gerais: votos no MPLA",
+ "unidade": "% dos votos válidos",
+ "tema": "governacao",
+ "fonte_id": "cne",
+ "url_consulta": "https://www.cne.ao",
+ "notas": "Resultados definitivos da CNE. Em 2022 a UNITA contestou os resultados; o Tribunal Constitucional validou-os."
+}

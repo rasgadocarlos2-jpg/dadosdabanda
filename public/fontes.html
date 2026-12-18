@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fontes de dados sobre Angola · Dados da Banda</title>
+<meta name="description" content="As cerca de 100 fontes públicas de dados sobre Angola: o que cada uma publica, como se acede, a licença e se já está no Dados da Banda.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/static/head-boost.js?v=6"></script>
+<style>
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
+a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
+.btn{font:600 15px 'IBM Plex Sans',sans-serif;border:1px solid #14274E;background:#fff;color:#14274E;padding:10px 16px;border-radius:8px;min-height:44px;cursor:pointer}
+.serie{display:flex;gap:16px;align-items:center;padding:14px 16px;border-bottom:1px solid #E3E6EA;transition:background .12s;cursor:pointer}
+.serie:hover{background:#F3F5F7}
+.serie:last-child{border-bottom:none}
+.tag{font:600 11px 'IBM Plex Sans',sans-serif;padding:3px 8px;border-radius:999px;background:#E5E8EC;color:#4B5563}
+td,th{padding:10px 8px;border-bottom:1px solid #E3E6EA;text-align:left;vertical-align:top;font-size:14px}
+th{color:#4B5563;font-weight:600}
+@media (max-width:720px){.serie code,.serie .tag{display:none}.serie>div{min-width:0!important}}
+input[type=search]{font:400 16px 'IBM Plex Sans',sans-serif;padding:10px 14px;border:1px solid #CBD2D9;border-radius:8px;min-height:44px;background:#fff;width:100%;max-width:480px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<header style="background:#fff;border-bottom:1px solid #E3E6EA"><div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:32px;flex-wrap:wrap">
+<a href="/" class="ddb-logo" aria-label="Dados da Banda, página inicial">Dados da Banda</a>
+<nav style="display:flex;gap:24px;flex:1;flex-wrap:wrap;font-size:15px"><a href="/painel.html">Painel</a><a href="/orcamento.html">Orçamento</a><a href="/regional.html">Províncias</a><a href="/comparar.html">Comparar</a><a href="/pdfs.html">Documentos</a><a href="/api.html">API</a><a href="/metodologia.html">Metodologia</a></nav>
+</div></header>
+<main style="max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:20px;width:100%;box-sizing:border-box">
+<div><h1 style="margin:0 0 6px;font-size:36px">Fontes de dados sobre Angola</h1>
+<p style="margin:0;color:#4B5563;max-width:760px">Inventário das fontes públicas que conhecemos: <span id="nf" style="font-weight:600;color:#14274E">—</span> fontes, <span id="ns" style="font-weight:600;color:#14274E">—</span> com séries no site, <span id="nd" style="font-weight:600;color:#14274E">—</span> só com documentos e <span id="nn" style="font-weight:600;color:#14274E">—</span> ainda por integrar. Falta alguma? <a href="/contacto.html" style="color:#B80F2D;font-weight:600">Diz-nos</a>.</p></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<input type="search" id="q" placeholder="Procurar fonte, área ou tipo de acesso" aria-label="Procurar fontes">
+<select id="estado" class="btn" aria-label="Filtrar por estado"><option value="">Todas</option><option value="sim">Com séries no site</option><option value="documentos">Só documentos</option><option value="nao">Por integrar</option></select>
+</div>
+<div id="lista" style="display:flex;flex-direction:column;gap:16px"></div>
+</main>
+<footer style="margin-top:48px;background:#14274E;color:#fff;padding:24px"><div style="max-width:1200px;margin:0 auto;display:flex;gap:12px 20px;flex-wrap:wrap;font-size:14px"><span style="flex:1 1 280px">Projeto independente de dados abertos. Cada série identifica a sua fonte.</span><a href="/sobre.html" style="color:#fff">Sobre</a><a href="/metodologia.html" style="color:#fff">Metodologia</a><a href="/estatuto.html" style="color:#fff">Estatuto</a><a href="/correcoes.html" style="color:#fff">Correcções</a><a href="/faq.html" style="color:#fff">FAQ</a><a href="/privacidade.html" style="color:#fff">Privacidade</a><a href="/contacto.html" style="color:#fff">Contacto</a><a href="/economico.html" style="color:#fff">Modo económico</a></div></footer>
+
+<script type="module">
+import { catalogo, sem } from "/static/app.js?v=8";
+const ESTADO = { sim: ["COM SÉRIES", "#E3F4EA", "#0F6B3E"], documentos: ["DOCUMENTOS", "#E5E8EC", "#14274E"], nao: ["POR INTEGRAR", "#FDF0D2", "#7A4B00"] };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const { fontes } = await catalogo();
+const estado = (f) => f.series > 0 ? "sim" : (f.no_site === "documentos" ? "documentos" : "nao");
+const conta = (e) => fontes.filter(f => estado(f) === e).length;
+document.getElementById("nf").textContent = fontes.length;
+document.getElementById("ns").textContent = conta("sim");
+document.getElementById("nd").textContent = conta("documentos");
+document.getElementById("nn").textContent = conta("nao");
+const q = document.getElementById("q"), sel = document.getElementById("estado");
+function render() {
+  const termos = sem(q.value).split(/\s+/).filter(Boolean);
+  const lista = document.getElementById("lista");
+  const porArea = new Map();
+  for (const f of fontes) {
+    if (sel.value && estado(f) !== sel.value) continue;
+    const alvo = sem(`${f.nome} ${f.area} ${f.acesso} ${f.notas || ""}`);
+    if (!termos.every(t => alvo.includes(t))) continue;
+    if (!porArea.has(f.area)) porArea.set(f.area, []);
+    porArea.get(f.area).push(f);
+  }
+  lista.innerHTML = porArea.size ? "" : `<p>Sem resultados.</p>`;
+  for (const [area, grupo] of porArea) {
+    const sec = document.createElement("section");
+    sec.style.cssText = "background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:16px 20px;overflow-x:auto";
+    sec.innerHTML = `<h2 style="font-size:18px;margin:0 0 8px">${esc(area)} <span style="font-weight:400;color:#4B5563;font-size:14px">· ${grupo.length}</span></h2>
+      <table style="width:100%;border-collapse:collapse;min-width:640px"><thead><tr><th>Fonte</th><th>Acesso</th><th>Licença e notas</th><th>No site</th></tr></thead><tbody>${
+      grupo.map(f => { const [rot, bg, fg] = ESTADO[estado(f)]; return `<tr>
+        <td style="width:34%"><a href="${esc(f.url)}" rel="noopener" style="font-weight:600">${esc(f.nome)}</a></td>
+        <td>${esc(f.acesso)}</td>
+        <td style="color:#4B5563">${esc(f.licenca)}${f.notas ? `<br>${esc(f.notas)}` : ""}</td>
+        <td><span class="tag" style="background:${bg};color:${fg}">${rot}</span>${f.series ? `<br><a href="/series.html?q=${encodeURIComponent(f.nome.split(" — ")[0])}" style="font-size:13px;color:#B80F2D">${f.series} séries</a>` : ""}</td></tr>`; }).join("")
+      }</tbody></table>`;
+    lista.appendChild(sec);
+  }
+}
+q.addEventListener("input", render); sel.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

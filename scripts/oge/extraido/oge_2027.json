@@ -1,0 +1,74 @@
+{
+ "fonte": "MINFIN, Proposta de OGE 2027 (resumos SIGFE de 30/10/2026), aprovada a 15/12/2026",
+ "assets": {
+  "funcao_a": "https://cms.minfin.gov.ao/api/assets/portal-minfin/ae91ab0a-3fc3-496d-b64f-f38378899f4c/",
+  "rec_natureza": "https://cms.minfin.gov.ao/api/assets/portal-minfin/5e0f90b2-cdba-4f9f-a063-47a513d2df2e/",
+  "rec_fonte": "https://cms.minfin.gov.ao/api/assets/portal-minfin/8e6273bc-1396-48db-b89b-f66d579ecf8e/",
+  "local": "https://cms.minfin.gov.ao/api/assets/portal-minfin/7d92c8a4-8838-49f2-804f-a1ef4baacf1e/"
+ },
+ "funcoes": {
+  "total_geral": 37337334889249.0,
+  "servicos_publicos": 4732712013039.0,
+  "defesa": 1704775606962.0,
+  "seguranca": 2050537446154.0,
+  "educacao": 3290309636584.0,
+  "saude": 2506556051609.0,
+  "protecao_social": 1674977977085.0,
+  "habitacao": 2475539242556.0,
+  "recreacao": 215536577914.0,
+  "economico": 2228580370387.0,
+  "agricultura": 300204312278.0,
+  "transportes": 630863735138.0,
+  "energia": 735129997484.0,
+  "ambiente": 64638695891.0,
+  "encargos": 16393171271068.0,
+  "divida_interna": 5924074303960.0,
+  "divida_externa": 10301184756010.0
+ },
+ "receita": {
+  "comp": {
+   "rend": 2855509210281.0,
+   "prod": 540989269275.0,
+   "part": 6133643469487.0
+  },
+  "total": 37337334889249.0,
+  "correntes": 21848763910265.0,
+  "petroleo": 9530141949043.0
+ },
+ "fontes": {
+  "Total Geral": 37337334889249.0,
+  "Doações": 3548889544.0,
+  "Financiamentos Externos": 9242583050541.0,
+  "Financiamentos Internos": 6240193972595.0,
+  "Recursos Consignados - Local": 1485825779535.0,
+  "Recursos Ordinários Do Tesouro": 17417209030919.0,
+  "Recursos Próprios": 2947974166115.0
+ },
+ "local": {
+  "Total Geral": 37337334889249.0,
+  "Bengo": 281696506918.0,
+  "Benguela": 637538268042.0,
+  "Bié": 309323277706.0,
+  "Cabinda": 485985275977.0,
+  "Cuando": 170537715930.0,
+  "Cuanza Norte": 365711575961.0,
+  "Cuanza Sul": 322490212006.0,
+  "Cubango": 191685376088.0,
+  "Cunene": 332651490432.0,
+  "Dívida Pública": 16225259059970.0,
+  "Estrutura Central": 11317777251450.0,
+  "Exterior": 175771107244.0,
+  "Huambo": 539891609590.0,
+  "Huíla": 650135606046.0,
+  "Icolo E Bengo": 274368214797.0,
+  "Luanda": 2693602943086.0,
+  "Lunda Norte": 186710407476.0,
+  "Lunda Sul": 202516611923.0,
+  "Malanje": 324907399004.0,
+  "Moxico": 232733428006.0,
+  "Moxico Leste": 215583100368.0,
+  "Namibe": 299694033580.0,
+  "Uíge": 547317078901.0,
+  "Zaire": 353447338748.0
+ }
+}

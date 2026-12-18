@@ -48,11 +48,15 @@ class Limitador:
         return None
 
 
-def chave_opcional(request: Request, x_api_key: str | None = Header(default=None),
-                   supa: Supa = Depends(get_supa)) -> dict | None:
+def chave_opcional(request: Request, x_api_key: str | None = Header(default=None)) -> dict | None:
     """Leitura pública: sem chave conta por IP, com chave conta pela chave."""
     if x_api_key:
-        return chave_atual(request, x_api_key, supa)
+        try:
+            return chave_atual(request, x_api_key, get_supa())
+        except HTTPException:
+            raise
+        except Exception:
+            pass  # sem base de dados de chaves: conta por IP, como um pedido anónimo
     fwd = request.headers.get("x-forwarded-for", "")
     ip = fwd.split(",")[0].strip() or (request.client.host if request.client else "?")
     espera = request.app.state.limitador.verificar(f"ip:{ip}", LIMITE_POR_MINUTO)

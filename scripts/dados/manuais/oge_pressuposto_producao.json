@@ -1,0 +1,9 @@
+{
+ "id": "oge_pressuposto_producao",
+ "nome": "Pressuposto do OGE: produção petrolífera",
+ "unidade": "mil barris por dia",
+ "tema": "petroleo",
+ "fonte_id": "minfin",
+ "url_consulta": "https://www.minfin.gov.ao/oge/proposta-oge",
+ "notas": "Produção usada para fazer cada OGE inicial."
+}

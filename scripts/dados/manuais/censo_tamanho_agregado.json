@@ -1,0 +1,9 @@
+{
+ "id": "censo_tamanho_agregado",
+ "nome": "Tamanho médio do agregado familiar (Censo)",
+ "unidade": "pessoas",
+ "tema": "populacao",
+ "fonte_id": "ine_censo",
+ "url_consulta": "https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638992698392651704.pdf",
+ "notas": "Censos de 2014 e 2024 (referência: 19/9/2024)."
+}

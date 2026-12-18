@@ -17,6 +17,7 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 
 .year-picker{display:flex;gap:6px;flex-wrap:wrap;margin:0}
 .year-picker button{font:600 14px 'IBM Plex Sans',sans-serif;border:1px solid #CBD2D9;background:#fff;color:#14274E;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.btn[aria-pressed="true"]{background:#14274E;color:#fff}
 .year-picker button.on{background:#14274E;border-color:#14274E;color:#fff}
 .year-picker button:hover:not(.on){border-color:#B80F2D;color:#B80F2D}
 
@@ -50,10 +51,10 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 </div></header>
 <main style="max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:20px;width:100%;box-sizing:border-box">
 <div><h1 style="margin:0 0 6px;font-size:36px">Desmontador do OGE</h1>
-<div style="font-size:15px;color:#4B5563">Para onde vai o dinheiro público. Decomposição funcional do Orçamento Geral do Estado por setor, 2011-2026. Valores em biliões de kwanzas: 1 bilião é um milhão de milhões.</div></div>
+<div style="font-size:15px;color:#4B5563">Para onde vai o dinheiro público. Decomposição funcional do Orçamento Geral do Estado por setor, 2011-2027. Valores em biliões de kwanzas: 1 bilião é um milhão de milhões.</div></div>
 
 <div style="background:linear-gradient(90deg,#FEF3C7,#FDE68A);border:1px solid #D97706;color:#78350F;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.5">
-  <strong style="font-size:15px;color:#92400E">Novidade OGE 2026:</strong> O OGE desceu em valor nominal pela primeira vez desde 2015: 33,24 biliões de kwanzas, menos 4% do que em 2025. O serviço da dívida continua a ser a maior fatia (46,6% do orçamento).
+  <strong style="font-size:15px;color:#92400E">Novidade OGE 2027:</strong> A Assembleia Nacional aprovou a proposta a 15/12/2026: 37,34 biliões de kwanzas, mais 12% do que em 2026. O serviço da dívida continua a ser a maior fatia (43,9%, contra 46,6% em 2026). Educação passa de 2,30 para 3,29 biliões. A Lei ainda não saiu no Diário da República; os valores são os da proposta, que confirmaremos.
 </div>
 
 <section style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
@@ -92,8 +93,17 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 </section>
 
 <section style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:24px">
-<h2 style="margin:0 0 6px;font-size:20px">Evolução 2011 → 2026</h2>
-<div style="color:#4B5563;font-size:14px;margin-bottom:12px">O OGE total multiplicou-se por 8× em 15 anos — efeito combinado de crescimento real, inflação e desvalorização do kwanza. <strong>Esconde o OGE Aprovado</strong> para ver as linhas sectoriais. Clica numa linha para isolar. Em 2015, 2016, 2019 e 2020 os valores são do OGE revisto.</div>
+<h2 style="margin:0 0 6px;font-size:20px">OGE 2027 por província</h2>
+<div style="color:#4B5563;font-size:14px;margin-bottom:6px">Despesa prevista em cada uma das 21 províncias, segundo o Resumo da Despesa por Local da proposta de OGE 2027. A dívida pública (<span id="prov-divida">—</span>) e a estrutura central (<span id="prov-central">—</span>) não têm província e ficam de fora. Por habitante, com a população do Censo 2024 (INE).</div>
+<div style="display:flex;gap:8px;margin:10px 0 14px" role="group" aria-label="Medida">
+<button class="btn" data-medida="total" aria-pressed="true">Total</button><button class="btn" data-medida="hab" aria-pressed="false">Por habitante</button></div>
+<div id="provincias" style="display:flex;flex-direction:column;gap:6px;font-size:14px"></div>
+<div style="font-size:13px;color:#4B5563;margin-top:10px">Fontes: <a id="prov-fonte" href="#" rel="noopener" style="color:#B80F2D">MINFIN, proposta de OGE 2027</a> · <a href="https://www.ine.gov.ao" rel="noopener" style="color:#B80F2D">INE, Censo 2024</a>. A Lei aprovada pode mudar a repartição.</div>
+</section>
+
+<section style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:24px">
+<h2 style="margin:0 0 6px;font-size:20px">Evolução 2011 → 2027</h2>
+<div style="color:#4B5563;font-size:14px;margin-bottom:12px">O OGE total multiplicou-se por quase 9 em 16 anos, efeito combinado de crescimento real, inflação e desvalorização do kwanza. <strong>Esconde o OGE Aprovado</strong> para ver as linhas sectoriais. Clica numa linha para isolar. Em 2015, 2016, 2019 e 2020 os valores são do OGE revisto.</div>
 <svg id="evolucao" viewBox="0 0 800 360" style="width:100%;height:auto;display:block"></svg>
 <div id="evo-leitura" aria-live="polite" style="font-size:14px;line-height:1.5;color:#14274E;margin-top:8px;min-height:21px"></div>
 <div id="evo-legenda" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px"></div>
@@ -108,7 +118,7 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 
 <section style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:24px">
 <h2 style="margin:0 0 6px;font-size:20px">Serviço da dívida em % do PIB</h2>
-<div style="color:#4B5563;font-size:14px;margin-bottom:14px">Serviço da dívida previsto no OGE (juros e amortizações) face ao PIB a preços correntes do Banco Mundial. Mede o que há a pagar em cada ano, não o total da dívida. O MINFIN usa estimativas de PIB diferentes, e 2026 fica de fora porque o Banco Mundial ainda não tem esse ano.</div>
+<div style="color:#4B5563;font-size:14px;margin-bottom:14px">Serviço da dívida previsto no OGE (juros e amortizações) face ao PIB a preços correntes do Banco Mundial. Mede o que há a pagar em cada ano, não o total da dívida. O MINFIN usa estimativas de PIB diferentes, e 2026 e 2027 ficam de fora porque o Banco Mundial ainda não tem esses anos.</div>
 <svg id="divida-pib" viewBox="0 0 800 220" style="width:100%;height:auto;display:block"></svg>
 </section>
 
@@ -121,7 +131,7 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 <section style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
 <div>
   <div style="font-weight:600;font-size:16px;margin-bottom:4px">Descarregar todos os dados</div>
-  <div style="font-size:14px;color:#4B5563">16 anos de OGE em CSV: totais, setoriais, receita, dívida, PIB e execução.</div>
+  <div style="font-size:14px;color:#4B5563">17 anos de OGE em CSV: totais, setoriais, receita, dívida, PIB e execução.</div>
 </div>
 <button id="btn-csv" class="btn">Descarregar CSV</button>
 </section>
@@ -132,9 +142,9 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 </div>
 
 <script type="module">
-import { api, aoRedimensionar } from "/static/app.js?v=7";
+import { api, aoRedimensionar } from "/static/app.js?v=8";
 
-const ANOS = Array.from({length: 2026-2011+1}, (_, i) => String(2011+i));
+const ANOS = Array.from({length: 2027-2011+1}, (_, i) => String(2011+i));
 const SETORES = [
   { id: "oge_educacao",         nome: "Educação",       cor: "#2563EB" },
   { id: "oge_saude",            nome: "Saúde",          cor: "#0EA5E9" },
@@ -149,7 +159,7 @@ const SETORES = [
   { id: "oge_encargos_financeiros", nome: "Encargos Financeiros (dívida)", cor: "#B80F2D" },
 ];
 
-let anoSel = "2026";
+let anoSel = "2027";
 let dadosPorSerie = {};
 let execucao = null;
 const pc = (n, d = 1) => n.toFixed(d).replace(".", ",");
@@ -157,7 +167,7 @@ const kz = (v, d = 2) => v >= 1 ? `${pc(v, d)} biliões` : `${pc(v * 1000, 0)} m
 
 (async () => {
   // pré-carregar as séries
-  const extras = ["oge_despesa_total", "oge_divida_servico", "oge_divida_interna", "oge_divida_externa", "oge_encargos_financeiros",
+  const extras = ["oge_despesa_total", "oge_divida_interna", "oge_divida_externa", "oge_encargos_financeiros",
     "oge_receita_total", "oge_receita_correntes", "oge_receita_petroleo", "oge_saldo_fiscal",
     "oge_fonte_tesouro", "oge_fonte_fin_interno", "oge_fonte_fin_externo", "oge_fonte_proprios", "oge_fonte_consignados", "oge_fonte_outros",
     "oge_executado_total", "wb_pib_kz"];
@@ -188,7 +198,7 @@ const largura = (svg, base) => Math.max(280, Math.round(svg.clientWidth || base)
 
 // oge_despesa_total e oge_divida_servico estão em TRILHÕES Kz (10^12);
 // as setoriais estão em BILIÕES Kz (10^9). Normalizamos tudo para trilhões.
-const EM_TRILHOES = new Set(["oge_despesa_total", "oge_divida_servico", "oge_executado_total"]);
+const EM_TRILHOES = new Set(["oge_despesa_total", "oge_executado_total"]);
 function valorAno(sid, ano) {
   const d = dadosPorSerie[sid];
   if (!d?.observacoes) return null;
@@ -201,7 +211,7 @@ function render() {
   for (const b of document.querySelectorAll("#years button")) { b.classList.toggle("on", b.dataset.ano === anoSel); b.setAttribute("aria-pressed", b.dataset.ano === anoSel); }
 
   const total = valorAno("oge_despesa_total", anoSel);
-  const divida = valorAno("oge_encargos_financeiros", anoSel) || valorAno("oge_divida_servico", anoSel);
+  const divida = valorAno("oge_encargos_financeiros", anoSel);
   const dividaPct = (divida && total) ? (divida / total * 100).toFixed(1) : "—";
   const anoPrev = String(parseInt(anoSel) - 1);
   const totalPrev = valorAno("oge_despesa_total", anoPrev);
@@ -346,7 +356,7 @@ function desenharEvolucao() {
   const leg = document.getElementById("evo-legenda");
   const pontos = SERIES_EVO.map(s => {
     const d = dadosPorSerie[s.id]?.observacoes || [];
-    return { ...s, vals: d.map(o => ({ ano: +o.periodo, val: s.tri ? o.valor : o.valor / 1000 })).filter(p => p.ano >= 2011 && p.ano <= 2026).sort((a,b) => a.ano - b.ano) };
+    return { ...s, vals: d.map(o => ({ ano: +o.periodo, val: s.tri ? o.valor : o.valor / 1000 })).filter(p => p.ano >= 2011 && p.ano <= 2027).sort((a,b) => a.ano - b.ano) };
   }).filter(s => s.vals.length >= 2);
 
   if (evoVisivel === null) evoVisivel = new Set(pontos.map(s => s.id));
@@ -355,14 +365,14 @@ function desenharEvolucao() {
   const W = largura(svg, 800), estreito = W < 760, H = W < 600 ? 300 : 360, pad = { l: W < 600 ? 34 : 44, r: 14, t: 40, b: 36 };
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Evolução do OGE e das principais funções, 2011 a 2026, em biliões de kwanzas. Toca no gráfico para ler os valores de um ano.");
-  const anos = Array.from({length: 2026-2011+1}, (_, i) => 2011+i);
+  svg.setAttribute("aria-label", "Evolução do OGE e das principais funções, 2011 a 2027, em biliões de kwanzas. Toca no gráfico para ler os valores de um ano.");
+  const anos = Array.from({length: 2027-2011+1}, (_, i) => 2011+i);
   const vmax = ativos.length ? Math.max(...ativos.flatMap(s => s.vals.map(p => p.val))) : 1;
-  const x = ano => pad.l + (ano - 2011) / (2026 - 2011) * (W - pad.l - pad.r);
+  const x = ano => pad.l + (ano - 2011) / (2027 - 2011) * (W - pad.l - pad.r);
   const y = v => pad.t + (1 - v / vmax) * (H - pad.t - pad.b);
 
   let g = `<g font-family="IBM Plex Sans" font-size="11" fill="#4B5563">`;
-  for (const a of anos) if (W < 600 ? (a - 2011) % 5 === 0 : (a % 2 === 1 || a === 2026)) {
+  for (const a of anos) if (W < 600 ? (a - 2011) % 5 === 0 : (a % 2 === 1 || a === 2027)) {
     g += `<text x="${x(a)}" y="${H - 14}" text-anchor="middle">${a}</text>`;
   }
   const steps = [0, vmax/4, vmax/2, 3*vmax/4, vmax];
@@ -407,7 +417,7 @@ function desenharEvolucao() {
 
   svg.onclick = (ev) => {
     const r = svg.getBoundingClientRect();
-    const ano = Math.max(2011, Math.min(2026, Math.round(2011 + ((ev.clientX - r.left) / r.width * W - pad.l) / (W - pad.l - pad.r) * 15)));
+    const ano = Math.max(2011, Math.min(2027, Math.round(2011 + ((ev.clientX - r.left) / r.width * W - pad.l) / (W - pad.l - pad.r) * 16)));
     const linhas = pontos.filter(s => evoVisivel.has(s.id)).map(s => [s.nome, s.vals.find(p => p.ano === ano)]).filter(([, p]) => p);
     document.getElementById("evo-leitura").innerHTML = `<strong>${ano}:</strong> ` + linhas.map(([n, p]) => `${n} ${kz(p.val)}`).join(" · ");
   };
@@ -489,7 +499,7 @@ function desenharExecucao() {
 function desenharDividaPib() {
   const svg = document.getElementById("divida-pib");
   const dados = [];
-  for (let a = 2011; a <= 2026; a++) {
+  for (let a = 2011; a <= 2027; a++) {
     const p = valorAno("wb_pib_kz", String(a)), e = valorAno("oge_encargos_financeiros", String(a));
     if (p && e) dados.push({ ano: a, pct: e / p * 100 });
   }
@@ -513,7 +523,7 @@ function desenharDividaPib() {
 function desenharPetroleoDecay() {
   const svg = document.getElementById("petroleo-decay");
   const dados = [];
-  for (let a = 2011; a <= 2026; a++) {
+  for (let a = 2011; a <= 2027; a++) {
     const p = valorAno("oge_receita_petroleo", String(a)), c = valorAno("oge_receita_correntes", String(a));
     if (p && c) dados.push({ ano: a, pct: p / c * 100 });
   }
@@ -524,7 +534,7 @@ function desenharPetroleoDecay() {
   const x = a => pad.l + (a - 2011) / 15 * (W - pad.l - pad.r), y = v => pad.t + (1 - v / 100) * (H - pad.t - pad.b);
   let g = `<g font-family="IBM Plex Sans" font-size="11" fill="#4B5563">`;
   for (const t of [0, 25, 50, 75, 100]) g += `<line x1="${pad.l}" y1="${y(t)}" x2="${W-pad.r}" y2="${y(t)}" stroke="#E3E6EA"/><text x="${pad.l-6}" y="${y(t)+4}" text-anchor="end">${t}%</text>`;
-  for (let a = 2011; a <= 2026; a++) g += `<text x="${x(a)}" y="${H-12}" text-anchor="middle">${String(a).slice(2)}</text>`;
+  for (let a = 2011; a <= 2027; a++) g += `<text x="${x(a)}" y="${H-12}" text-anchor="middle">${String(a).slice(2)}</text>`;
   const d = dados.map((p, i) => `${i ? "L" : "M"} ${x(p.ano).toFixed(1)} ${y(p.pct).toFixed(1)}`).join(" ");
   g += `</g><path d="${d}" fill="none" stroke="#14274E" stroke-width="2.5"/>`;
   for (const p of dados) g += `<circle cx="${x(p.ano)}" cy="${y(p.pct)}" r="3.5" fill="#14274E"><title>${p.ano}: ${pc(p.pct)}%</title></circle>${!estreito || dados.indexOf(p) % 2 === 0 ? `<text x="${x(p.ano)}" y="${y(p.pct)-8}" text-anchor="middle" font-size="10" fill="#14274E" font-weight="600" font-family="IBM Plex Sans">${pc(p.pct,0)}%</text>` : ""}`;
@@ -539,7 +549,7 @@ document.getElementById("btn-csv")?.addEventListener("click", () => {
     "oge_educacao","oge_saude","oge_defesa","oge_seguranca","oge_habitacao","oge_protecao_social",
     "oge_setor_economico","oge_servicos_publicos","oge_ambiente","oge_recreacao",
     "oge_executado_total"];
-  const anos = Array.from({length: 2026-2011+1}, (_, i) => String(2011+i));
+  const anos = Array.from({length: 2027-2011+1}, (_, i) => String(2011+i));
   const hdr = ["ano", ...ids].join(",");
   const linhas = anos.map(a => {
     return [a, ...ids.map(id => {
@@ -552,10 +562,34 @@ document.getElementById("btn-csv")?.addEventListener("click", () => {
   const blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url; a.download = `oge_angola_2011_2026.csv`;
+  a.href = url; a.download = `oge_angola_2011_2027.csv`;
   a.click();
   URL.revokeObjectURL(url);
 });
+</script>
+<script type="module">
+const sem = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/-/g, " ");
+const [loc, censo] = await Promise.all([fetch("/static/dados/oge-2027-local.json").then(r => r.json()), fetch("/static/dados/censo2024.json").then(r => r.json())]);
+const pop = Object.fromEntries(censo.provincias.map(p => [sem(p.nome), p.populacao]));
+const nf = (v, d = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: d, maximumFractionDigits: d });
+document.getElementById("prov-divida").textContent = `${nf(loc.valores["Dívida Pública"] / 1000, 2)} biliões Kz`;
+document.getElementById("prov-central").textContent = `${nf(loc.valores["Estrutura Central"] / 1000, 2)} biliões Kz`;
+document.getElementById("prov-fonte").href = loc.url;
+const linhas = Object.entries(loc.valores).filter(([n]) => pop[sem(n)]).map(([n, v]) => ({ nome: n.replace(" E ", " e "), v, hab: v * 1e9 / pop[sem(n)] }));
+function desenhar(medida) {
+  const chave = medida === "hab" ? "hab" : "v";
+  const ord = [...linhas].sort((a, b) => b[chave] - a[chave]);
+  const max = ord[0][chave];
+  document.getElementById("provincias").innerHTML = ord.map(l => `
+    <div style="display:grid;grid-template-columns:minmax(110px,150px) 1fr minmax(90px,auto);gap:10px;align-items:center">
+      <span>${l.nome}</span>
+      <span style="background:#F3F5F7;border-radius:4px;height:16px;display:block"><span style="display:block;height:16px;border-radius:4px;background:${l.nome === "Luanda" ? "#B80F2D" : "#14274E"};width:${(l[chave] / max * 100).toFixed(1)}%"></span></span>
+      <span style="font-variant-numeric:tabular-nums;text-align:right">${medida === "hab" ? nf(l.hab) + " Kz" : nf(l.v, 1) + " mil M"}</span>
+    </div>`).join("");
+  for (const b of document.querySelectorAll("[data-medida]")) b.setAttribute("aria-pressed", b.dataset.medida === medida);
+}
+for (const b of document.querySelectorAll("[data-medida]")) b.addEventListener("click", () => desenhar(b.dataset.medida));
+desenhar("total");
 </script>
 </body>
 </html>

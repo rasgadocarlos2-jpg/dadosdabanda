@@ -25,14 +25,14 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
 <div style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:20px"><div style="font:500 14px 'IBM Plex Mono',monospace;color:#B80F2D">01</div><div style="font-weight:600;margin:6px 0">Recolha</div><div style="font-size:14px;line-height:1.5;color:#4B5563">Usamos fontes oficiais e documentos públicos, sempre com atribuição. Cada valor guarda a data de recolha.</div></div>
 <div style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:20px"><div style="font:500 14px 'IBM Plex Mono',monospace;color:#B80F2D">02</div><div style="font-weight:600;margin:6px 0">Extração</div><div style="font-size:14px;line-height:1.5;color:#4B5563">Scripts por fonte, guardados no projecto. Os PDF têm codificação irregular, por isso cada extracção é conferida.</div></div>
-<div style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:20px"><div style="font:500 14px 'IBM Plex Mono',monospace;color:#B80F2D">03</div><div style="font-weight:600;margin:6px 0">Verificação</div><div style="font-size:14px;line-height:1.5;color:#4B5563">Somas de controlo: no OGE, as funções têm de somar o total publicado. Sem testes automáticos completos, por agora.</div></div>
-<div style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:20px"><div style="font:500 14px 'IBM Plex Mono',monospace;color:#B80F2D">04</div><div style="font-weight:600;margin:6px 0">Publicação</div><div style="font-size:14px;line-height:1.5;color:#4B5563">Cada série mostra a fonte e a data de recolha. Nem todas apontam ainda para o documento exacto.</div></div>
+<div style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:20px"><div style="font:500 14px 'IBM Plex Mono',monospace;color:#B80F2D">03</div><div style="font-weight:600;margin:6px 0">Verificação</div><div style="font-size:14px;line-height:1.5;color:#4B5563">Somas de controlo: no OGE, as funções têm de somar o total publicado. As séries são reconstruídas por script e cada mudança de valor fica registada como revisão.</div></div>
+<div style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:20px"><div style="font:500 14px 'IBM Plex Mono',monospace;color:#B80F2D">04</div><div style="font-weight:600;margin:6px 0">Publicação</div><div style="font-size:14px;line-height:1.5;color:#4B5563">Cada série mostra a fonte e a data de recolha. Os ficheiros de dados são públicos e podem ser descarregados.</div></div>
 </section>
 
 <section style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:20px 24px;overflow-x:auto">
-<div style="font-weight:600;margin-bottom:12px">Fontes utilizadas</div>
+<div style="font-weight:600;margin-bottom:12px">Fontes com séries no site <a href="/fontes.html" style="font-weight:500;font-size:14px;color:#B80F2D;margin-left:8px">Ver as ~100 fontes sobre Angola →</a></div>
 <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:620px">
-<thead><tr style="text-align:left;color:#4B5563"><th style="padding:8px 0;border-bottom:1px solid #E3E6EA">Fonte</th><th style="padding:8px 0;border-bottom:1px solid #E3E6EA">O que usamos</th><th style="padding:8px 0;border-bottom:1px solid #E3E6EA">Estado</th></tr></thead>
+<thead><tr style="text-align:left;color:#4B5563"><th style="padding:8px 0;border-bottom:1px solid #E3E6EA">Fonte</th><th style="padding:8px 0;border-bottom:1px solid #E3E6EA">O que usamos</th><th style="padding:8px 0;border-bottom:1px solid #E3E6EA">No site</th></tr></thead>
 <tbody id="fontes"><tr><td colspan="3" style="padding:10px 0;color:#4B5563">A carregar…</td></tr></tbody>
 </table></section>
 
@@ -51,38 +51,38 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 </div>
 
 <script type="module">
-import { api } from "/static/app.js?v=7";
+import { catalogo } from "/static/app.js?v=8";
 const COMO = {
-  banco_mundial: "PIB, inflação, câmbio anual, população e indicadores sociais",
-  fmi: "PIB, inflação, dívida pública",
-  frankfurter_bna: "Câmbio USD/EUR/CNY/ZAR (mensal, referência BNA)",
-  our_world_in_data: "Saúde, população, energia e ambiente",
-  ilostat: "Desemprego",
-  who_gho: "Sem dados publicados de momento",
-  ine: "Inflação IPCN, nacional e por província",
-  bna: "Taxa directora",
-  minfin: "OGE aprovado",
-  minfin_fundamentacao: "Receita, despesa por função e dívida no OGE",
+  banco_mundial: "PIB, inflação, comércio, população, saúde, educação, energia, ambiente",
+  fmi: "Previsões do World Economic Outlook: PIB, inflação, dívida, saldo orçamental",
+  frankfurter_bna: "Câmbio mensal USD, EUR, CNY e ZAR (referência BNA)",
+  our_world_in_data: "Saúde, população, energia, ambiente e agricultura",
+  oit: "Desemprego e informalidade (estimativas modeladas)",
+  oms: "Esperança de vida, malária, tuberculose, obesidade, hipertensão",
+  wgi: "Indicadores de governação do Banco Mundial",
+  ine: "Inflação (IPC) nacional e por província",
+  ine_censo: "Censos 2014 e 2024: população, alfabetismo, água, electricidade",
+  minfin: "OGE 2011–2027: despesa por função, receita, fontes, dívida, pressupostos",
   minfin_cge: "Execução do OGE (Conta Geral do Estado)",
-  lex_ao: "Legislação (ainda não publicada)",
-  imprensa_nacional: "Diário da República (ainda não publicado)",
+  cne: "Resultados das eleições gerais de 2008 a 2022",
 };
-const COR = { autorizada: ["#E3F4EA","#0F6B3E"], publica: ["#E5E8EC","#14274E"], pendente: ["#FDF0D2","#7A4B00"], negada: ["#FBE5E8","#8C1226"] };
 (async () => {
   const tbody = document.getElementById("fontes");
   tbody.innerHTML = "";
   try {
-    const fontes = await api.fontes();
-    for (const f of fontes) {
-      const [bg, fg] = COR[f.estado_autorizacao] || COR.pendente;
+    const { fontes, series } = await catalogo();
+    const temas = {};
+    for (const s of series) (temas[s.fonte_id] ??= new Set()).add(s.nome.replace(/^OGE — /, "").split(/[:(—]/)[0].trim());
+    for (const f of fontes.filter(f => f.series > 0).sort((a, b) => b.series - a.series)) {
+      const exemplos = [...temas[f.id]].slice(0, 3).join(", ");
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td style="padding:10px 0;border-bottom:1px solid #E3E6EA">${f.nome}</td>
-        <td style="border-bottom:1px solid #E3E6EA;color:#4B5563">${COMO[f.id] || "—"}</td>
-        <td style="border-bottom:1px solid #E3E6EA"><span class="tag" style="background:${bg};color:${fg}">${f.estado_autorizacao === "publica" ? "DOCUMENTO PÚBLICO" : f.estado_autorizacao.toUpperCase()}</span></td>`;
+      tr.innerHTML = `<td style="padding:10px 0;border-bottom:1px solid #E3E6EA"><a href="${f.url}" rel="noopener" style="color:#14274E">${f.nome}</a></td>
+        <td style="border-bottom:1px solid #E3E6EA;color:#4B5563">${COMO[f.id] || exemplos}</td>
+        <td style="border-bottom:1px solid #E3E6EA"><span class="tag">${f.series} SÉRIE${f.series === 1 ? "" : "S"}</span></td>`;
       tbody.appendChild(tr);
     }
   } catch (e) {
-    tbody.innerHTML = `<tr><td colspan="3" style="color:#8C1226">Erro: ${e.message}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="3" style="color:#8C1226">Não foi possível carregar as fontes.</td></tr>`;
   }
 })();
 </script>

@@ -1,0 +1,10 @@
+{
+ "id": "bna_taxa_diretora",
+ "nome": "Taxa BNA (taxa básica de juro)",
+ "unidade": "%",
+ "periodicidade": "por reunião",
+ "tema": "moeda",
+ "fonte_id": "bna",
+ "url_consulta": "https://www.bna.ao",
+ "notas": "Decisões do Comité de Política Monetária, no mês de cada reunião. Próxima reunião: 14 e 15 de Janeiro de 2027. O histórico anterior a 2026 está por reconstruir."
+}

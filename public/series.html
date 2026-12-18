@@ -35,16 +35,16 @@ input[type=search]{font:400 16px 'IBM Plex Sans',sans-serif;padding:10px 14px;bo
 <footer style="margin-top:48px;background:#14274E;color:#fff;padding:24px"><div style="max-width:1200px;margin:0 auto;display:flex;gap:12px 20px;flex-wrap:wrap;font-size:14px"><span style="flex:1 1 280px">Projeto independente de dados abertos. Cada série identifica a sua fonte.</span><a href="/sobre.html" style="color:#fff">Sobre</a><a href="/metodologia.html" style="color:#fff">Metodologia</a><a href="/estatuto.html" style="color:#fff">Estatuto</a><a href="/correcoes.html" style="color:#fff">Correcções</a><a href="/faq.html" style="color:#fff">FAQ</a><a href="/privacidade.html" style="color:#fff">Privacidade</a><a href="/contacto.html" style="color:#fff">Contacto</a><a href="/economico.html" style="color:#fff">Modo económico</a></div></footer>
 
 <script type="module">
-import { api, sem } from "/static/app.js?v=7";
+import { catalogo, sem } from "/static/app.js?v=8";
 
 let TODAS = [];
 
 (async () => {
-  const [series, fontes] = await Promise.all([api.series(), api.fontes()]);
+  const { series, fontes, temas } = await catalogo();
   TODAS = series;
-  const fonteMap = Object.fromEntries(fontes.map(f => [f.id, f]));
+  const fonteMap = temas;
   document.getElementById("count").textContent = series.length;
-  document.getElementById("fcount").textContent = fontes.length;
+  document.getElementById("fcount").textContent = fontes.filter(f => f.series > 0).length;
   const campo = document.getElementById("q");
   const filtrar = () => {
     const termos = sem(campo.value).split(/\s+/).filter(Boolean);
@@ -66,15 +66,15 @@ function render(series, fonteMap, pesquisa = false) {
   }
   const porFonte = new Map();
   for (const s of series) {
-    if (!porFonte.has(s.fonte_id)) porFonte.set(s.fonte_id, []);
-    porFonte.get(s.fonte_id).push(s);
+    if (!porFonte.has(s.tema)) porFonte.set(s.tema, []);
+    porFonte.get(s.tema).push(s);
   }
-  for (const [fid, grupo] of porFonte) {
-    const f = fonteMap[fid] || { nome: fid };
-    const bloco = document.createElement(fid === "minfin_cge" ? "details" : "div");
+  for (const [fid, grupo] of [...porFonte].sort((a, b) => b[1].length - a[1].length)) {
+    const f = { nome: fonteMap[fid] || fid };
+    const bloco = document.createElement(pesquisa ? "div" : "details");
     if (pesquisa) bloco.open = true;
     bloco.style.cssText = "background:#fff;border:1px solid #E3E6EA;border-radius:12px;overflow:hidden";
-    const header = document.createElement(fid === "minfin_cge" ? "summary" : "div");
+    const header = document.createElement(pesquisa ? "div" : "summary");
     header.style.cssText = "cursor:pointer;padding:12px 16px;background:#F3F5F7;border-bottom:1px solid #E3E6EA;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px";
     header.innerHTML = `<h2 style="display:inline;font-size:16px;margin:0">${f.nome}</h2> <span style="color:#4B5563;font-size:14px">· ${grupo.length} séries</span>`;
     bloco.appendChild(header);
@@ -86,7 +86,7 @@ function render(series, fonteMap, pesquisa = false) {
         <code style="font:500 13px 'IBM Plex Mono',monospace;color:#4B5563;min-width:200px;flex-shrink:0">${s.id}</code>
         <div style="flex:1;min-width:260px">
           <div style="font-weight:600">${s.nome}</div>
-          <div style="font-size:13px;color:#4B5563">${s.periodicidade} · ${s.unidade}</div>
+          <div style="font-size:13px;color:#4B5563">${s.unidade} · ${s.inicio}–${s.fim} · ${s.fonte}</div>
         </div>
         <span class="tag">${s.periodicidade}</span>
         <span style="color:#B80F2D;font-weight:600">Abrir →</span>`;

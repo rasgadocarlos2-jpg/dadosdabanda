@@ -8,22 +8,6 @@ export function setApiKey(k) {
   localStorage.setItem(API_KEY_STORAGE, k);
 }
 
-async function apiGet(path, { auth = true } = {}) {
-  const headers = {};
-  const k = auth ? getApiKey() : "";
-  if (k) headers["X-API-Key"] = k;
-  const r = await fetch(API_BASE + path, { headers });
-  if (!r.ok) {
-    let msg = `${r.status} ${r.statusText}`;
-    try {
-      const body = await r.json();
-      if (body.detail) msg = `${r.status}: ${body.detail}`;
-    } catch (_) {}
-    throw new Error(msg);
-  }
-  return r.json();
-}
-
 export const sem = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 const redesenhos = new Map();
@@ -37,28 +21,57 @@ export function aoRedimensionar(el, fn) {
   redesenhos.set(el, fn);
 }
 
+// Os dados vivem em ficheiros estáticos (public/static/dados), gerados por scripts/dados/construir.py.
+// O site não depende de base de dados: cada série é um JSON servido pelo CDN.
+const DADOS = "/static/dados";
+let _catalogo;
+const _series = new Map();
+
+async function lerJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(r.status === 404 ? "Série não encontrada" : `${r.status} ${r.statusText}`);
+  return r.json();
+}
+export function catalogo() {
+  return (_catalogo ??= lerJson(`${DADOS}/catalogo.json`));
+}
+function lerSerie(id) {
+  if (!/^[a-z0-9_]+$/.test(id)) return Promise.reject(new Error("Identificador inválido"));
+  if (!_series.has(id)) _series.set(id, lerJson(`${DADOS}/s/${id}.json`).catch(e => { _series.delete(id); throw e; }));
+  return _series.get(id);
+}
+const filtra = (obs, de, ate) => obs.filter(o => (!de || o.periodo >= de) && (!ate || o.periodo <= ate));
+const META = ["id", "nome", "unidade", "periodicidade", "tema", "fonte", "fonte_id", "url_consulta", "notas"];
+const meta = (s) => Object.fromEntries(META.map(k => [k, s[k] ?? null]));
+
 export const api = {
-  fontes: () => apiGet("/v1/fontes", { auth: false }),
-  series: (fonte) => apiGet("/v1/series" + (fonte ? `?fonte=${encodeURIComponent(fonte)}` : "")),
-  observacoes: (id, de, ate) => {
-    const qs = new URLSearchParams();
-    if (de) qs.set("de", de);
-    if (ate) qs.set("ate", ate);
-    const q = qs.toString();
-    return apiGet(`/v1/series/${encodeURIComponent(id)}/observacoes${q ? "?" + q : ""}`);
+  fontes: async () => (await catalogo()).fontes,
+  series: async (fonte) => (await catalogo()).series.filter(s => !fonte || s.fonte_id === fonte),
+  observacoes: async (id, de, ate) => {
+    const s = await lerSerie(id);
+    return { ...meta(s), recolhido_em: s.recolhido_em, revisoes: s.revisoes || [],
+             observacoes: filtra(s.observacoes, de, ate).map(o => ({ ...o, recolhido_em: s.recolhido_em })) };
   },
-  lote: (ids, de) => {
-    const qs = new URLSearchParams();
-    ids.forEach(i => qs.append("series", i));
-    if (de) qs.set("de", de);
-    return apiGet("/v1/lote?" + qs.toString());
+  lote: async (ids, de) => {
+    const corpo = {};
+    await Promise.all([...new Set(ids)].map(async id => {
+      try { corpo[id] = { observacoes: filtra((await lerSerie(id)).observacoes, de) }; }
+      catch (_) { corpo[id] = { observacoes: [] }; }
+    }));
+    return corpo;
   },
-  comparar: (ids, de, ate) => {
-    const qs = new URLSearchParams();
-    ids.forEach(i => qs.append("series", i));
-    if (de) qs.set("de", de);
-    if (ate) qs.set("ate", ate);
-    return apiGet("/v1/comparar?" + qs.toString());
+  comparar: async (ids, de, ate) => {
+    const ss = await Promise.all(ids.map(lerSerie));
+    const por = ss.map(s => Object.fromEntries(filtra(s.observacoes, de, ate).map(o => [o.periodo, o.valor])));
+    const periodos = [...new Set(por.flatMap(Object.keys))].sort();
+    const linhas = periodos.map(p => {
+      const valores = Object.fromEntries(ids.map((id, i) => [id, por[i][p] ?? null]));
+      const l = { periodo: p, valores };
+      if (ids.length === 2 && ids.every(id => valores[id] != null)) l.diferenca = +(valores[ids[1]] - valores[ids[0]]).toFixed(6);
+      return l;
+    });
+    return { series: ss.map(meta), linhas,
+             aviso: "As diferenças entre fontes podem refletir metodologias, revisões ou datas de publicação diferentes. Não indicam qual das fontes está certa." };
   },
 };
 

@@ -1,0 +1,43 @@
+{
+ "2011": {
+  "oge_servicos_publicos": 594.69,
+  "oge_educacao": 341.17,
+  "oge_saude": 209.43,
+  "oge_recreacao": 53.68,
+  "oge_defesa": 341.87,
+  "oge_seguranca": 295.99,
+  "oge_protecao_social": 547.99,
+  "oge_setor_economico": 490.41,
+  "oge_habitacao": 191.04,
+  "oge_encargos_financeiros": 1074.91,
+  "oge_ambiente": 31.23,
+  "oge_divida_interna": 938.07,
+  "oge_divida_externa": 136.85
+ },
+ "2012": {
+  "oge_servicos_publicos": 921.11,
+  "oge_defesa": 395.68,
+  "oge_seguranca": 285.46,
+  "oge_setor_economico": 449.26,
+  "oge_habitacao": 183.07,
+  "oge_saude": 231.31,
+  "oge_educacao": 376.76,
+  "oge_protecao_social": 570.07,
+  "oge_ambiente": 60.43,
+  "oge_recreacao": 69.97,
+  "oge_encargos_financeiros": 957.99
+ },
+ "2013": {
+  "oge_servicos_publicos": 1303.75,
+  "oge_defesa": 587.87,
+  "oge_seguranca": 583.45,
+  "oge_setor_economico": 1218.01,
+  "oge_habitacao": 312.03,
+  "oge_saude": 369.16,
+  "oge_educacao": 585.72,
+  "oge_protecao_social": 736.49,
+  "oge_ambiente": 140.96,
+  "oge_recreacao": 82.08,
+  "oge_encargos_financeiros": 716.05
+ }
+}

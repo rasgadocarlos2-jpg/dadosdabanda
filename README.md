@@ -1,6 +1,6 @@
 # Dados da Banda
 
-Projecto independente de dados abertos sobre Angola: indicadores macroeconómicos, Orçamento Geral do Estado (2010–2026) com execução, dados provinciais e um catálogo pesquisável dos documentos do MINFIN. Cada série identifica a fonte original e guarda a data de recolha.
+Projecto independente de dados abertos sobre Angola: indicadores macroeconómicos, Orçamento Geral do Estado (2011–2027) com execução, Censo 2024, dados provinciais, eleições e um catálogo pesquisável dos documentos do MINFIN. Cada série identifica a fonte original e guarda a data de recolha.
 
 ## Arquitectura
 
@@ -8,12 +8,23 @@ Projecto independente de dados abertos sobre Angola: indicadores macroeconómico
 |---|---|---|
 | Site estático | HTML, CSS e JavaScript sem build | `public/` |
 | API pública | FastAPI em função serverless no Vercel | `api/index.py` → `app/api/` |
-| Base de dados | Supabase (PostgreSQL via PostgREST) | `schema.sql`, `app/supa.py` |
-| Recolha automática | Cron semanal do Vercel (`/cron/atualizar`) | `app/api/main.py` |
+| Dados | Um ficheiro JSON por série, mais um catálogo | `public/static/dados/` |
+| Construção dos dados | Script Python por fonte | `scripts/dados/construir.py` |
+| Recolha automática | GitHub Actions semanal | `.github/workflows/dados.yml` |
+| Chaves de API (opcional) | Supabase (PostgREST) | `app/supa.py` |
 | Extracção do OGE | Scripts locais com pdfplumber | `scripts/oge/` |
 | Símbolos e cores da marca | SVG e tokens em Python | `marca/` |
 
-As observações são só de acréscimo: uma revisão grava uma nova linha e a versão mais recente (por `recolhido_em`) é a que vale. As anteriores ficam visíveis no histórico de cada série.
+O site e a API leem os mesmos ficheiros estáticos; não há base de dados no caminho de leitura. Quando uma fonte revê um valor, o ficheiro da série regista a alteração em `revisoes` (período, valor antigo, valor novo e data), visível na ficha de cada série.
+
+Para reconstruir os dados:
+
+```bash
+python scripts/dados/construir.py                 # todas as fontes
+python scripts/dados/construir.py wb imf          # só algumas: wb imf owid who ilo fx oge ine manuais
+```
+
+As séries tiradas de documentos (Censo, eleições, Taxa BNA, pressupostos do OGE) estão em `scripts/dados/manuais/`, um CSV com a fonte de cada valor e um JSON com os metadados. O inventário de fontes está em `scripts/dados/fontes.py`.
 
 ## Estrutura
 
@@ -23,11 +34,12 @@ app/api/         rotas da API, autenticação por chave, ficha HTML de cada sér
 app/ingest/      clientes das fontes (Banco Mundial, FMI, OWID, Frankfurter) e gravação
 app/supa.py      cliente mínimo do PostgREST
 public/          páginas do site e ficheiros estáticos
+scripts/dados/   construção das séries e inventário das fontes (não vai para produção)
 scripts/oge/     descarga e extracção dos PDF do MINFIN (não vai para produção)
 marca/           símbolos SVG e tokens de cor (o manual completo é interno)
 tests/           testes com pytest
 schema.sql       esquema da base de dados
-vercel.json      rotas, cabeçalhos de segurança e cron
+vercel.json      rotas e cabeçalhos de segurança
 ```
 
 ## Desenvolvimento local
@@ -48,7 +60,7 @@ pytest -q
 
 ## Deploy
 
-O Vercel publica a partir deste repositório. As variáveis `SUPABASE_URL`, `SUPABASE_KEY` e `CRON_SECRET` são definidas no painel do Vercel, nunca no código. O ficheiro `.vercelignore` exclui `scripts/`, `marca/`, `tests/` e dados locais do pacote publicado.
+O Vercel publica a partir deste repositório. As variáveis `SUPABASE_URL` e `SUPABASE_KEY` (só para as chaves de API, que são opcionais) são definidas no painel do Vercel, nunca no código. O ficheiro `.vercelignore` exclui `scripts/`, `marca/`, `tests/` e dados locais do pacote publicado.
 
 ## Fontes e licença dos dados
 

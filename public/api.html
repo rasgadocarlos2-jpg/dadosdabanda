@@ -72,7 +72,7 @@ body.econ .code-block { background: #000; color: #fff; }
       <span class="pill">População</span>
       <span class="pill">Dívida pública</span>
       <span class="pill">Legislação (pendente)</span>
-      <span class="pill">Orçamento 2011-2026</span>
+      <span class="pill">Orçamento 2011-2027</span>
     </div>
     <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap">
       <a href="/docs" style="font-weight:600;color:var(--accent)">Abrir documentação completa (Swagger) →</a>
@@ -94,7 +94,7 @@ GET /v1/comparar?series=A&amp;series=B&amp;de=&amp;ate=   (2 a 4 séries)</pre>
 <footer style="margin-top:48px;background:#14274E;color:#fff;padding:24px"><div style="max-width:1200px;margin:0 auto;display:flex;gap:12px 20px;flex-wrap:wrap;font-size:14px"><span style="flex:1 1 280px">Projeto independente de dados abertos. Cada série identifica a sua fonte.</span><a href="/sobre.html" style="color:#fff">Sobre</a><a href="/metodologia.html" style="color:#fff">Metodologia</a><a href="/estatuto.html" style="color:#fff">Estatuto</a><a href="/correcoes.html" style="color:#fff">Correcções</a><a href="/faq.html" style="color:#fff">FAQ</a><a href="/privacidade.html" style="color:#fff">Privacidade</a><a href="/contacto.html" style="color:#fff">Contacto</a><a href="/economico.html" style="color:#fff">Modo económico</a></div></footer>
 
 <script type="module">
-import { setApiKey, initHeader } from "/static/app.js?v=7";
+import { setApiKey, initHeader } from "/static/app.js?v=8";
 initHeader();
 window.gerar = async (e) => {
   e.preventDefault();
