@@ -78,6 +78,13 @@
     .ddb-logo::before { content: ""; width: 28px; height: 28px; background: url(/static/simbolo.svg) center/contain no-repeat; flex: none; }
     .ddb-burger { color: #14274E; }
     main p a, main li a, main .mut a, main .ans a, main div > a[style*="#B80F2D"], main div > a[style*="--accent"], main div > a[style*="#7A4B00"] { text-decoration: underline; text-underline-offset: 2px; }
+    /* Equilíbrio: menu à direita do logótipo, rodapé centrado, texto com largura de leitura */
+    @media (min-width: 721px) { header nav { justify-content: flex-end; } }
+    footer > div { justify-content: center; text-align: center; align-items: center; }
+    footer > div > span:first-child { flex: 1 1 100% !important; color: #CBD2D9; margin-bottom: 4px; }
+    footer > div > a { opacity: .92; } footer > div > a:hover { opacity: 1; color: #F0C04F !important; }
+    main p { text-wrap: pretty; }
+    main h1, main h2 { text-wrap: balance; }
     /* A11y: loading state */
     [aria-busy="true"] { cursor: progress; }
   `;

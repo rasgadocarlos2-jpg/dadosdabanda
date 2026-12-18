@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://dadosdabanda.vercel.app/regional.html", "url": "https://dadosdabanda.vercel.app/regional.html", "name": "Angola por província: população, OGE e inflação", "description": "Mapa das 21 províncias de Angola (divisão de 2024): população do Censo 2024, despesa do OGE 2027 por província e por habitante, e inflação provincial do INE.", "inLanguage": "pt-AO", "isPartOf": {"@id": "https://dadosdabanda.vercel.app/#site"}, "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}, "dateModified": "2026-12-18", "spatialCoverage": {"@type": "Country", "name": "Angola"}, "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@id": "https://dadosdabanda.vercel.app/#org"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dadosdabanda.vercel.app/static/dados/censo2024.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dadosdabanda.vercel.app/static/dados/oge-2027-local.json"}]}</script>
 <!-- /seo -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="/static/head-boost.js?v=7"></script>
+<script src="/static/head-boost.js?v=8"></script>
 <style>
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
 a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
@@ -136,13 +136,13 @@ function cor(t, g) {
   return "#E3E6EA";
 }
 const gradCss = (g) => "linear-gradient(90deg," + g.map(([t, c]) => `rgb(${c.join(",")}) ${t*100}%`).join(",") + ")";
-const nf = new Intl.NumberFormat("pt-PT");
+const nf = new Intl.NumberFormat("pt-PT", { useGrouping: "always" });
 const sem = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/-/g, " ").replace(/\s+/g, " ").trim();
 
 const MODOS = {
   pop:   { rot: "População 2024", un: (v) => fmt(v / 1e6, 2) + " M", grad: AZUL,
            nota: "Resultados definitivos do Censo 2024 (INE): 36,6 milhões de pessoas em 21 províncias." },
-  oge:   { rot: "OGE 2027", un: (v) => nf.format(Math.round(v)) + " mil M Kz", grad: AZUL,
+  oge:   { rot: "OGE 2027", un: (v) => nf.format(Math.round(v)) + " mil milhões Kz", grad: AZUL,
            nota: "Despesa da proposta de OGE 2027 inscrita em cada província. Não inclui a Estrutura Central nem a dívida pública, que são a maior parte do orçamento." },
   ogepc: { rot: "OGE 2027 por habitante", un: (v) => nf.format(Math.round(v)) + " Kz", grad: AZUL,
            nota: "Despesa provincial da proposta de OGE 2027 a dividir pela população do Censo 2024." },
@@ -270,7 +270,7 @@ function mostrar(id) {
   const linhas = [
     ["População", p.pop != null ? nf.format(p.pop) : "—"],
     ["Municípios", p.municipios ?? "—"],
-    ["OGE 2027", p.oge != null ? fmt(p.oge, 1) + " mil M Kz" : "—"],
+    ["OGE 2027", p.oge != null ? fmt(p.oge, 1) + " mil milhões Kz" : "—"],
     ["Por habitante", p.ogepc != null ? nf.format(Math.round(p.ogepc)) + " Kz" : "—"],
     ["Inflação mensal", p.mes != null ? fmt(p.mes, 2) + "%" + (p.antiga ? "*" : "") : "—"],
   ];

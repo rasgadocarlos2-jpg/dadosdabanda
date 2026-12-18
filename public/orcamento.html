@@ -25,7 +25,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "@id": "https://dadosdabanda.vercel.app/orcamento.html", "url": "https://dadosdabanda.vercel.app/orcamento.html", "name": "Orçamento Geral do Estado de Angola 2011-2027", "description": "Para onde vai o dinheiro público de Angola: OGE de 2011 à proposta de 2027 por função, execução real (Conta Geral do Estado), dívida, receita petrolífera e despesa por província.", "inLanguage": "pt-AO", "isPartOf": {"@id": "https://dadosdabanda.vercel.app/#site"}, "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}, "dateModified": "2026-12-18", "spatialCoverage": {"@type": "Country", "name": "Angola"}, "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@id": "https://dadosdabanda.vercel.app/#org"}, "temporalCoverage": "2011/2027", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://dadosdabanda.vercel.app/static/dados/s/oge_despesa_total.json"}]}</script>
 <!-- /seo -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="/static/head-boost.js?v=7"></script>
+<script src="/static/head-boost.js?v=8"></script>
 <style>
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
 a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
@@ -34,6 +34,7 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 .tile .label{font-size:14px;color:#4B5563}
 .tile .val{font:500 27px 'IBM Plex Mono',monospace;margin:6px 0 2px}
 .tile .sub{font-size:13px;color:#4B5563}
+.tile .val .un{display:block;font:500 14px 'IBM Plex Sans',sans-serif;color:#4B5563;margin-top:2px}
 
 .year-picker{display:flex;gap:6px;flex-wrap:wrap;margin:0}
 .year-picker button{font:600 14px 'IBM Plex Sans',sans-serif;border:1px solid #CBD2D9;background:#fff;color:#14274E;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:36px}
@@ -71,10 +72,10 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 </div></header>
 <main style="max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;gap:20px;width:100%;box-sizing:border-box">
 <div><h1 style="margin:0 0 6px;font-size:36px">Desmontador do OGE</h1>
-<div style="font-size:15px;color:#4B5563">Para onde vai o dinheiro público. Decomposição funcional do Orçamento Geral do Estado por setor, 2011-2027. Valores em biliões de kwanzas: 1 bilião é um milhão de milhões.</div></div>
+<div style="font-size:15px;color:#4B5563">Para onde vai o dinheiro público. Decomposição funcional do Orçamento Geral do Estado por setor, 2011-2027. Valores em mil milhões de kwanzas.</div></div>
 
 <div style="background:linear-gradient(90deg,#FEF3C7,#FDE68A);border:1px solid #D97706;color:#78350F;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.5">
-  <strong style="font-size:15px;color:#92400E">Novidade OGE 2027:</strong> A Assembleia Nacional aprovou a proposta a 15/12/2026: 37,34 biliões de kwanzas, mais 12% do que em 2026. O serviço da dívida continua a ser a maior fatia (43,9%, contra 46,6% em 2026). Educação passa de 2,30 para 3,29 biliões. A Lei ainda não saiu no Diário da República; os valores são os da proposta, que confirmaremos.
+  <strong style="font-size:15px;color:#92400E">Novidade OGE 2027:</strong> A Assembleia Nacional aprovou a proposta a 15/12/2026: 37 337 mil milhões de kwanzas, mais 12% do que em 2026. O serviço da dívida continua a ser a maior fatia (43,9%, contra 46,6% em 2026). Educação passa de 2 300 para 3 290 mil milhões. A Lei ainda não saiu no Diário da República; os valores são os da proposta, que confirmaremos.
 </div>
 
 <section style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
@@ -103,6 +104,7 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
       <div id="donut-centro" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center">
         <div style="font-size:12px;color:#4B5563" id="dc-nome">Total OGE</div>
         <div style="font:500 19px 'IBM Plex Mono',monospace" id="dc-val">—</div>
+        <div style="font-size:12px;color:#4B5563">mil milhões Kz</div>
         <div style="font-size:12px;color:#4B5563" id="dc-pct"></div>
       </div>
     </div>
@@ -183,7 +185,9 @@ let anoSel = "2027";
 let dadosPorSerie = {};
 let execucao = null;
 const pc = (n, d = 1) => n.toFixed(d).replace(".", ",");
-const kz = (v, d = 2) => v >= 1 ? `${pc(v, d)} biliões` : `${pc(v * 1000, 0)} mil milhões`;
+// Em Angola diz-se "mil milhões", nunca "biliões": os valores internos estão em 10^12 Kz e mostram-se em 10^9.
+const mil = (n) => Math.round(n).toLocaleString("pt-PT", { useGrouping: "always" });
+const kz = (v) => `${mil(v * 1000)} mil milhões`;
 
 (async () => {
   // pré-carregar as séries
@@ -216,9 +220,8 @@ const kz = (v, d = 2) => v >= 1 ? `${pc(v, d)} biliões` : `${pc(v * 1000, 0)} m
 
 const largura = (svg, base) => Math.max(280, Math.round(svg.clientWidth || base));
 
-// oge_despesa_total e oge_divida_servico estão em TRILHÕES Kz (10^12);
-// as setoriais estão em BILIÕES Kz (10^9). Normalizamos tudo para trilhões.
-const EM_TRILHOES = new Set(["oge_despesa_total", "oge_executado_total"]);
+// Todas as séries do OGE estão em mil milhões de Kz (10^9); internamente dividimos por 1000.
+const EM_TRILHOES = new Set();
 function valorAno(sid, ano) {
   const d = dadosPorSerie[sid];
   if (!d?.observacoes) return null;
@@ -241,7 +244,8 @@ function render() {
   tiles.innerHTML = "";
   const addT = (label, val, sub) => {
     const el = document.createElement("div"); el.className = "tile";
-    el.innerHTML = `<div class="label">${label}</div><div class="val">${val}</div><div class="sub">${sub}</div>`;
+    const v = String(val).replace(/ (mil milhões(?: Kz)?)$/, ' <span class="un">$1</span>');
+    el.innerHTML = `<div class="label">${label}</div><div class="val">${v}</div><div class="sub">${sub}</div>`;
     tiles.appendChild(el);
   };
   const executado = valorAno("oge_executado_total", anoSel);
@@ -293,7 +297,7 @@ function render() {
     const realcar = () => {
       paths.forEach(x => { x.style.opacity = x === p ? "1" : "0.35"; });
       document.getElementById("dc-nome").textContent = s.nome;
-      document.getElementById("dc-val").textContent = `${kz(s.val,2)}`;
+      document.getElementById("dc-val").textContent = mil(s.val * 1000);
       document.getElementById("dc-pct").textContent = `${pc(pct*100)}% do OGE`;
     };
     p._realcar = realcar;
@@ -327,7 +331,7 @@ function render() {
   }
   function resetCentro() {
     document.getElementById("dc-nome").textContent = `OGE ${anoSel}`;
-    document.getElementById("dc-val").textContent = `${kz(vTotal,1)}`;
+    document.getElementById("dc-val").textContent = mil(vTotal * 1000);
     document.getElementById("dc-pct").textContent = "soma dos setores";
   }
   resetCentro();
@@ -376,16 +380,16 @@ function desenharEvolucao() {
   const leg = document.getElementById("evo-legenda");
   const pontos = SERIES_EVO.map(s => {
     const d = dadosPorSerie[s.id]?.observacoes || [];
-    return { ...s, vals: d.map(o => ({ ano: +o.periodo, val: s.tri ? o.valor : o.valor / 1000 })).filter(p => p.ano >= 2011 && p.ano <= 2027).sort((a,b) => a.ano - b.ano) };
+    return { ...s, vals: d.map(o => ({ ano: +o.periodo, val: o.valor / 1000 })).filter(p => p.ano >= 2011 && p.ano <= 2027).sort((a,b) => a.ano - b.ano) };
   }).filter(s => s.vals.length >= 2);
 
   if (evoVisivel === null) evoVisivel = new Set(pontos.map(s => s.id));
 
   const ativos = pontos.filter(s => evoVisivel.has(s.id));
-  const W = largura(svg, 800), estreito = W < 760, H = W < 600 ? 300 : 360, pad = { l: W < 600 ? 34 : 44, r: 14, t: 40, b: 36 };
+  const W = largura(svg, 800), estreito = W < 760, H = W < 600 ? 300 : 360, pad = { l: W < 600 ? 50 : 60, r: 14, t: 40, b: 36 };
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Evolução do OGE e das principais funções, 2011 a 2027, em biliões de kwanzas. Toca no gráfico para ler os valores de um ano.");
+  svg.setAttribute("aria-label", "Evolução do OGE e das principais funções, 2011 a 2027, em mil milhões de kwanzas. Toca no gráfico para ler os valores de um ano.");
   const anos = Array.from({length: 2027-2011+1}, (_, i) => 2011+i);
   const vmax = ativos.length ? Math.max(...ativos.flatMap(s => s.vals.map(p => p.val))) : 1;
   const x = ano => pad.l + (ano - 2011) / (2027 - 2011) * (W - pad.l - pad.r);
@@ -398,7 +402,7 @@ function desenharEvolucao() {
   const steps = [0, vmax/4, vmax/2, 3*vmax/4, vmax];
   for (const t of steps) {
     g += `<line x1="${pad.l}" y1="${y(t)}" x2="${W-pad.r}" y2="${y(t)}" stroke="#E3E6EA" stroke-width="1"/>`;
-    const lbl = pc(t, t < 1 ? 2 : 1);
+    const lbl = mil(t * 1000);
     g += `<text x="${pad.l-6}" y="${y(t)+4}" text-anchor="end">${lbl}</text>`;
   }
   g += `</g>`;
@@ -591,9 +595,9 @@ document.getElementById("btn-csv")?.addEventListener("click", () => {
 const sem = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/-/g, " ");
 const [loc, censo] = await Promise.all([fetch("/static/dados/oge-2027-local.json").then(r => r.json()), fetch("/static/dados/censo2024.json").then(r => r.json())]);
 const pop = Object.fromEntries(censo.provincias.map(p => [sem(p.nome), p.populacao]));
-const nf = (v, d = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: d, maximumFractionDigits: d });
-document.getElementById("prov-divida").textContent = `${nf(loc.valores["Dívida Pública"] / 1000, 2)} biliões Kz`;
-document.getElementById("prov-central").textContent = `${nf(loc.valores["Estrutura Central"] / 1000, 2)} biliões Kz`;
+const nf = (v, d = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" });
+document.getElementById("prov-divida").textContent = `${nf(loc.valores["Dívida Pública"])} mil milhões Kz`;
+document.getElementById("prov-central").textContent = `${nf(loc.valores["Estrutura Central"])} mil milhões Kz`;
 document.getElementById("prov-fonte").href = loc.url;
 const linhas = Object.entries(loc.valores).filter(([n]) => pop[sem(n)]).map(([n, v]) => ({ nome: n.replace(" E ", " e "), v, hab: v * 1e9 / pop[sem(n)] }));
 function desenhar(medida) {
@@ -601,10 +605,10 @@ function desenhar(medida) {
   const ord = [...linhas].sort((a, b) => b[chave] - a[chave]);
   const max = ord[0][chave];
   document.getElementById("provincias").innerHTML = ord.map(l => `
-    <div style="display:grid;grid-template-columns:minmax(110px,150px) 1fr minmax(90px,auto);gap:10px;align-items:center">
+    <div style="display:grid;grid-template-columns:minmax(110px,150px) 1fr minmax(130px,auto);gap:10px;align-items:center">
       <span>${l.nome}</span>
       <span style="background:#F3F5F7;border-radius:4px;height:16px;display:block"><span style="display:block;height:16px;border-radius:4px;background:${l.nome === "Luanda" ? "#B80F2D" : "#14274E"};width:${(l[chave] / max * 100).toFixed(1)}%"></span></span>
-      <span style="font-variant-numeric:tabular-nums;text-align:right">${medida === "hab" ? nf(l.hab) + " Kz" : nf(l.v, 1) + " mil M"}</span>
+      <span style="font-variant-numeric:tabular-nums;text-align:right">${medida === "hab" ? nf(l.hab) + " Kz" : nf(l.v) + " mil milhões"}</span>
     </div>`).join("");
   for (const b of document.querySelectorAll("[data-medida]")) b.setAttribute("aria-pressed", b.dataset.medida === medida);
 }

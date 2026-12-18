@@ -176,7 +176,7 @@ def llms(n):
         try:
             s = json.loads((DADOS / "s" / f"{sid}.json").read_text(encoding="utf-8"))
             o = s["observacoes"][-1]
-            v = f"{o['valor']:,.10g}".replace(",", " ")
+            v = f"{o['valor']:,.10g}".replace(",", " ").replace(".", ",")
             return f"{v} {s.get('unidade', '')} ({o['periodo']}, {s.get('fonte', '')})".replace("  ", " ")
         except Exception:
             return None

@@ -29,10 +29,30 @@
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
 a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 .btn{font:600 15px 'IBM Plex Sans',sans-serif;border:1px solid #14274E;background:#fff;color:#14274E;padding:10px 16px;border-radius:8px;min-height:44px;cursor:pointer}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:48px;align-items:center}.hero-mos svg{display:block;width:100%;height:auto;border-radius:12px}@media(max-width:940px){.hero-grid{grid-template-columns:1fr}.hero-mos{display:none}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:center}@media(max-width:940px){.hero-grid{grid-template-columns:1fr}}
+.cur{background:#14274E;color:#fff;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:330px;box-sizing:border-box;position:relative;overflow:hidden}
+.cur::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:#B80F2D;opacity:.9}
+.cur .eb{font:600 13px 'IBM Plex Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#F0C04F;position:relative;z-index:1}
+.cur .num{font:500 46px/1.05 'IBM Plex Mono',monospace;position:relative;z-index:1}
+.cur .num small{display:block;font:500 15px 'IBM Plex Sans',sans-serif;color:#CBD2D9;margin-top:6px}
+.cur .txt{font-size:17px;line-height:1.5;flex:1}
+.cur .fonte{font-size:13px;color:#CBD2D9}
+.cur .fonte a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.cur .nav{display:flex;align-items:center;gap:8px}
+.cur .nav button{background:transparent;border:1px solid #CBD2D9;color:#fff;border-radius:8px;min-width:44px;min-height:40px;font:600 16px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.cur .nav button:hover{background:#ffffff1a}
+.cur .nav .cont{font:500 13px 'IBM Plex Mono',monospace;color:#CBD2D9;margin-left:auto}
+@media (prefers-reduced-motion:no-preference){.cur .corpo{transition:opacity .25s}}
+.explorar{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.cartao{background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px;color:#14274E;transition:border-color .15s,box-shadow .15s}
+.cartao:hover{border-color:#14274E;box-shadow:0 2px 10px #14274E14;color:#14274E}
+.cartao .k{font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#B80F2D}
+.cartao strong{font-size:17px;line-height:1.3}
+.cartao .t{color:#4B5563;font-size:15px;line-height:1.5;flex:1}
+.cartao .ir{font-weight:600;color:#B80F2D;margin-top:6px}
 .tag{font:600 12px 'IBM Plex Sans',sans-serif;padding:4px 10px;border-radius:999px}
 </style>
-<script src="/static/head-boost.js?v=7"></script>
+<script src="/static/head-boost.js?v=8"></script>
 </head>
 <body>
 <div style="min-height:900px;display:flex;flex-direction:column">
@@ -57,39 +77,24 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 </div>
 </section>
 
-<div class="hero-mos" aria-hidden="true"><svg viewBox="0 0 352 352" width="352" height="352" style="display:block"><rect width="352" height="352" fill="#F3F5F7"/><path transform="translate(0 0) rotate(180 44.0 44.0)" fill="#14274E" d="M0 0H88A88 88 0 0 1 0 88Z"/><g transform="translate(88 0) rotate(0 44.0 44.0)" fill="#14274E"><rect width="88" height="22.0"/><rect y="33.0" width="88" height="22.0"/><rect y="66.0" width="88" height="22.0"/></g><path transform="translate(176 0) rotate(0 44.0 44.0)" fill="#14274E" d="M0 0H88A88 88 0 0 1 0 88Z"/><circle transform="translate(264 0) rotate(90 44.0 44.0)" fill="#14274E" cx="44.0" cy="44.0" r="44.0"/><g transform="translate(0 88) rotate(90 44.0 44.0)" fill="#D9DEE5"><rect width="88" height="22.0"/><rect y="33.0" width="88" height="22.0"/><rect y="66.0" width="88" height="22.0"/></g><circle transform="translate(88 88) rotate(90 44.0 44.0)" fill="#14274E" cx="44.0" cy="44.0" r="44.0"/><path transform="translate(176 88) rotate(90 44.0 44.0)" fill="#B80F2D" d="M0 0H88A88 88 0 0 1 0 88Z"/><path transform="translate(0 176) rotate(270 44.0 44.0)" fill="#14274E" d="M0 0H88A88 88 0 0 1 0 88Z"/><rect transform="translate(88 176) rotate(180 44.0 44.0)" fill="#B80F2D" width="88" height="88"/><g transform="translate(176 176) rotate(0 44.0 44.0)" fill="#D9DEE5"><rect width="88" height="22.0"/><rect y="33.0" width="88" height="22.0"/><rect y="66.0" width="88" height="22.0"/></g><g transform="translate(264 176) rotate(180 44.0 44.0)" fill="#B80F2D"><rect width="88" height="22.0"/><rect y="33.0" width="88" height="22.0"/><rect y="66.0" width="88" height="22.0"/></g><circle transform="translate(0 264) rotate(0 44.0 44.0)" fill="#14274E" cx="44.0" cy="44.0" r="44.0"/><rect transform="translate(88 264) rotate(0 44.0 44.0)" fill="#B80F2D" width="88" height="88"/><path transform="translate(176 264) rotate(270 44.0 44.0)" fill="#14274E" d="M0 0H44.0A44.0 44.0 0 0 1 44.0 88H0Z"/><path transform="translate(264 264) rotate(90 44.0 44.0)" fill="#B80F2D" d="M0 0H44.0A44.0 44.0 0 0 1 44.0 88H0Z"/></svg></div></div>
+<aside class="cur" aria-label="Curiosidades sobre Angola" aria-roledescription="carrossel">
+<div class="eb">Sabias que?</div>
+<div class="corpo" aria-live="polite" style="display:flex;flex-direction:column;gap:14px;flex:1">
+<div class="num" id="cur-num">—</div>
+<div class="txt" id="cur-txt">A carregar curiosidades dos dados oficiais…</div>
+<div class="fonte" id="cur-fonte"></div>
+</div>
+<div class="nav"><button type="button" id="cur-ant" aria-label="Curiosidade anterior">‹</button><button type="button" id="cur-seg" aria-label="Curiosidade seguinte">›</button><span class="cont" id="cur-cont"></span></div>
+</aside></div>
 <section id="tiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px"></section>
 
 <section style="display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font-size:22px">Comparar fontes</h2>
-<div style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:center">
-<div style="flex:1;min-width:280px">
-<div style="font-weight:600;margin-bottom:6px">O Banco Mundial e o FMI nem sempre dizem o mesmo</div>
-<div style="color:#4B5563;font-size:15px;line-height:1.5">Põe duas séries lado a lado e vê onde divergem. Útil para investigar revisões e metodologias diferentes.</div>
-</div>
-<a href="/comparar.html" class="btn" style="background:#B80F2D;border-color:#B80F2D;color:#fff;text-decoration:none">Abrir comparador →</a>
-</div>
-</section>
-
-<section style="display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font-size:22px">Desmontador do OGE</h2>
-<div style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:center">
-<div style="flex:1;min-width:280px">
-<div style="font-weight:600;margin-bottom:6px">Para onde vai o dinheiro público</div>
-<div style="color:#4B5563;font-size:15px;line-height:1.5">Decomposição funcional do OGE 2011-2027: 17 anos extraídos dos PDFs oficiais do MINFIN, com execução real via Conta Geral do Estado e a despesa de 2027 por província.</div>
-</div>
-<a href="/orcamento.html" class="btn" style="background:#B80F2D;border-color:#B80F2D;color:#fff;text-decoration:none">Abrir desmontador →</a>
-</div>
-</section>
-
-<section style="display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font-size:22px">Documentos oficiais</h2>
-<div style="background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:center">
-<div style="flex:1;min-width:280px">
-<div style="font-weight:600;margin-bottom:6px">1 697 documentos de 6 organismos, com pesquisa</div>
-<div style="color:#4B5563;font-size:15px;line-height:1.5">MINFIN (OGE 2010-2027, REOGE, Conta Geral do Estado), INE, BNA, Unidade de Gestão da Dívida, Diário da República e Tribunal de Contas. Mostra também o que cada organismo deixou de publicar.</div>
-</div>
-<a href="/documentos.html" class="btn" style="text-decoration:none">Abrir documentos →</a>
+<h2 style="margin:0;font-size:22px">Explorar</h2>
+<div class="explorar">
+<a class="cartao" href="/orcamento.html"><span class="k">Orçamento</span><strong>Para onde vai o dinheiro público</strong><span class="t">OGE de 2011 a 2027 por função, a execução real (Conta Geral do Estado) e a despesa de 2027 por província.</span><span class="ir">Abrir o desmontador →</span></a>
+<a class="cartao" href="/comparar.html"><span class="k">Comparar</span><strong>O Banco Mundial e o FMI nem sempre dizem o mesmo</strong><span class="t">Põe até quatro séries lado a lado, escolhe o período e vê onde divergem.</span><span class="ir">Abrir o comparador →</span></a>
+<a class="cartao" href="/documentos.html"><span class="k">Documentos</span><strong>1 697 documentos de 6 organismos</strong><span class="t">MINFIN, INE, BNA, Unidade de Gestão da Dívida, Diário da República e Tribunal de Contas, e o que cada um deixou de publicar.</span><span class="ir">Abrir os documentos →</span></a>
+<a class="cartao" href="/regional.html"><span class="k">Províncias</span><strong>As 21 províncias no mapa</strong><span class="t">População do Censo 2024, OGE 2027 por habitante e inflação de cada província.</span><span class="ir">Abrir o mapa →</span></a>
 </div>
 </section>
 </main>
@@ -127,6 +132,100 @@ window.pesquisar = (e) => {
       el.querySelector(".s").textContent = `${last.periodo} · ${t.fonte}`;
     } catch (e) { el.querySelector(".s").textContent = "Erro: " + e.message; }
   }
+})();
+
+// Curiosidades: calculadas no momento a partir dos ficheiros de dados, para nunca ficarem desactualizadas.
+(async () => {
+  const nf = (v, d = 0) => v.toLocaleString("pt-PT", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" });
+  const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  const ult = (s) => s.observacoes[s.observacoes.length - 1];
+  const em = (s, p) => s.observacoes.find(o => o.periodo === p);
+  const ids = ["oge_despesa_total", "oge_encargos_financeiros", "oge_educacao", "oge_saude", "oge_defesa",
+    "oge_receita_petroleo", "oge_receita_correntes", "censo_populacao", "bna_cambio_usd", "wb_eletricidade", "wb_eletricidade_rural"];
+  let S = {};
+  try { S = await api.lote(ids); } catch { S = {}; }
+  const [censo, docs, mapa] = await Promise.all([
+    fetch("/static/dados/censo2024.json").then(r => r.json()).catch(() => null),
+    fetch("/static/dados/documentos.json").then(r => r.json()).catch(() => null),
+    fetch("/static/angola-provincias.json").then(r => r.json()).catch(() => null)]);
+  const F = [];
+  const tenta = (f) => { try { const x = f(); if (x) F.push(x); } catch {} };
+  tenta(() => {
+    const div = em(S.oge_encargos_financeiros, "2027").valor, edu = em(S.oge_educacao, "2027").valor;
+    return { num: `${nf(div / edu, 1)}×`, sub: "dívida face à educação",
+      txt: `No OGE 2027, por cada kwanza para a educação, o Estado reserva ${nf(div / edu, 1)} kwanzas para pagar a dívida.`,
+      fonte: "MINFIN, OGE 2027", href: "/orcamento.html" };
+  });
+  tenta(() => {
+    const tot = em(S.oge_despesa_total, "2027").valor * 1e9, pop = ult(S.censo_populacao).valor, usd = ult(S.bna_cambio_usd).valor;
+    const pp = tot / pop;
+    return { num: `${nf(pp / 1e6, 2)} milhões`, sub: "Kz de OGE por angolano",
+      txt: `Dividido por todos os residentes do Censo 2024, o OGE 2027 dá cerca de ${nf(pp, 0)} Kz por pessoa, perto de ${nf(pp / usd, 0)} dólares.`,
+      fonte: "MINFIN, OGE 2027 · INE, Censo 2024", href: "/regional.html" };
+  });
+  tenta(() => {
+    const a = em(S.bna_cambio_usd, "2016-01").valor, b = ult(S.bna_cambio_usd);
+    return { num: `${nf(b.valor / a, 1)}×`, sub: "o preço do dólar desde 2016",
+      txt: `Em Janeiro de 2016 um dólar custava ${nf(a, 0)} Kz. Em ${MESES[+b.periodo.slice(5, 7) - 1]} de ${b.periodo.slice(0, 4)} custa ${nf(b.valor, 0)} Kz.`,
+      fonte: "BNA, taxa de câmbio de referência", href: "/painel.html?s=bna_cambio_usd" };
+  });
+  tenta(() => {
+    const r = ult(S.wb_eletricidade_rural), t = ult(S.wb_eletricidade);
+    return { num: `${nf(r.valor, 1)}%`, sub: "da população rural com electricidade",
+      txt: `Em ${r.periodo}, ${nf(t.valor, 1)}% dos angolanos tinham acesso à electricidade. Nas zonas rurais eram só ${nf(r.valor, 1)}%.`,
+      fonte: "Banco Mundial", href: "/serie/wb_eletricidade_rural" };
+  });
+  tenta(() => {
+    const l = censo.provincias.find(p => p.nome === "Luanda"), tot = censo.provincias.reduce((s, p) => s + p.populacao, 0);
+    const ps = Object.values(mapa.provincias), areaL = mapa.provincias.luanda.area / ps.reduce((s, p) => s + p.area, 0) * 100;
+    return { num: `1 em ${nf(tot / l.populacao, 0)}`, sub: "angolanos vive em Luanda",
+      txt: `Luanda tem ${nf(l.populacao)} residentes, ${nf(l.populacao / tot * 100, 1)}% do país, em ${nf(areaL, 1)}% do território.`,
+      fonte: "INE, Censo 2024 · área medida no mapa (OpenStreetMap)", href: "/regional.html" };
+  });
+  tenta(() => {
+    const p = em(S.oge_receita_petroleo, "2027").valor, c = em(S.oge_receita_correntes, "2027").valor;
+    return { num: `${nf(p / c * 100, 0)}%`, sub: "das receitas correntes vêm do petróleo",
+      txt: `Em 2027 o Estado conta receber ${nf(p, 0)} mil milhões de kwanzas do petróleo, de ${nf(c, 0)} mil milhões de receitas correntes.`,
+      fonte: "MINFIN, OGE 2027", href: "/orcamento.html" };
+  });
+  tenta(() => {
+    const s = em(S.oge_saude, "2027").valor, d = em(S.oge_defesa, "2027").valor;
+    return { num: `${nf(s, 0)}`, sub: "mil milhões Kz para a saúde em 2027",
+      txt: `A saúde recebe ${nf(s, 0)} mil milhões de kwanzas no OGE 2027 e a defesa ${nf(d, 0)} mil milhões.`,
+      fonte: "MINFIN, OGE 2027", href: "/orcamento.html" };
+  });
+  tenta(() => {
+    const g = docs.fontes.flatMap(f => f.grupos.filter(x => x.cobertura && x.cobertura.periodicidade === "mensal").map(x => ({ ...x, f: f.sigla })))
+      .sort((a, b) => (b.cobertura.esperados - b.cobertura.presentes) - (a.cobertura.esperados - a.cobertura.presentes))[0];
+    const c = g.cobertura;
+    return { num: `${c.esperados - c.presentes}`, sub: "meses em falta no portal",
+      txt: `Do ${g.nome.replace(/ \(.*\)/, "")}, o portal do ${g.f} tem ${c.presentes} dos ${c.esperados} meses publicados desde ${c.de}.`,
+      fonte: `${g.f}, lista oficial de publicações`, href: "/documentos.html" };
+  });
+  if (!F.length) return;
+  let i = 0, auto = true;
+  const corpo = document.querySelector(".cur .corpo");
+  const mostra = (n) => {
+    i = (n + F.length) % F.length;
+    const f = F[i];
+    corpo.style.opacity = 0;
+    setTimeout(() => {
+      document.getElementById("cur-num").innerHTML = `${f.num}<small>${f.sub}</small>`;
+      document.getElementById("cur-txt").textContent = f.txt;
+      document.getElementById("cur-fonte").innerHTML = `Fonte: ${f.fonte} · <a href="${f.href}">Ver os dados</a>`;
+      document.getElementById("cur-cont").textContent = `${i + 1} / ${F.length}`;
+      corpo.style.opacity = 1;
+    }, 150);
+  };
+  mostra(Math.floor(Math.random() * F.length));
+  document.getElementById("cur-seg").onclick = () => { auto = false; mostra(i + 1); };
+  document.getElementById("cur-ant").onclick = () => { auto = false; mostra(i - 1); };
+  const cur = document.querySelector(".cur");
+  let pausa = false;
+  cur.addEventListener("mouseenter", () => pausa = true); cur.addEventListener("mouseleave", () => pausa = false);
+  cur.addEventListener("focusin", () => pausa = true); cur.addEventListener("focusout", () => pausa = false);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    setInterval(() => { if (auto && !pausa && !document.hidden) mostra(i + 1); }, 9000);
 })();
 </script>
 </body>

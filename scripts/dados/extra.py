@@ -40,7 +40,7 @@ def oge(escrever):
             por.setdefault(sid, {})[str(ano)] = round(v, casas)
 
     for a, v in fv.items():
-        pon("oge_despesa_total", a, v["total_geral"] / 1e12, 4)
+        pon("oge_despesa_total", a, v["total_geral"] / 1e9, 1)
         for k, (sid, _) in FUNCOES.items():
             if v.get(k) and v[k] >= 1e9:
                 pon(sid, a, v[k] / 1e9)
@@ -53,7 +53,7 @@ def oge(escrever):
         for sid, x in v.items():
             pon(sid, a, x)
     # 2027
-    pon("oge_despesa_total", 2027, f27["total_geral"] / 1e12, 4)
+    pon("oge_despesa_total", 2027, f27["total_geral"] / 1e9, 1)
     for k, (sid, _) in FUNCOES.items():
         pon(sid, 2027, f27[k] / 1e9)
     pon("oge_encargos_financeiros", 2027, f27["encargos"] / 1e9)
@@ -117,7 +117,7 @@ def oge(escrever):
         nomes[sid] = f"OGE — Fonte de recurso: {n}"
     ids = []
     for sid, vals in por.items():
-        un = "biliões Kz" if sid == "oge_despesa_total" else "mil milhões Kz"
+        un = "mil milhões Kz"  # em Angola diz-se "mil milhões", não "biliões"
         notas = NOTA_2027 if "2027" in vals else None
         if sid in ("oge_agricultura", "oge_transportes", "oge_energia"):
             notas = "Subfunção dos Assuntos Económicos. Por agora só 2027; os anos anteriores estão nos PDF do MINFIN e serão extraídos. " + NOTA_2027
@@ -129,8 +129,8 @@ def oge(escrever):
 
     # Execução (Conta Geral do Estado, Anexo 11)
     escrever({"id": "oge_executado_total", "nome": "OGE — Despesa paga (Conta Geral do Estado)",
-              "unidade": "biliões Kz", "tema": "orcamento", "fonte_id": "minfin_cge", "url_consulta": CGE_URL},
-             sorted((a, round(v["total"]["pago"] / 1000, 3)) for a, v in ex.items()))
+              "unidade": "mil milhões Kz", "tema": "orcamento", "fonte_id": "minfin_cge", "url_consulta": CGE_URL},
+             sorted((a, round(v["total"]["pago"], 1)) for a, v in ex.items()))
     ids.append("oge_executado_total")
     rotulos = {"total": "Total", "servicos_publicos": "Serviços Públicos Gerais", "defesa": "Defesa",
                "seguranca": "Segurança e Ordem Pública", "educacao": "Educação", "saude": "Saúde",

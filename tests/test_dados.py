@@ -22,7 +22,7 @@ def test_fontes_e_series():
 
 def test_oge_2027_soma_e_unidades():
     o = {x["periodo"]: x["valor"] for x in c.get("/v1/series/oge_despesa_total/observacoes").json()["observacoes"]}
-    assert o["2026"] == 33.2408 and o["2027"] == 37.3373
+    assert o["2026"] == 33240.8 and o["2027"] == 37337.3  # mil milhões Kz, como as restantes séries do OGE
     enc = c.get("/v1/series/oge_encargos_financeiros/observacoes?de=2027").json()["observacoes"]
     assert enc == [{"periodo": "2027", "valor": 16393.17, "recolhido_em": enc[0]["recolhido_em"]}]
 

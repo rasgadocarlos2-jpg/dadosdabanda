@@ -25,12 +25,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://dadosdabanda.vercel.app/comparar.html", "url": "https://dadosdabanda.vercel.app/comparar.html", "name": "Comparar séries sobre Angola", "description": "Põe duas séries sobre Angola lado a lado, por exemplo inflação do INE e do FMI, e vê onde divergem.", "inLanguage": "pt-AO", "isPartOf": {"@id": "https://dadosdabanda.vercel.app/#site"}, "publisher": {"@id": "https://dadosdabanda.vercel.app/#org"}, "dateModified": "2026-12-18"}</script>
 <!-- /seo -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="/static/head-boost.js?v=7"></script>
+<script src="/static/head-boost.js?v=8"></script>
 <style>
 body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#14274E;background:#F3F5F7}
 a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 .btn{font:600 15px 'IBM Plex Sans',sans-serif;border:1px solid #14274E;background:#fff;color:#14274E;padding:10px 16px;border-radius:8px;min-height:44px;cursor:pointer}
 .btn--primary{background:#B80F2D;border-color:#B80F2D;color:#fff}
+.chip-p{font:600 13px 'IBM Plex Sans',sans-serif;border:1px solid #CBD2D9;background:#fff;color:#14274E;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.chip-p.on{background:#14274E;border-color:#14274E;color:#fff}
 select{font:400 15px 'IBM Plex Sans',sans-serif;min-height:44px;border:1px solid #CBD2D9;border-radius:8px;padding:0 10px;background:#fff;width:100%;min-width:0;max-width:100%}
 </style>
 </head>
@@ -51,6 +53,12 @@ select{font:400 15px 'IBM Plex Sans',sans-serif;min-height:44px;border:1px solid
 <button class="btn btn--primary" onclick="desenhar()">Comparar</button>
 </div>
 <div id="aviso" aria-live="polite" style="font-size:13px;color:#4B5563;padding:10px 12px;background:#F3F5F7;border-radius:8px;display:none"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<div role="group" aria-label="Período do gráfico" id="periodos" style="display:flex;gap:6px;flex-wrap:wrap">
+<button class="chip-p" data-anos="10">10 anos</button><button class="chip-p on" data-anos="15">15 anos</button><button class="chip-p" data-anos="25">25 anos</button><button class="chip-p" data-anos="0">Tudo</button>
+</div>
+<label style="font-size:14px;color:#4B5563;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="log"> Escala logarítmica</label>
+</div>
 <svg id="chart" viewBox="0 0 1100 320" role="img" aria-label="Gráfico de comparação das séries escolhidas. Cada série tem ficha própria com tabela de valores." style="width:100%;height:auto;max-height:360px"></svg>
 <div id="legenda" style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px"></div>
 </section>
@@ -126,11 +134,38 @@ function periodoNum(p) {
   return parseInt(a, 10) + (parseInt(m, 10) - 1) / 12 + (parseInt(d, 10) - 1) / 365;
 }
 
-function desenharMulti(data) {
+let ANOS = 15, ULTIMO = null;
+document.getElementById("periodos").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  ANOS = +b.dataset.anos;
+  document.querySelectorAll("#periodos button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+  if (ULTIMO) desenharMulti(ULTIMO);
+});
+document.getElementById("log").addEventListener("change", () => { if (ULTIMO) desenharMulti(ULTIMO); });
+
+// Marcas "redondas" para o eixo: 1, 2, 2,5 ou 5 × 10^k
+function marcas(lo, hi, n = 5) {
+  const passo0 = (hi - lo) / n || 1;
+  const mag = Math.pow(10, Math.floor(Math.log10(passo0)));
+  const passo = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= passo0) || 10 * mag;
+  const ini = Math.floor(lo / passo) * passo, fim = Math.ceil(hi / passo) * passo;
+  const out = [];
+  for (let v = ini; v <= fim + passo / 2; v += passo) out.push(+v.toFixed(10));
+  return { out, passo };
+}
+const casas = (passo) => passo >= 1 ? 0 : Math.min(3, Math.ceil(-Math.log10(passo)));
+
+function desenharMulti(dataTodo) {
+  ULTIMO = dataTodo;
+  const anoAtual = new Date().getFullYear();
+  const xsTodo = dataTodo.linhas.map(l => periodoNum(l.periodo));
+  const ultimoReal = Math.max(...xsTodo);
+  const corte = ANOS ? Math.min(ultimoReal, anoAtual + 1) - ANOS : -Infinity;
+  const data = { ...dataTodo, linhas: dataTodo.linhas.filter((l, i) => xsTodo[i] >= corte) };
   const svg = document.getElementById("chart");
   while (svg.firstChild) svg.removeChild(svg.firstChild);
   const W = Math.max(280, Math.round(svg.clientWidth || 1100));
-  const estreito = W < 600, H = estreito ? 260 : 320, L = estreito ? 46 : 60, R = estreito ? 10 : 20, T = 20, B = 40;
+  const estreito = W < 600, H = estreito ? 260 : 340, L = estreito ? 50 : 70, R = estreito ? 12 : 24, T = 20, B = 40;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const NS = "http://www.w3.org/2000/svg";
   const el = (n, a={}, t) => { const e = document.createElementNS(NS, n); for (const [k,v] of Object.entries(a)) e.setAttribute(k,v); if (t!=null) e.textContent = t; return e; };
@@ -138,34 +173,66 @@ function desenharMulti(data) {
   const sids = data.series.map(s => s.id);
   const xs = data.linhas.map(l => periodoNum(l.periodo));
   const allVals = data.linhas.flatMap(l => sids.map(s => l.valores[s]).filter(v => v != null));
-  if (!allVals.length) { svg.appendChild(el("text", {x:20,y:40,fill:"#4B5563"}, "Sem dados em comum.")); return; }
+  if (!allVals.length) { svg.appendChild(el("text", {x:20,y:40,fill:"#4B5563"}, "Sem dados neste período.")); return; }
+  const caixaLog = document.getElementById("log");
+  caixaLog.disabled = allVals.some(v => v <= 0);
+  const usaLog = caixaLog.checked && !caixaLog.disabled;
+  const f = usaLog ? Math.log10 : (v) => v;
   const xMin = Math.min(...xs), xMax = Math.max(...xs);
-  const yMin = Math.min(...allVals), yMax = Math.max(...allVals);
-  const yPad = (yMax - yMin) * 0.1 || 1;
-  const yLo = yMin - yPad, yHi = yMax + yPad;
-  const sx = x => L + (W-L-R) * ((x - xMin) / Math.max(1e-9, xMax - xMin));
-  const sy = y => T + (H-T-B) * (1 - (y - yLo) / (yHi - yLo));
-
-  svg.style.touchAction = "pan-y";
-
-  for (let i = 0; i <= 4; i++) {
-    const yv = yLo + (yHi-yLo)*(i/4), y = sy(yv);
-    svg.appendChild(el("line", {x1:L,y1:y,x2:W-R,y2:y,stroke:"#E3E6EA"}));
-    svg.appendChild(el("text", {x:8,y:y+4,"font-size":12,fill:"#4B5563","font-family":"IBM Plex Sans,sans-serif"}, fmt(yv,1)));
+  let yLo, yHi, ticks, dec;
+  if (usaLog) {
+    yLo = Math.floor(Math.log10(Math.min(...allVals))); yHi = Math.ceil(Math.log10(Math.max(...allVals)));
+    if (yHi === yLo) yHi += 1;
+    ticks = []; for (let k = yLo; k <= yHi; k++) ticks.push(k);
+    dec = 0;
+  } else {
+    let lo = Math.min(...allVals), hi = Math.max(...allVals);
+    if (lo > 0 && lo < hi * 0.25) lo = 0;  // começa no zero quando isso não esmaga as diferenças
+    const m = marcas(lo, hi);
+    ticks = m.out; yLo = ticks[0]; yHi = ticks.at(-1); dec = casas(m.passo);
   }
-  const n = Math.min(estreito ? 3 : 6, data.linhas.length);
-  for (let i = 0; i < n; i++) {
-    const idx = Math.round((data.linhas.length-1) * (i/Math.max(1,n-1)));
-    svg.appendChild(el("text", {x:Math.max(L,Math.min(W-60,sx(xs[idx])-20)),y:H-12,"font-size":12,fill:"#4B5563","font-family":"IBM Plex Sans,sans-serif"}, data.linhas[idx].periodo));
+  const sx = x => L + (W-L-R) * ((x - xMin) / Math.max(1e-9, xMax - xMin));
+  const sy = y => T + (H-T-B) * (1 - (f(y) - yLo) / (yHi - yLo || 1));
+  const syT = v => T + (H-T-B) * (1 - (v - yLo) / (yHi - yLo || 1));
+
+  // Picos que esmagam o resto: avisar
+  const ord = [...allVals].sort((a, b) => a - b), p90 = ord[Math.floor(ord.length * 0.9)];
+  const aviso = document.getElementById("aviso");
+  aviso.querySelector?.(".pico")?.remove();
+  if (!usaLog && p90 > 0 && ord.at(-1) > 8 * p90) {
+    const s = document.createElement("span"); s.className = "pico";
+    s.textContent = " Há valores muito acima do resto (por exemplo a hiperinflação dos anos 90), que achatam o gráfico: escolhe um período mais curto ou a escala logarítmica.";
+    aviso.appendChild(s);
+  }
+
+  // Zona de previsões
+  if (xMax > anoAtual) {
+    const x0 = sx(Math.max(xMin, anoAtual));
+    svg.appendChild(el("rect", {x:x0, y:T, width:W-R-x0, height:H-T-B, fill:"#F3F5F7"}));
+    svg.appendChild(el("text", {x:x0+6, y:T+14, "font-size":11, fill:"#4B5563", "font-family":"IBM Plex Sans,sans-serif"}, "previsões"));
+  }
+  for (const tv of ticks) {
+    const y = syT(tv);
+    svg.appendChild(el("line", {x1:L,y1:y,x2:W-R,y2:y,stroke: tv === 0 && !usaLog ? "#9AA3AE" : "#E3E6EA"}));
+    const rot = usaLog ? fmt(Math.pow(10, tv), 0) : fmt(tv, dec);
+    svg.appendChild(el("text", {x:L-8,y:y+4,"text-anchor":"end","font-size":12,fill:"#4B5563","font-family":"IBM Plex Mono,monospace"}, rot));
+  }
+  const nX = Math.min(estreito ? 4 : 8, data.linhas.length);
+  for (let i = 0; i < nX; i++) {
+    const idx = Math.round((data.linhas.length-1) * (i/Math.max(1,nX-1)));
+    svg.appendChild(el("text", {x:sx(xs[idx]),y:H-12,"text-anchor": i === 0 ? "start" : i === nX-1 ? "end" : "middle","font-size":12,fill:"#4B5563","font-family":"IBM Plex Sans,sans-serif"}, data.linhas[idx].periodo));
   }
 
   sids.forEach((sid, idx) => {
     const cor = CORES[idx % CORES.length];
-    const pts = data.linhas
-      .map((l,i) => l.valores[sid] != null ? `${sx(xs[i])},${sy(l.valores[sid])}` : null)
-      .filter(Boolean).join(" ");
-    svg.appendChild(el("polyline", {points: pts, fill:"none", stroke:cor, "stroke-width":2.5, "stroke-linejoin":"round"}));
+    const pts = data.linhas.map((l,i) => l.valores[sid] != null ? [xs[i], l.valores[sid]] : null).filter(Boolean);
+    const real = pts.filter(p => p[0] <= anoAtual), prev = pts.filter(p => p[0] >= anoAtual);
+    const linha = (ps, extra = {}) => ps.length > 1 && svg.appendChild(el("polyline", {points: ps.map(p => `${sx(p[0])},${sy(p[1])}`).join(" "), fill:"none", stroke:cor, "stroke-width": idx === 0 ? 6 : 2.5, "stroke-opacity": idx === 0 ? 0.55 : 1, "stroke-linejoin":"round", ...extra}));
+    linha(real); linha(prev, {"stroke-dasharray": "6 5"});
+    if (pts.length < 40) for (const p of real) svg.appendChild(el("circle", {cx:sx(p[0]), cy:sy(p[1]), r:2.5, fill:cor}));
   });
+
+  svg.style.touchAction = "pan-y";
 
   // Interatividade: crosshair + ponto por série + caixa com valores
   const cross = el("line", {x1:0,y1:T,x2:0,y2:H-B,stroke:"#9AA3AE","stroke-width":1,"stroke-dasharray":"4 4",opacity:0});
