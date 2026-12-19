@@ -117,6 +117,71 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 </aside>
 </section>
 
+<section class="exec" id="execucao" style="margin-top:28px;background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:20px">
+<style>
+.exec h2{margin:0 0 6px;font-size:24px}
+.exec .sub{color:#4B5563;margin:0 0 14px;max-width:820px}
+.exec .chips{display:flex;gap:8px;margin:0 0 14px}
+.exec .chips button{font:600 14px 'IBM Plex Sans',sans-serif;border:1px solid #CBD2D9;background:#fff;color:#14274E;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.exec .chips button.on{background:#14274E;color:#fff;border-color:#14274E}
+.exec .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 16px}
+.exec .kp div{border:1px solid #E3E6EA;border-radius:10px;padding:12px 14px}
+.exec .kp b{display:block;font:600 26px 'IBM Plex Mono',monospace;color:#14274E}
+.exec .kp span{font-size:13px;color:#4B5563}
+.exec table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+.exec th{text-align:left;font-size:12px;color:#4B5563;border-bottom:2px solid #E3E6EA;padding:8px 6px}
+.exec td{border-bottom:1px solid #EEF0F2;padding:8px 6px}
+.exec td.n{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.exec .tbl{overflow-x:auto}
+</style>
+<h2>Quanto o Estado gastou de facto em cada província</h2>
+<p class="sub">O mapa acima mostra o que o orçamento promete. Aqui está o que foi <strong>pago</strong>, segundo a Conta Geral do Estado. A Conta usa as 18 províncias anteriores à divisão de 2024.</p>
+<div class="chips" role="group" aria-label="Ano"><button data-a="2024" class="on">2024</button><button data-a="2023">2023</button></div>
+<div class="kp" id="exec-kp"></div>
+<svg id="exec-pc" viewBox="0 0 900 640" role="img" aria-label="Despesa paga por habitante em cada província" style="width:100%;height:auto"></svg>
+<div class="tbl" id="exec-tab"></div>
+<p class="sub" style="margin-top:12px;font-size:13px">Atenção: a "Estrutura Central" são os ministérios e organismos nacionais. Parte desse dinheiro é gasta nas províncias (estradas, hospitais, escolas), mas a Conta não diz em qual. Por isso o valor de cada província é o que passou pelo governo provincial, não tudo o que lá foi gasto. Fonte: MINFIN, Conta Geral do Estado, Anexo 12. Dados em <a href="/static/dados/oge-execucao-provincias.json" style="color:#B80F2D;font-weight:600">oge-execucao-provincias.json</a>.</p>
+</section>
+<script type="module">
+const d = await fetch("/static/dados/oge-execucao-provincias.json").then(r => r.json());
+const nf = (v, c = 0) => v.toLocaleString("pt-PT", { useGrouping: "always", minimumFractionDigits: c, maximumFractionDigits: c });
+const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("exec-pc");
+let ano = "2024";
+function linhas() {
+  return Object.entries(d.anos[ano].provincias).sort((a, b) => b[1].kz_por_habitante_pago - a[1].kz_por_habitante_pago);
+}
+function desenha() {
+  const a = d.anos[ano], P = linhas(), fora = a.fora_das_provincias, tot = a.total.pago;
+  const somaP = P.reduce((s, [, v]) => s + v.pago, 0);
+  const pc = (v) => nf(100 * v / tot, 1) + "%";
+  document.getElementById("exec-kp").innerHTML = [
+    [nf(tot), `mil milhões Kz pagos pelo Estado em ${ano}`],
+    [pc(somaP), "passaram pelos governos das 18 províncias"],
+    [pc(fora["Dívida Pública"]?.pago || 0), "foram para pagar dívida"],
+    [pc(fora["Estrutura Central"]?.pago || 0), "ficaram na Estrutura Central (ministérios)"],
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  const el = (n, at, tx) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); if (tx != null) e.textContent = tx; svg.appendChild(e); return e; };
+  const max = Math.max(...P.map(([, v]) => v.kz_por_habitante_pago)), h = 640 / P.length;
+  el("text", { x: 160, y: 12, "font-size": 12, fill: "#4B5563", "font-family": "IBM Plex Sans,sans-serif" }, "Kz pagos por habitante (população do Censo 2024)");
+  P.forEach(([nome, v], i) => {
+    const y = 20 + i * (h - 1.2), w = 600 * v.kz_por_habitante_pago / max;
+    el("text", { x: 150, y: y + h * 0.55, "text-anchor": "end", "font-size": 13, fill: "#14274E", "font-family": "IBM Plex Sans,sans-serif" }, nome);
+    el("rect", { x: 160, y: y + 3, width: w, height: h - 10, rx: 3, fill: nome === "Luanda" ? "#B80F2D" : "#14274E" });
+    el("text", { x: 168 + w, y: y + h * 0.55, "font-size": 12, fill: "#14274E", "font-family": "IBM Plex Mono,monospace" }, nf(v.kz_por_habitante_pago) + " Kz");
+  });
+  document.getElementById("exec-tab").innerHTML = `<table><thead><tr><th>Província</th><th>Orçado</th><th>Pago</th><th>Executado</th><th>Por habitante</th><th>Investimento pago</th></tr></thead><tbody>${
+    P.map(([n, v]) => `<tr><td><strong>${n}</strong></td><td class="n">${nf(v.orcado, 1)}</td><td class="n">${nf(v.pago, 1)}</td><td class="n">${v.execucao_pct == null ? "·" : nf(v.execucao_pct, 1) + "%"}</td><td class="n">${nf(v.kz_por_habitante_pago)} Kz</td><td class="n">${nf(v.investimento_pago ?? 0, 1)}</td></tr>`).join("")
+  }</tbody></table><div style="font-size:12px;color:#4B5563;margin-top:6px">Valores em mil milhões de Kz, excepto "por habitante".</div>`;
+}
+window.ddbCSV = window.ddbCSV || {};
+window.ddbCSV["exec-pc"] = () => [["ano", "provincia", "orcado_mil_milhoes_kz", "pago_mil_milhoes_kz", "execucao_pct", "kz_por_habitante_pago", "investimento_pago_mil_milhoes_kz", "populacao_censo_2024"],
+  ...linhas().map(([n, v]) => [ano, n, v.orcado, v.pago, v.execucao_pct, v.kz_por_habitante_pago, v.investimento_pago ?? 0, v.populacao_censo_2024])];
+document.querySelectorAll(".exec .chips button").forEach(b => b.addEventListener("click", () => {
+  ano = b.dataset.a; document.querySelectorAll(".exec .chips button").forEach(x => x.classList.toggle("on", x === b)); desenha();
+}));
+desenha();
+</script>
 <div style="padding-top:8px;color:#4B5563;font-size:13px;line-height:1.6">Fronteiras: © contribuidores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:#B80F2D">OpenStreetMap</a> (ODbL), divisão da Lei n.º 14/24. População: <a href="https://www.ine.gov.ao/Arquivos/arquivosCarregados/Carregados/Publicacao_638992698392651704.pdf" style="color:#B80F2D">INE, Censo 2024</a>. OGE: MINFIN, Resumo da Despesa por Local, Proposta de OGE 2027. Inflação: INE, IPCN por província.</div>
 </main>
 <footer style="margin-top:48px;background:#14274E;color:#fff;padding:24px"><div style="max-width:1200px;margin:0 auto;display:flex;gap:12px 20px;flex-wrap:wrap;font-size:14px"><span style="flex:1 1 280px">Projeto independente de dados abertos. Cada série identifica a sua fonte.</span><a href="/sobre.html" style="color:#fff">Sobre</a><a href="/metodologia.html" style="color:#fff">Metodologia</a><a href="/estatuto.html" style="color:#fff">Estatuto</a><a href="/correcoes.html" style="color:#fff">Correcções</a><a href="/faq.html" style="color:#fff">FAQ</a><a href="/privacidade.html" style="color:#fff">Privacidade</a><a href="/contacto.html" style="color:#fff">Contacto</a><a href="/eleicoes.html" style="color:#fff">Eleições 2022</a><a href="/estado.html" style="color:#fff">Estado das fontes</a><a href="/economico.html" style="color:#fff">Modo económico</a><span class="ddb-feito">Feito pela PlutoLab</span></div></footer>

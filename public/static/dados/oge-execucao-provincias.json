@@ -1,0 +1,435 @@
+{
+ "fonte": "MINFIN, Conta Geral do Estado, Anexo 12: Execução da Despesa por Província",
+ "unidade": "mil milhões Kz",
+ "divisao": "18 províncias anteriores à divisão de 2024",
+ "nota": "Pago = despesa efectivamente paga no ano. Investimento = Despesas de Capital. A população é a do Censo 2024, somando as províncias novas às antigas: Luanda = Luanda + Icolo e Bengo; Moxico = Moxico + Moxico Leste; Cuando Cubango = Cuando + Cubango.",
+ "gerado": "2026-12-19",
+ "anos": {
+  "2023": {
+   "total": {
+    "orcado": 20104.21,
+    "liquidado": 20095.18,
+    "pago": 18936.77
+   },
+   "provincias": {
+    "Bengo": {
+     "orcado": 68.77,
+     "liquidado": 50.91,
+     "pago": 49.57,
+     "investimento_orcado": 21.48,
+     "investimento_pago": 2.61,
+     "populacao_censo_2024": 716335,
+     "kz_por_habitante_pago": 69199,
+     "execucao_pct": 72.1
+    },
+    "Benguela": {
+     "orcado": 201.2,
+     "liquidado": 175.63,
+     "pago": 174.93,
+     "investimento_orcado": 45.45,
+     "investimento_pago": 10.74,
+     "populacao_censo_2024": 2597638,
+     "kz_por_habitante_pago": 67342,
+     "execucao_pct": 86.9
+    },
+    "Bié": {
+     "orcado": 104.85,
+     "liquidado": 86.71,
+     "pago": 84.7,
+     "investimento_orcado": 17.05,
+     "investimento_pago": 4.2,
+     "populacao_censo_2024": 2264874,
+     "kz_por_habitante_pago": 37397,
+     "execucao_pct": 80.8
+    },
+    "Cabinda": {
+     "orcado": 80.71,
+     "liquidado": 68.48,
+     "pago": 67.87,
+     "investimento_orcado": 15.53,
+     "investimento_pago": 4.97,
+     "populacao_censo_2024": 903370,
+     "kz_por_habitante_pago": 75130,
+     "execucao_pct": 84.1
+    },
+    "Cuando Cubango": {
+     "orcado": 77.43,
+     "liquidado": 60.44,
+     "pago": 60.32,
+     "investimento_orcado": 20.94,
+     "investimento_pago": 9.91,
+     "populacao_censo_2024": 709217,
+     "kz_por_habitante_pago": 85052,
+     "execucao_pct": 77.9
+    },
+    "Cuanza Norte": {
+     "orcado": 63.42,
+     "liquidado": 55.49,
+     "pago": 51.59,
+     "investimento_orcado": 16.45,
+     "investimento_pago": 5.9,
+     "populacao_censo_2024": 659097,
+     "kz_por_habitante_pago": 78274,
+     "execucao_pct": 81.3
+    },
+    "Cuanza Sul": {
+     "orcado": 92.45,
+     "liquidado": 82.97,
+     "pago": 80.84,
+     "investimento_orcado": 15.16,
+     "investimento_pago": 3.48,
+     "populacao_censo_2024": 2327981,
+     "kz_por_habitante_pago": 34725,
+     "execucao_pct": 87.4
+    },
+    "Cunene": {
+     "orcado": 70.28,
+     "liquidado": 48.08,
+     "pago": 48.02,
+     "investimento_orcado": 20.15,
+     "investimento_pago": 2.59,
+     "populacao_censo_2024": 1806417,
+     "kz_por_habitante_pago": 26583,
+     "execucao_pct": 68.3
+    },
+    "Huambo": {
+     "orcado": 145.45,
+     "liquidado": 132.9,
+     "pago": 129.98,
+     "investimento_orcado": 19.93,
+     "investimento_pago": 3.93,
+     "populacao_censo_2024": 2691902,
+     "kz_por_habitante_pago": 48286,
+     "execucao_pct": 89.4
+    },
+    "Huíla": {
+     "orcado": 170.94,
+     "liquidado": 141.38,
+     "pago": 137.06,
+     "investimento_orcado": 34.09,
+     "investimento_pago": 4.83,
+     "populacao_censo_2024": 3302866,
+     "kz_por_habitante_pago": 41497,
+     "execucao_pct": 80.2
+    },
+    "Luanda": {
+     "orcado": 384.39,
+     "liquidado": 391.11,
+     "pago": 368.13,
+     "investimento_orcado": 45.57,
+     "investimento_pago": 71.97,
+     "populacao_censo_2024": 10188967,
+     "kz_por_habitante_pago": 36130,
+     "execucao_pct": 95.8
+    },
+    "Lunda Norte": {
+     "orcado": 81.22,
+     "liquidado": 58.33,
+     "pago": 56.96,
+     "investimento_orcado": 17.16,
+     "investimento_pago": 1.78,
+     "populacao_censo_2024": 1742217,
+     "kz_por_habitante_pago": 32694,
+     "execucao_pct": 70.1
+    },
+    "Lunda Sul": {
+     "orcado": 81.44,
+     "liquidado": 61.55,
+     "pago": 52.79,
+     "investimento_orcado": 35.07,
+     "investimento_pago": 7.76,
+     "populacao_censo_2024": 893936,
+     "kz_por_habitante_pago": 59053,
+     "execucao_pct": 64.8
+    },
+    "Malanje": {
+     "orcado": 94.92,
+     "liquidado": 67.75,
+     "pago": 67.13,
+     "investimento_orcado": 23.45,
+     "investimento_pago": 1.71,
+     "populacao_censo_2024": 1298250,
+     "kz_por_habitante_pago": 51708,
+     "execucao_pct": 70.7
+    },
+    "Moxico": {
+     "orcado": 82.63,
+     "liquidado": 70.54,
+     "pago": 70.5,
+     "investimento_orcado": 16.77,
+     "investimento_pago": 5.1,
+     "populacao_censo_2024": 985327,
+     "kz_por_habitante_pago": 71550,
+     "execucao_pct": 85.3
+    },
+    "Namibe": {
+     "orcado": 90.36,
+     "liquidado": 71.38,
+     "pago": 71.32,
+     "investimento_orcado": 29.61,
+     "investimento_pago": 16.67,
+     "populacao_censo_2024": 815708,
+     "kz_por_habitante_pago": 87433,
+     "execucao_pct": 78.9
+    },
+    "Uíge": {
+     "orcado": 122.38,
+     "liquidado": 108.1,
+     "pago": 103.99,
+     "investimento_orcado": 26.6,
+     "investimento_pago": 11.19,
+     "populacao_censo_2024": 2017921,
+     "kz_por_habitante_pago": 51533,
+     "execucao_pct": 85.0
+    },
+    "Zaire": {
+     "orcado": 67.88,
+     "liquidado": 59.87,
+     "pago": 55.75,
+     "investimento_orcado": 23.16,
+     "investimento_pago": 12.16,
+     "populacao_censo_2024": 682658,
+     "kz_por_habitante_pago": 81666,
+     "execucao_pct": 82.1
+    }
+   },
+   "fora_das_provincias": {
+    "Dívida Pública": {
+     "orcado": 9064.13,
+     "liquidado": 11732.18,
+     "pago": 11565.04,
+     "investimento_orcado": 6623.35,
+     "investimento_pago": 7724.94
+    },
+    "Estrutura Central": {
+     "orcado": 8862.36,
+     "liquidado": 6538.69,
+     "pago": 5607.61,
+     "investimento_orcado": 3267.19,
+     "investimento_pago": 2153.29
+    },
+    "Exterior": {
+     "orcado": 96.99,
+     "liquidado": 32.68,
+     "pago": 32.68,
+     "investimento_orcado": 1.43,
+     "investimento_pago": 0.0
+    }
+   },
+   "fonte_url": "https://cms.minfin.gov.ao/api/assets/portal-minfin/1023aef6-26a2-41e0-a2fc-855a5e0cb6d3/"
+  },
+  "2024": {
+   "total": {
+    "orcado": 24715.26,
+    "liquidado": 24593.29,
+    "pago": 22086.69
+   },
+   "provincias": {
+    "Bengo": {
+     "orcado": 70.84,
+     "liquidado": 69.59,
+     "pago": 58.94,
+     "investimento_orcado": 10.18,
+     "investimento_pago": 2.29,
+     "populacao_censo_2024": 716335,
+     "kz_por_habitante_pago": 82280,
+     "execucao_pct": 83.2
+    },
+    "Benguela": {
+     "orcado": 243.68,
+     "liquidado": 232.67,
+     "pago": 192.35,
+     "investimento_orcado": 33.23,
+     "investimento_pago": 5.08,
+     "populacao_censo_2024": 2597638,
+     "kz_por_habitante_pago": 74048,
+     "execucao_pct": 78.9
+    },
+    "Bié": {
+     "orcado": 117.02,
+     "liquidado": 118.6,
+     "pago": 105.36,
+     "investimento_orcado": 8.17,
+     "investimento_pago": 3.43,
+     "populacao_censo_2024": 2264874,
+     "kz_por_habitante_pago": 46519,
+     "execucao_pct": 90.0
+    },
+    "Cabinda": {
+     "orcado": 96.82,
+     "liquidado": 89.82,
+     "pago": 76.92,
+     "investimento_orcado": 11.27,
+     "investimento_pago": 8.75,
+     "populacao_censo_2024": 903370,
+     "kz_por_habitante_pago": 85148,
+     "execucao_pct": 79.4
+    },
+    "Cuando Cubango": {
+     "orcado": 79.85,
+     "liquidado": 68.37,
+     "pago": 56.81,
+     "investimento_orcado": 15.56,
+     "investimento_pago": 3.99,
+     "populacao_censo_2024": 709217,
+     "kz_por_habitante_pago": 80102,
+     "execucao_pct": 71.1
+    },
+    "Cuanza Norte": {
+     "orcado": 72.56,
+     "liquidado": 92.68,
+     "pago": 69.43,
+     "investimento_orcado": 12.31,
+     "investimento_pago": 3.53,
+     "populacao_censo_2024": 659097,
+     "kz_por_habitante_pago": 105341,
+     "execucao_pct": 95.7
+    },
+    "Cuanza Sul": {
+     "orcado": 103.6,
+     "liquidado": 111.04,
+     "pago": 105.02,
+     "investimento_orcado": 7.93,
+     "investimento_pago": 4.2,
+     "populacao_censo_2024": 2327981,
+     "kz_por_habitante_pago": 45112,
+     "execucao_pct": 101.4
+    },
+    "Cunene": {
+     "orcado": 79.73,
+     "liquidado": 69.9,
+     "pago": 60.67,
+     "investimento_orcado": 16.37,
+     "investimento_pago": 2.81,
+     "populacao_censo_2024": 1806417,
+     "kz_por_habitante_pago": 33586,
+     "execucao_pct": 76.1
+    },
+    "Huambo": {
+     "orcado": 173.82,
+     "liquidado": 199.38,
+     "pago": 167.02,
+     "investimento_orcado": 7.93,
+     "investimento_pago": 3.42,
+     "populacao_censo_2024": 2691902,
+     "kz_por_habitante_pago": 62045,
+     "execucao_pct": 96.1
+    },
+    "Huíla": {
+     "orcado": 210.58,
+     "liquidado": 202.67,
+     "pago": 173.85,
+     "investimento_orcado": 14.01,
+     "investimento_pago": 3.12,
+     "populacao_censo_2024": 3302866,
+     "kz_por_habitante_pago": 52636,
+     "execucao_pct": 82.6
+    },
+    "Luanda": {
+     "orcado": 424.51,
+     "liquidado": 494.15,
+     "pago": 423.36,
+     "investimento_orcado": 50.28,
+     "investimento_pago": 86.62,
+     "populacao_censo_2024": 10188967,
+     "kz_por_habitante_pago": 41551,
+     "execucao_pct": 99.7
+    },
+    "Lunda Norte": {
+     "orcado": 90.8,
+     "liquidado": 78.61,
+     "pago": 64.21,
+     "investimento_orcado": 14.47,
+     "investimento_pago": 1.38,
+     "populacao_censo_2024": 1742217,
+     "kz_por_habitante_pago": 36855,
+     "execucao_pct": 70.7
+    },
+    "Lunda Sul": {
+     "orcado": 89.04,
+     "liquidado": 62.18,
+     "pago": 51.96,
+     "investimento_orcado": 32.22,
+     "investimento_pago": 2.27,
+     "populacao_censo_2024": 893936,
+     "kz_por_habitante_pago": 58125,
+     "execucao_pct": 58.4
+    },
+    "Malanje": {
+     "orcado": 99.94,
+     "liquidado": 96.35,
+     "pago": 78.35,
+     "investimento_orcado": 13.75,
+     "investimento_pago": 2.05,
+     "populacao_censo_2024": 1298250,
+     "kz_por_habitante_pago": 60350,
+     "execucao_pct": 78.4
+    },
+    "Moxico": {
+     "orcado": 92.96,
+     "liquidado": 84.23,
+     "pago": 69.69,
+     "investimento_orcado": 10.96,
+     "investimento_pago": 0.95,
+     "populacao_censo_2024": 985327,
+     "kz_por_habitante_pago": 70728,
+     "execucao_pct": 75.0
+    },
+    "Namibe": {
+     "orcado": 93.61,
+     "liquidado": 90.07,
+     "pago": 72.9,
+     "investimento_orcado": 23.86,
+     "investimento_pago": 9.3,
+     "populacao_censo_2024": 815708,
+     "kz_por_habitante_pago": 89370,
+     "execucao_pct": 77.9
+    },
+    "Uíge": {
+     "orcado": 142.79,
+     "liquidado": 144.24,
+     "pago": 124.76,
+     "investimento_orcado": 20.2,
+     "investimento_pago": 8.53,
+     "populacao_censo_2024": 2017921,
+     "kz_por_habitante_pago": 61826,
+     "execucao_pct": 87.4
+    },
+    "Zaire": {
+     "orcado": 78.44,
+     "liquidado": 89.03,
+     "pago": 58.69,
+     "investimento_orcado": 16.36,
+     "investimento_pago": 2.81,
+     "populacao_censo_2024": 682658,
+     "kz_por_habitante_pago": 85973,
+     "execucao_pct": 74.8
+    }
+   },
+   "fora_das_provincias": {
+    "Dívida Pública": {
+     "orcado": 14280.79,
+     "liquidado": 13465.09,
+     "pago": 12992.6,
+     "investimento_orcado": 9722.52,
+     "investimento_pago": 8416.24
+    },
+    "Estrutura Central": {
+     "orcado": 7935.3,
+     "liquidado": 8493.37,
+     "pago": 6842.57,
+     "investimento_orcado": 2587.81,
+     "investimento_pago": 2642.26
+    },
+    "Exterior": {
+     "orcado": 138.58,
+     "liquidado": 241.23,
+     "pago": 241.23,
+     "investimento_orcado": 2.0,
+     "investimento_pago": 0.0
+    }
+   },
+   "fonte_url": "https://cms.minfin.gov.ao/api/assets/portal-minfin/261d4c8e-4af2-4afa-a09b-df8e16c45f54/"
+  }
+ }
+}

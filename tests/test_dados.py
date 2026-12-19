@@ -99,3 +99,11 @@ def test_alertas_e_emprego():
     assert {"coleccoes_paradas", "site_atrasado", "series_antigas", "revisoes"} <= set(a)
     e = json.loads(Path("public/static/dados/s/ine_iea_desemprego.json").read_text(encoding="utf-8"))
     assert e["periodicidade"] == "trimestral" and e["observacoes"][-1]["periodo"] == "2026-09"
+
+
+def test_execucao_provincias_soma_o_total():
+    d = json.loads(Path("public/static/dados/oge-execucao-provincias.json").read_text(encoding="utf-8"))
+    for ano, a in d["anos"].items():
+        soma = sum(v["pago"] for v in a["provincias"].values()) + sum(v["pago"] for v in a["fora_das_provincias"].values())
+        assert abs(soma - a["total"]["pago"]) < 1, ano
+        assert len(a["provincias"]) == 18, ano
