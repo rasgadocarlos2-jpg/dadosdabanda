@@ -107,3 +107,13 @@ def test_execucao_provincias_soma_o_total():
         soma = sum(v["pago"] for v in a["provincias"].values()) + sum(v["pago"] for v in a["fora_das_provincias"].values())
         assert abs(soma - a["total"]["pago"]) < 1, ano
         assert len(a["provincias"]) == 18, ano
+
+
+def test_cobertura_segue_o_ritmo_recente():
+    import sys
+    sys.path.insert(0, "scripts/dados")
+    import documentos as D
+    titulos = [f"Boletim {n}.º trimestre {a}" for a in (2018, 2019) for n in (1, 2, 3, 4)] + \
+              [f"Boletim {s} semestre {a}" for a in (2022, 2023, 2024) for s in ("I", "II")]
+    c = D.cobertura([{"_p": D.periodo(t)} for t in titulos])
+    assert c["periodicidade"] == "semestral" and c["ate"] == "2.º semestre 2024"

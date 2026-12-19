@@ -2,6 +2,7 @@
  "id": "eleicoes_unita_pct",
  "nome": "Eleições gerais: votos na UNITA",
  "unidade": "% dos votos válidos",
+ "periodicidade": "quinquenal",
  "tema": "governacao",
  "fonte_id": "cne",
  "url_consulta": "https://www.cne.ao",

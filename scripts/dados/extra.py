@@ -2,6 +2,7 @@
 manuais tiradas de documentos oficiais angolanos (scripts/dados/manuais/*.csv)."""
 import csv
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -181,16 +182,59 @@ def _folha(ws):
     return out
 
 
+IPCN_GRUPO = "Índice de Preços no Consumidor Nacional (IPCN)"
+
+
+def _ipcn_remoto():
+    """Descarrega o Excel do IPCN mais recente que o catálogo de documentos (documentos.py) encontrou no INE."""
+    import tempfile
+    import urllib.request
+    docs = json.loads((RAIZ / "public" / "static" / "dados" / "documentos.json").read_text(encoding="utf-8"))["docs"]
+    cand = [x for x in docs if x["f"] == "ine" and x["g"] == IPCN_GRUPO
+            and any(u.lower().endswith(".xlsx") for u in (x.get("x") or []))]
+    if not cand:
+        return None
+    novo = max(cand, key=lambda x: x.get("d") or "")
+    url = next(u for u in novo["x"] if u.lower().endswith(".xlsx"))
+    if not url.startswith("https://www.ine.gov.ao/"):
+        return None
+    pedido = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (dados-da-banda)"})
+    with urllib.request.urlopen(pedido, timeout=120) as r:
+        dados = r.read()
+    if not dados.startswith(b"PK"):  # um .xlsx é um zip
+        return None
+    f = Path(tempfile.mkdtemp()) / "ine_ipcn.xlsx"
+    f.write_bytes(dados)
+    print("IPCN:", novo["t"], file=sys.stderr)
+    return f
+
+
 def ine(escrever):
     import openpyxl
     ids = []
-    # o Excel mais recente do IPCN que estiver na raiz (ine_ipcn_<mes><ano>.xlsx)
-    fs = sorted(RAIZ.glob("ine_ipcn_*.xlsx"), key=lambda p: p.stat().st_mtime)
-    if not fs:
-        return ids
-    f = fs[-1]
+    # 1.º o Excel mais recente publicado pelo INE; se falhar, o que estiver na raiz (ine_ipcn_<mes><ano>.xlsx)
+    try:
+        f = _ipcn_remoto()
+    except Exception as e:  # portal em baixo: segue com o ficheiro local, se houver
+        print("IPCN remoto falhou:", e, file=sys.stderr)
+        f = None
+    if f is None:
+        fs = sorted(RAIZ.glob("ine_ipcn_*.xlsx"), key=lambda p: p.stat().st_mtime)
+        if not fs:
+            return ids
+        f = fs[-1]
     wb = openpyxl.load_workbook(f, data_only=True, read_only=True)
-    nac = _folha(wb["Serie_IPCN_2015_2025"])
+    folha = next((n for n in wb.sheetnames if n.startswith("Serie_IPCN")), None)
+    if folha is None:
+        print("IPCN: o Excel mudou de formato, séries mantidas", file=sys.stderr)
+        return ids
+    nac = _folha(wb[folha])
+    actual = RAIZ / "public" / "static" / "dados" / "s" / "ine_ipcn_indice.json"
+    if actual.exists() and nac:
+        fim = json.loads(actual.read_text(encoding="utf-8"))["observacoes"][-1]["periodo"]
+        if nac[-1][0] < fim:  # nunca andar para trás
+            print("IPCN: Excel mais antigo do que o site, séries mantidas", file=sys.stderr)
+            return ids
     base = {"tema": "precos", "fonte_id": "ine", "url_consulta": INE_IPC, "periodicidade": "mensal"}
     escrever({**base, "id": "ine_ipcn_indice", "nome": "Índice de Preços no Consumidor Nacional (Dez. 2020 = 100)",
               "unidade": "índice"}, [(p, round(i, 3)) for p, i, _, _ in nac])

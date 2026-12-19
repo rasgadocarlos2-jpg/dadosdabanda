@@ -95,6 +95,17 @@ def cobertura(docs: list[dict], tipo_forcado: str | None = None):
         return None
     tipos = Counter(p[0] for p in ps)
     tipo, n = tipos.most_common(1)[0]
+    # Se a fonte mudou de ritmo (ex.: BNA passou o Boletim Oficial de trimestral a semestral),
+    # vale o ritmo das publicações mais recentes, e a cobertura conta só a partir dessa mudança.
+    fim_mes = {"M": lambda p: p[2], "T": lambda p: p[2] * 3, "S": lambda p: p[2] * 6, "A": lambda p: 12}
+    recentes = sorted(set(ps), key=lambda p: (p[1], fim_mes[p[0]](p)))[-4:]
+    tipo_rec, n_rec = Counter(p[0] for p in recentes).most_common(1)[0]
+    if not tipo_forcado and tipo_rec != tipo and n_rec >= 3 and tipo_rec != "A":
+        tipo, n = tipo_rec, len(ps)
+        ultimo_outro = max(((p[1], fim_mes[p[0]](p)) for p in ps if p[0] != tipo_rec), default=(0, 0))
+        ps = [p for p in ps if p[0] == tipo_rec and (p[1], fim_mes[p[0]](p)) > ultimo_outro]
+        if len(ps) < 2:
+            return None
     if tipo_forcado:
         tipo = tipo_forcado
     elif n / len(ps) < 0.6:
@@ -106,7 +117,7 @@ def cobertura(docs: list[dict], tipo_forcado: str | None = None):
             tipo, sel = "T", sorted({("T", p[1], p[2] // 3) for p in sel})
         elif meses <= {6, 12}:
             tipo, sel = "S", sorted({("S", p[1], p[2] // 6) for p in sel})
-    if len(sel) < 4:
+    if len(sel) < (2 if tipo == "S" else 4):
         return None
     esp = esperados(tipo, sel[0], sel[-1])
     if not tipo_forcado and len(sel) / len(esp) < 0.3:

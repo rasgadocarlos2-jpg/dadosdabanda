@@ -110,7 +110,7 @@ a{color:#14274E;text-decoration:none}a:hover{color:#B80F2D}
 <script type="module">
 import { api, fmt, sem } from "/static/app.js?v=8";
 const TILES = [
-  { id:"wb_inflacao",      label:"Inflação, CPI anual",            fonte:"Fonte: Banco Mundial", unidade:"%" },
+  { id:"ine_ipcn_homologa", label:"Inflação dos últimos 12 meses",   fonte:"Fonte: INE, IPC Nacional", unidade:"%" },
   { id:"bna_cambio_usd",   label:"Câmbio USD/AOA, mês mais recente",fonte:"Fonte: Frankfurter · ref. BNA", unidade:"AOA" },
   { id:"wb_pib_crescimento", label:"Crescimento anual do PIB",    fonte:"Fonte: Banco Mundial", unidade:"%" },
 ];
@@ -135,7 +135,9 @@ window.pesquisar = (e) => {
       const data = await api.observacoes(t.id);
       const last = data.observacoes[data.observacoes.length - 1];
       el.querySelector(".v").textContent = `${fmt(last.valor, 2)} ${t.unidade}`.trim();
-      el.querySelector(".s").textContent = `${last.periodo} · ${t.fonte}`;
+      const MES = ["Jan.","Fev.","Mar.","Abr.","Mai.","Jun.","Jul.","Ago.","Set.","Out.","Nov.","Dez."];
+      const per = /^\d{4}-\d{2}$/.test(last.periodo) ? `${MES[+last.periodo.slice(5) - 1]} ${last.periodo.slice(0, 4)}` : last.periodo;
+      el.querySelector(".s").textContent = `${per} · ${t.fonte}`;
     } catch (e) { el.querySelector(".s").textContent = "Erro: " + e.message; }
   }
 })();

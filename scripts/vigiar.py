@@ -21,7 +21,7 @@ MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "a
 
 # Quanto tempo depois do fim do período é normal ainda não haver publicação (meses).
 TOLERANCIA_DOCS = {"mensal": 3, "trimestral": 7, "semestral": 10, "anual": 20}
-TOLERANCIA_SERIES = {"mensal": 3, "trimestral": 6, "anual": 36}
+TOLERANCIA_SERIES = {"mensal": 3, "trimestral": 6, "anual": 36, "quinquenal": 66}
 # Séries do site que dependem de uma colecção de documentos: se a colecção já tem um período
 # mais recente do que a série, o site ficou para trás.
 SERIE_COLECCAO = {"ine_ipcn_": ("ine", "Índice de Preços no Consumidor Nacional (IPCN)"),
@@ -70,7 +70,13 @@ def construir() -> dict:
             if not fim:
                 continue
             atraso = meses_desde(fim)
-            if atraso > TOLERANCIA_DOCS[c["periodicidade"]]:
+            tol = TOLERANCIA_DOCS[c["periodicidade"]]
+            # Se a fonte publicou algo da colecção há pouco tempo, não está parada: o título é que não
+            # tem período legível (ex.: "Relatório da Balança de Pagamentos" sem trimestre).
+            ultimo = g.get("ultimo")
+            if ultimo and re.fullmatch(r"\d{4}-\d{2}-\d{2}", ultimo) and meses_desde(date.fromisoformat(ultimo)) <= tol:
+                continue
+            if atraso > tol:
                 paradas.append({"fonte": f["sigla"], "fonte_id": f["id"], "coleccao": g["nome"],
                                 "periodicidade": c["periodicidade"], "ultimo_periodo": c["ate"],
                                 "meses": atraso, "ultima_publicacao": g.get("ultimo")})

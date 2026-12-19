@@ -2,6 +2,7 @@
  "id": "eleicoes_unita_deputados",
  "nome": "Eleições gerais: deputados da UNITA (de 220)",
  "unidade": "deputados",
+ "periodicidade": "quinquenal",
  "tema": "governacao",
  "fonte_id": "cne",
  "url_consulta": "https://www.cne.ao",

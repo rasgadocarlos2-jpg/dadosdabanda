@@ -3,7 +3,7 @@
 > Dados abertos sobre Angola. 283 séries estatísticas oficiais e 1697 documentos de 6 organismos do Estado, cada valor com fonte, unidade e data de recolha. Projecto independente, código aberto, em português.
 
 Para citar: "Dados da Banda, a partir de <fonte original>, consultado em <data>". A fonte original de cada série vem na ficha e na API.
-Catálogo actualizado em 2026-12-18.
+Catálogo actualizado em 2026-12-19.
 
 ## Valores recentes
 

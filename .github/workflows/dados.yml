@@ -31,6 +31,8 @@ jobs:
       - name: Catálogo de documentos (INE, BNA, UGD, DR, Tribunal de Contas)
         # se um portal estiver em baixo, mantém os documentos dessa fonte da semana anterior
         run: python scripts/dados/documentos.py
+      - name: Inflação do INE (Excel mais recente do IPCN, encontrado pelo catálogo)
+        run: python scripts/dados/construir.py ine
       - name: Metas de SEO e llms.txt
         run: python scripts/seo.py
       - name: Vigiar fontes (colecções paradas, site atrasado, valores revistos)
